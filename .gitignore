@@ -1,0 +1,45 @@
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Firebase Configuration
+firebase.json      
+.firebaserc        
+
+# Environment Files (Important for Sensitive Data)
+.env
+.env.local
+.env.*.local
+
+# Node Modules (General Setup)
+node_modules
+
+# Build Outputs (Make sure the dist folders aren't committed)
+dist
+dist-ssr
+
+# Ignore all local-specific configuration files
+*.local
+
+# Editor directories and files (Keeping project settings out of version control)
+.vscode/*
+!.vscode/extensions.json    # Exception to include VS Code extensions config
+.idea                       # Ignore JetBrains IDE config
+.DS_Store                   # macOS Finder metadata files
+*.suo                       # Visual Studio solution user options
+*.ntvs*                     # Node.js project files for Visual Studio
+*.njsproj                   # Node.js project files for Visual Studio
+*.sln                       # Visual Studio solution files
+*.sw?                       # Swap files (e.g. vim, etc.)
+
+# Firebase Admin SDK Keys (Add these if using Firebase Admin)
+serviceAccountKey.json      # Important: Make sure this file is not tracked if you're using the Firebase Admin SDK
+
+# Temporary Files (Optional: You can ignore other temp files as needed)
+*.tmp
+*.temp
