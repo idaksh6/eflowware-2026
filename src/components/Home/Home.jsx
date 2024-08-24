@@ -1,9 +1,10 @@
 import React from 'react'
+import Banner from '../global/Banner'
 
 function Home() {
   return (
     <div>
-      Welcome to Home page
+     <Banner/>
     </div>
   )
 }
