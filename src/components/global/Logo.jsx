@@ -2,8 +2,8 @@ import React from 'react'
 
 function Logo() {
   return (
-    <div>
-      <img src="/Flowware-logo.png" alt="" />
+    <div className='cursor-pointer'>
+      <img className='' src="/Flowware-logo.png" alt="" />
     </div>
   )
 }

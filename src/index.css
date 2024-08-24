@@ -2,11 +2,19 @@
 @tailwind components;
 @tailwind utilities;
 
-
 :root {
-  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
-  line-height: 1.5;
-  font-weight: 400;
-  color-scheme: light;
+  --black-text-color: #000000;
+  --white-text-color: #FFFFFF;
+  --orange: #ED7D31;
+  --gray: #B7B7B7;
+  --green: #007837;
+  --dark-blue: #0046AF;
+  --sky-blue: #0B98D1;
+  --sky-blue-low-shade: #DEE2E6;
 }
 
+
+body {
+  color: var(--black-text-color);
+  background-color: var(--white-text-color);
+}

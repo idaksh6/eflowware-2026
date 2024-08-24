@@ -1,13 +1,20 @@
-import './App.css'
-import Header from './components/Header'
-function App() {
-  
+import './App.css';
+import React from 'react';
+import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
+import Header from './components/global/Header';
+import Home from './components/Home/home';
 
+
+function App() {
   return (
-  <div className='text-red-500'>
-  <Header/>
-  </div>
-  )
+    <div className=''>
+      <Router>
+        <Routes>
+          <Route path="/" element={<><Header/><Home/></>} /> 
+        </Routes>
+      </Router>
+    </div>
+  );
 }
 
-export default App
+export default App;
