@@ -8,17 +8,17 @@ import SigninVarify from './components/Signin/SigninVarify';
 import SigninNext from './components/Signin/SigninNext';
 import SigninForm from './components/Signin/SigninForm';
 
-
 function App() {
   return (
     <div className=''>
       <Router>
+        <Header />
         <Routes>
-          <Route path="/" element={<><Header/><Home/></>} /> 
-          <Route path="/Signin" element={<><Header/><Signup/></>} /> 
-          <Route path="/SigninVarify" element={<><Header/><SigninVarify/></>} />
-          <Route path="/SigninNext" element={<><Header/><SigninNext/></>} /> 
-          <Route path="/SigninForm" element={<><Header/><SigninForm/></>} /> 
+          <Route path="/" element={<Home />} />
+          <Route path="/Signin" element={<Signup />} />
+          <Route path="/SigninVarify" element={<SigninVarify />} />
+          <Route path="/SigninNext" element={<SigninNext />} />
+          <Route path="/SigninForm" element={<SigninForm />} />
         </Routes>
       </Router>
     </div>

@@ -2,6 +2,20 @@
 @tailwind components;
 @tailwind utilities;
 
+@font-face {
+  font-family: 'Poppins';
+  src: url('/assets/Font-Family/Poppins-Regular.ttf') format('truetype');
+  font-weight: 400; 
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Poppins';
+  src: url('/assets/Font-Family/Poppins-Bold.ttf') format('truetype');
+  font-weight: 700; 
+  font-style: normal;
+}
+
 :root {
   --black-text-color: #000000;
   --white-text-color: #FFFFFF;
@@ -11,10 +25,11 @@
   --dark-blue: #0046AF;
   --sky-blue: #0B98D1;
   --sky-blue-low-shade: #DEE2E6;
+  --main-font-family: 'Poppins', sans-serif;
 }
-
 
 body {
   color: var(--black-text-color);
   background-color: var(--white-text-color);
+  font-family: var(--main-font-family);
 }

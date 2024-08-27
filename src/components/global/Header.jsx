@@ -1,8 +1,14 @@
-import React from 'react';
-import { Link } from 'react-router-dom';
-import Logo from './Logo';
+import React from "react";
+import { Link } from "react-router-dom";
+import Logo from "./Logo";
 
 function Header() {
+  const languages = [
+    { name: "Eng" },
+    { name: "Kan" },
+    { name: "Hin" },
+  ];
+
   return (
     <div className="flex items-center container mx-auto py-8">
       {/* Logo Section */}
@@ -13,24 +19,54 @@ function Header() {
       {/* Navigation Menu */}
       <div className="w-[50%]">
         <nav>
-          <ul className="flex justify-center space-x-8">
+          <ul className="flex justify-end space-x-8">
             <li>
-              <Link to="/" className="text-lg font-semibold hover:text-blue-500">Product</Link>
+              <Link
+                to="/product"
+                className="text-base font-normal hover:text-blue-500"
+              >
+                Product
+              </Link>
             </li>
             <li>
-              <Link to="/about" className="text-lg font-semibold hover:text-blue-500">Market</Link>
+              <Link
+                to="/market"
+                className="text-base font-normal hover:text-blue-500"
+              >
+                Market
+              </Link>
             </li>
             <li>
-              <Link to="/services" className="text-lg font-semibold hover:text-blue-500">Resource</Link>
+              <Link
+                to="/resource"
+                className="text-base font-normal hover:text-blue-500"
+              >
+                Resource
+              </Link>
             </li>
             <li>
-              <Link to="/contact" className="text-lg font-semibold hover:text-blue-500">Pricing</Link>
+              <Link
+                to="/pricing"
+                className="text-base font-normal hover:text-blue-500"
+              >
+                Pricing
+              </Link>
             </li>
             <li>
-              <Link to="/contact" className="text-lg font-semibold hover:text-blue-500">The Company</Link>
+              <Link
+                to="/the-company"
+                className="text-base font-normal hover:text-blue-500"
+              >
+                The Company
+              </Link>
             </li>
             <li>
-              <Link to="/contact" className="text-lg font-semibold hover:text-blue-500">Terms & Policies</Link>
+              <Link
+                to="/terms-and-conditions"
+                className="text-base font-normal hover:text-blue-500"
+              >
+                Terms & Policies
+              </Link>
             </li>
           </ul>
         </nav>
@@ -38,8 +74,30 @@ function Header() {
 
       {/* Sign In and Sign Up Buttons */}
       <div className="w-[30%] flex justify-end space-x-4">
+        <div className="flex items-center space-x-4">
+          <div>
+            <ul className="flex space-x-4 flex-col">
+              {languages.map((item, index) => (
+                <li key={index} className="text-base font-normal hover:text-blue-500">
+                  {item.name}
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div>
+            <Link
+              to="/login"
+              className="text-base font-normal hover:text-blue-500"
+            >
+              Login
+            </Link>
+          </div>
+        </div>
+
         <Link to="/Signin">
-          <button className="bg-orange text-white px-4 py-2 rounded">Sign Up for Free</button>
+          <button className="bg-orange text-white px-4 py-2 rounded">
+            Sign Up for Free
+          </button>
         </Link>
       </div>
     </div>
