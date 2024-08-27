@@ -3,9 +3,9 @@ import Banner from '../global/Banner'
 
 function Home() {
   return (
-    <div>
+    <>
      <Banner/>
-    </div>
+    </>
   )
 }
 

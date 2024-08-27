@@ -15,23 +15,23 @@ const SigninVarify = () => {
                             <h1 className="mb-2 text-4xl text-center font-medium tracking-tight text-gray-900 dark:text-white">Please verify your email</h1>
                             <p className="mb-3 mx-20 text-sm font-normal text-center text-gray-700 dark:text-gray-400">Once you select the email provider below, an email for verification shall be send to your email address.</p>
                             
-                            <div className="flex justify-between gap-3 mt-10">
+                            <div className="flex justify-between gap-3 mt-10 ">
                                 <a href="/SigninNext">
-                                    <div className='md:px-10 px-10 py-4 bg-white rounded-lg shadow-[rgba(0,_0,_0,_0.24)_0px_3px_8px] dark:bg-gray-800 dark:border-gray-700'>
+                                    <div className='  md:px-10 px-10 py-4 bg-white rounded-lg shadow-[rgba(0,_0,_0,_0.24)_0px_3px_8px] dark:bg-gray-800 dark:border-gray-700 transform transition-transform duration-300 hover:scale-95'>
                                         <div>
                                             <img className='md:h-auto ' src="/assets/login/gmail.png" alt="" />
                                         </div>
                                     </div>
                                 </a>
                                 <a href="/SigninNext">
-                                    <div className='md:px-10 px-10 py-4 bg-white rounded-lg shadow-[rgba(0,_0,_0,_0.24)_0px_3px_8px] dark:bg-gray-800 dark:border-gray-700'>
+                                    <div className='md:px-10 px-10 py-4 bg-white rounded-lg shadow-[rgba(0,_0,_0,_0.24)_0px_3px_8px] dark:bg-gray-800 dark:border-gray-700 transform transition-transform duration-300 hover:scale-95'>
                                         <div>
                                             <img className='md:h-auto ' src="/assets/login/outlook.png" alt="" />
                                         </div>
                                     </div>
                                 </a>
                                 <a href="/SigninNext">
-                                    <div className='md:px-10 px-10 py-4 bg-white rounded-lg shadow-[rgba(0,_0,_0,_0.24)_0px_3px_8px] dark:bg-gray-800 dark:border-gray-700'>
+                                    <div className='md:px-10 px-10 py-4 bg-white rounded-lg shadow-[rgba(0,_0,_0,_0.24)_0px_3px_8px] dark:bg-gray-800 dark:border-gray-700 transform transition-transform duration-300 hover:scale-95'>
                                         <div>
                                             <img className='md:h-auto ' src="/assets/login/yahoo.png" alt="" />
                                         </div>
