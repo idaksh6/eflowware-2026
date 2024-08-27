@@ -2,7 +2,7 @@ import './App.css';
 import React from 'react';
 import { BrowserRouter as Router, Route, Routes } from 'react-router-dom';
 import Header from './components/global/Header';
-import Home from './components/Home/home';
+import Home from './components/Home/Home';
 import Signup from './components/Signin/Signin';
 import SigninVarify from './components/Signin/SigninVarify';
 import SigninNext from './components/Signin/SigninNext';
