@@ -38,7 +38,7 @@ function Header() {
 
       {/* Sign In and Sign Up Buttons */}
       <div className="w-[30%] flex justify-end space-x-4">
-        <Link to="/signup">
+        <Link to="/Signin">
           <button className="bg-orange text-white px-4 py-2 rounded">Sign Up for Free</button>
         </Link>
       </div>
