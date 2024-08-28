@@ -23,7 +23,7 @@ const SigninForm = () => {
                         <p className="mb-3 text-sm text-center text-gray-700 dark:text-gray-400">For us to understand you better, please fill in the following information follow by clicking on the Sign Up button</p>
                     </div>
                     
-                    <div className="card py-8 lg:mx-auto mx-4 flex justify-center">
+                    <div className="card py-8  mx-4 flex justify-center">
                         <div className="w-full px-6 py-10 bg-white rounded-lg shadow-[rgba(0,_0,_0,_0.24)_0px_3px_8px] dark:bg-gray-800 dark:border-gray-700"> 
                             <h1 className="mb-2 text-xl font-medium tracking-tight text-gray-900 dark:text-white">Create Your Account</h1>
                             <hr style={{ borderColor: '#F5F5F5' }}  />
@@ -91,7 +91,7 @@ const SigninForm = () => {
                     </div>
 
 
-                    <div className="card  mx-auto flex justify-center">
+                    <div className="card mx-4 flex justify-center">
                         <div className="w-full px-6 py-10 bg-white rounded-lg shadow-[rgba(0,_0,_0,_0.24)_0px_3px_8px] dark:bg-gray-800 dark:border-gray-700"> 
                             <h1 className="mb-2 text-xl font-medium tracking-tight text-gray-900 dark:text-white">Knowing You Better</h1>
                             <hr style={{ borderColor: '#F5F5F5' }} />
@@ -190,13 +190,13 @@ const SigninForm = () => {
                                             {/* </div> */}
                                         </div>
                                         <div>
-                                            <span className='text-xs font-normal text-[#000000]'>For Others, please <a className='text-[#ED7D31] underline underline-offset-1' href="">click here </a> to fill in the form so that our Expert can contact you to create this new Industry Segment, just for you.</span>
+                                            <span className='text-xs font-normal text-[#000000]'>For Others, please <a className='text-orange underline underline-offset-1' href="">click here </a> to fill in the form so that our Expert can contact you to create this new Industry Segment, just for you.</span>
                                         </div>
                                     </div>
                                 </div>
                                 
                             </div>
-                            <button type='submit' className='inline-flex my-4 items-center font-medium px-12 py-2 text-base text-center text-white bg-[#ED7D31] rounded-lg hover:bg-[#ED7D31] focus:ring-4 focus:outline-none focus:ring-[#ED7D31] dark:bg-[#ED7D31] dark:hover:bg-[#ED7D31] dark:focus:ring-[#ED7D31]'>Sign Up</button>
+                            <button type='submit' className='inline-flex my-4 items-center font-medium px-12 py-2 text-base text-center text-white bg-orange rounded-lg hover:bg-orange focus:ring-4 focus:outline-none focus:ring-orange dark:bg-orange dark:hover:bg-orange dark:focus:ring-orange'>Sign Up</button>
                         </div>
                     </div>
                 </form>
