@@ -7,6 +7,7 @@ import SigninVarify from './components/Signin/SigninVarify';
 import SigninNext from './components/Signin/SigninNext';
 import SigninForm from './components/Signin/SigninForm';
 import Home from './components/Home/home';
+import Subscription from './components/SubscriptionModel/Subscription';
 
 function App() {
   return (
@@ -19,6 +20,7 @@ function App() {
           <Route path="/SigninVarify" element={<SigninVarify />} />
           <Route path="/SigninNext" element={<SigninNext />} />
           <Route path="/SigninForm" element={<SigninForm />} />
+          <Route path="/step-by-step" element={<Subscription />} />
         </Routes>
       </Router>
     </div>

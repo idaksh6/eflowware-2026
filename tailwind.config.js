@@ -11,6 +11,8 @@ export default {
         'white-text-color': 'var(--white-text-color)',
         'orange': 'var(--orange)',
         'gray': 'var(--gray)',
+        'dark-gray': 'var(--dark-gray)',
+        'gray-text': 'var(--gray-text)',
         'green': 'var(--green)',
         'dark-blue': 'var(--dark-blue)',
         'sky-blue': 'var(--sky-blue)',
