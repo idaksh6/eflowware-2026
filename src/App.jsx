@@ -6,7 +6,7 @@ import Signup from './components/Signin/Signin';
 import SigninVarify from './components/Signin/SigninVarify';
 import SigninNext from './components/Signin/SigninNext';
 import SigninForm from './components/Signin/SigninForm';
-import Home from './components/Home/home';
+import Home from './components/Home/Home';
 import Subscription from './components/SubscriptionModel/Subscription';
 import NewProject from './components/Signin/NewProject';
 import EditProject from './components/Signin/EditProject';
