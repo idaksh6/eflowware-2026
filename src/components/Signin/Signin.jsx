@@ -1,20 +1,21 @@
 import React from 'react'
+import { Link } from 'react-router-dom'
 
 const Signin = () => {
   return (
     <div className='bg-no-repeat bg-cover h-auto' style={{backgroundImage: `url(/assets/login/signup-bg.png)`}}>
-        <div className='container mx-auto'>
-            <div className='py-20'>
+        <div className='container mx-auto lg:px-0 px-4'>
+            <div className='md:py-20 py-10'>
                 <div className='flex justify-center '>
                     <img className='h-11 text-center' src="/Flowware-logo.png" alt="" />
                 </div>
                 <div className='flex justify-center'>
                     <div className="card py-8 mx-auto ">
-                        <div className="max-w-xl px-6 py-20 bg-white rounded-lg shadow-[rgba(0,_0,_0,_0.24)_0px_3px_8px] dark:bg-gray-800 dark:border-gray-700">
+                        <div className="max-w-xl px-6 py-20 bg-white rounded-lg shadow-[rgba(0,_0,_0,_0.24)_0px_3px_8px] ">
                             
-                            <h1 className="mb-2 text-4xl text-center font-medium tracking-tight text-gray-900 dark:text-white">Welcome The Flowware</h1>
+                            <h1 className="mb-2 text-4xl text-center font-medium tracking-tight text-gray-900 ">Welcome The Flowware</h1>
                             
-                            <p className="mb-3 md:mx-20 text-sm font-normal text-center text-gray-700 dark:text-gray-400">By signing up, I am agreeing to the Flowware <a href="" className='underline underline-offset-1'>Privacy Policy</a> and  <a href="" className='underline underline-offset-1'>Terms of Service.</a></p>
+                            <p className="mb-3 md:mx-20 text-sm font-normal text-center text-gray-700 ">By signing up, I am agreeing to the Flowware <Link to="" className='underline underline-offset-1'>Privacy Policy</Link> and  <Link to="" className='underline underline-offset-1'>Terms of Service.</Link></p>
                             
                             <div className="col-span-full mt-10">
                                 <label htmlFor="company-email" className="block text-base font-medium leading-6 text-gray-900">Please enter your company email below:</label>
@@ -24,9 +25,10 @@ const Signin = () => {
                                 </div>
                             </div>
                             <div className='text-center mt-4'>
-                                <a href="SigninVarify" className="inline-flex items-center px-8 py-2 text-base text-center text-white bg-[#ED7D31] rounded-lg hover:bg-[#ED7D31] focus:ring-4 focus:outline-none focus:ring-[#ED7D31] dark:bg-[#ED7D31] dark:hover:bg-[#ED7D31] dark:focus:ring-[#ED7D31]">
+                                <Link to={"/SigninVarify"} className="inline-flex items-center px-8 py-2 text-base text-center text-white bg-[#ED7D31] rounded-lg hover:bg-[#ED7D31] focus:ring-4 focus:outline-none focus:ring-[#ED7D31] ">
                                     Continue
-                                </a>
+                                </Link>
+                                
                             </div>
                         </div>
                     </div>

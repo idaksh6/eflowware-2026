@@ -8,6 +8,8 @@ import SigninNext from './components/Signin/SigninNext';
 import SigninForm from './components/Signin/SigninForm';
 import Home from './components/Home/home';
 import Subscription from './components/SubscriptionModel/Subscription';
+import NewProject from './components/Signin/NewProject';
+import EditProject from './components/Signin/EditProject';
 
 function App() {
   return (
@@ -21,6 +23,8 @@ function App() {
           <Route path="/SigninNext" element={<SigninNext />} />
           <Route path="/SigninForm" element={<SigninForm />} />
           <Route path="/step-by-step" element={<Subscription />} />
+          <Route path="/NewProject" element={<NewProject />} />
+          <Route path="/EditProject" element={<EditProject />} />
         </Routes>
       </Router>
     </div>
