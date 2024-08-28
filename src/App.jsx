@@ -7,6 +7,8 @@ import SigninVarify from './components/Signin/SigninVarify';
 import SigninNext from './components/Signin/SigninNext';
 import SigninForm from './components/Signin/SigninForm';
 import Home from './components/Home/home';
+import NewProject from './components/Signin/NewProject';
+import EditProject from './components/Signin/EditProject';
 
 function App() {
   return (
@@ -19,6 +21,8 @@ function App() {
           <Route path="/SigninVarify" element={<SigninVarify />} />
           <Route path="/SigninNext" element={<SigninNext />} />
           <Route path="/SigninForm" element={<SigninForm />} />
+          <Route path="/NewProject" element={<NewProject />} />
+          <Route path="/EditProject" element={<EditProject />} />
         </Routes>
       </Router>
     </div>
