@@ -1,4 +1,5 @@
 import React from 'react'
+import { Link } from 'react-router-dom'
 
 const SigninVarify = () => {
   return (
@@ -16,30 +17,30 @@ const SigninVarify = () => {
                             <p className="mb-3 md:mx-20 text-sm font-normal text-center text-gray-700">Once you select the email provider below, an email for verification shall be send to your email address.</p>
                             
                             <div className="flex sm:flex-row flex-col justify-between gap-3 mt-10 ">
-                                <a href="/SigninNext">
+                                <Link to="/SigninNext">
                                     <div className='  md:px-10 px-10 py-4 bg-white rounded-lg shadow-[rgba(0,_0,_0,_0.24)_0px_3px_8px]  transform transition-transform duration-300 hover:scale-95'>
                                         <div className='flex justify-center'>
                                             <img className='md:h-auto ' src="/assets/login/gmail.png" alt="" />
                                         </div>
                                     </div>
-                                </a>
-                                <a href="/SigninNext">
+                                </Link>
+                                <Link to="/SigninNext">
                                     <div className='md:px-10 px-10 py-4 bg-white rounded-lg shadow-[rgba(0,_0,_0,_0.24)_0px_3px_8px]  transform transition-transform duration-300 hover:scale-95'>
                                         <div className='flex justify-center'>
                                             <img className='md:h-auto ' src="/assets/login/outlook.png" alt="" />
                                         </div>
                                     </div>
-                                </a>
-                                <a href="/SigninNext">
+                                </Link>
+                                <Link to="/SigninNext">
                                     <div className='md:px-10 px-10 py-4 bg-white rounded-lg shadow-[rgba(0,_0,_0,_0.24)_0px_3px_8px]  transform transition-transform duration-300 hover:scale-95'>
                                         <div className='flex justify-center'>
                                             <img className='md:h-auto ' src="/assets/login/yahoo.png" alt="" />
                                         </div>
                                     </div>
-                                </a>
+                                </Link>
                             </div>
                             <div className='my-4'>
-                                <p className="mb-3 text-base text-center text-gray-700">I did not receive an email. <a href='' className='font-semibold'>Resend email.</a> </p>
+                                <p className="mb-3 text-base text-center text-gray-700">I did not receive an email. <Link to='' className='font-semibold'>Resend email.</Link> </p>
                             </div>
                         </div>
                     </div>

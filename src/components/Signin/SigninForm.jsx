@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { Link } from 'react-router-dom';
 
 const SigninForm = () => {
     const [isPasswordVisible, setIsPasswordVisible] = useState(false);
@@ -27,7 +28,7 @@ const SigninForm = () => {
         <div className='container mx-auto'>
             
             <div className='md:py-6'>
-                <form className='w-full py-4' action='NewProject' >
+                <form className='w-full py-4' >
                     <div className='py-8'>
                         <h1 className='text-4xl font-medium text-center pb-2'>You are almost there with The Flowware</h1>
                         <p className="mb-3 text-sm text-center text-gray-700 ">For us to understand you better, please fill in the following information follow by clicking on the Sign Up button</p>
@@ -200,13 +201,13 @@ const SigninForm = () => {
                                             {/* </div> */}
                                         </div>
                                         <div>
-                                            <span className='text-xs font-normal text-[#000000]'>For Others, please <a className='text-orange underline underline-offset-1' data-modal-target="authentication-modal" data-modal-toggle="authentication-modal" aria-haspopup="dialog" aria-expanded={isModalOpen} aria-controls="hs-scroll-inside-viewport-modal" onClick={handleOpenModal} href="#">click here </a> to fill in the form so that our Expert can contact you to create this new Industry Segment, just for you.</span>
+                                            <span className='text-xs font-normal text-[#000000]'>For Others, please <Link className='text-orange underline underline-offset-1' data-modal-target="authentication-modal" data-modal-toggle="authentication-modal" aria-haspopup="dialog" aria-expanded={isModalOpen} aria-controls="hs-scroll-inside-viewport-modal" onClick={handleOpenModal} to="#">click here </Link> to fill in the form so that our Expert can contact you to create this new Industry Segment, just for you.</span>
                                         </div>
                                     </div>
                                 </div>
                                 
                             </div>
-                            <button type='submit' className='inline-flex my-4 items-center font-medium px-12 py-2 text-base text-center text-white bg-orange rounded-lg hover:bg-orange focus:ring-4 focus:outline-none focus:ring-orange '>Sign Up</button>
+                            <Link to={"/Newproject"} className='inline-flex my-4 items-center font-medium px-12 py-2 text-base text-center text-white bg-orange rounded-lg hover:bg-orange focus:ring-4 focus:outline-none focus:ring-orange '>Sign Up</Link>
                         </div>
                     </div>
                 </form>

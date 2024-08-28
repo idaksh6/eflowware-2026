@@ -1,4 +1,5 @@
 import React from 'react'
+import { Link } from 'react-router-dom'
 
 const Signin = () => {
   return (
@@ -14,7 +15,7 @@ const Signin = () => {
                             
                             <h1 className="mb-2 text-4xl text-center font-medium tracking-tight text-gray-900 ">Welcome The Flowware</h1>
                             
-                            <p className="mb-3 md:mx-20 text-sm font-normal text-center text-gray-700 ">By signing up, I am agreeing to the Flowware <a href="" className='underline underline-offset-1'>Privacy Policy</a> and  <a href="" className='underline underline-offset-1'>Terms of Service.</a></p>
+                            <p className="mb-3 md:mx-20 text-sm font-normal text-center text-gray-700 ">By signing up, I am agreeing to the Flowware <Link to="" className='underline underline-offset-1'>Privacy Policy</Link> and  <Link to="" className='underline underline-offset-1'>Terms of Service.</Link></p>
                             
                             <div className="col-span-full mt-10">
                                 <label htmlFor="company-email" className="block text-base font-medium leading-6 text-gray-900">Please enter your company email below:</label>
@@ -24,9 +25,10 @@ const Signin = () => {
                                 </div>
                             </div>
                             <div className='text-center mt-4'>
-                                <a href="SigninVarify" className="inline-flex items-center px-8 py-2 text-base text-center text-white bg-[#ED7D31] rounded-lg hover:bg-[#ED7D31] focus:ring-4 focus:outline-none focus:ring-[#ED7D31] ">
+                                <Link to={"/SigninVarify"} className="inline-flex items-center px-8 py-2 text-base text-center text-white bg-[#ED7D31] rounded-lg hover:bg-[#ED7D31] focus:ring-4 focus:outline-none focus:ring-[#ED7D31] ">
                                     Continue
-                                </a>
+                                </Link>
+                                
                             </div>
                         </div>
                     </div>

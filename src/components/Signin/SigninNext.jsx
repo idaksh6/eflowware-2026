@@ -1,4 +1,5 @@
 import React from 'react'
+import { Link } from 'react-router-dom'
 
 const SigninNext = () => {
   return (
@@ -17,9 +18,9 @@ const SigninNext = () => {
                             
                             
                             <div className='text-center my-8'>
-                                <a href="SigninForm" className="inline-flex items-center font-medium px-12 py-2 text-base text-center text-white bg-[#ED7D31] rounded-lg hover:bg-[#ED7D31] focus:ring-4 focus:outline-none focus:ring-[#ED7D31] ">
+                                <Link to="/SigninForm" className="inline-flex items-center font-medium px-12 py-2 text-base text-center text-white bg-[#ED7D31] rounded-lg hover:bg-[#ED7D31] focus:ring-4 focus:outline-none focus:ring-[#ED7D31] ">
                                     Next
-                                </a>
+                                </Link>
                             </div>
 
                             <div className='my-4'>
