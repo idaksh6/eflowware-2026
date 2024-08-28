@@ -1,104 +1,158 @@
-import React from "react";
+import React, { useState } from "react";
 import { Link } from "react-router-dom";
 import Logo from "./Logo";
+import MenuIcon from "@mui/icons-material/Menu";
+import CloseIcon from "@mui/icons-material/Close";
 
 function Header() {
-  const languages = [
-    { name: "Eng" },
-    { name: "Kan" },
-    { name: "Hin" },
+  const languages = [{ name: "Eng" }, { name: "Kan" }, { name: "Hin" }];
+  const menuItems = [
+    { name: "Product", path: "/product" },
+    { name: "Market", path: "/market" },
+    { name: "Resource", path: "/resource" },
+    { name: "Pricing", path: "/pricing" },
+    { name: "The Company", path: "/the-company" },
+    { name: "Terms & Policies", path: "/terms-and-conditions" },
   ];
 
+  const [selectedLanguage, setSelectedLanguage] = useState(languages[0].name);
+  const [dropdownOpen, setDropdownOpen] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
+
+  const handleLanguageSelect = (language) => {
+    setSelectedLanguage(language);
+    setDropdownOpen(false);
+  };
+
   return (
-    <div className="flex items-center container mx-auto py-8">
-      {/* Logo Section */}
-      <div className="w-[20%]">
-        <Logo />
-      </div>
+    <div className="bg-white sticky top-0 z-50">
+      <div className="flex items-center justify-between container mx-auto py-8 2xl:px-0 px-5">
+        {/* Logo Section */}
+        <div className="lg:w-[20%] w-[30%] flex items-center logo_section">
+          <Logo />
+        </div>
 
-      {/* Navigation Menu */}
-      <div className="w-[50%]">
-        <nav>
-          <ul className="flex justify-end space-x-8">
-            <li>
-              <Link
-                to="/product"
-                className="text-base font-normal hover:text-blue-500"
-              >
-                Product
-              </Link>
-            </li>
-            <li>
-              <Link
-                to="/market"
-                className="text-base font-normal hover:text-blue-500"
-              >
-                Market
-              </Link>
-            </li>
-            <li>
-              <Link
-                to="/resource"
-                className="text-base font-normal hover:text-blue-500"
-              >
-                Resource
-              </Link>
-            </li>
-            <li>
-              <Link
-                to="/pricing"
-                className="text-base font-normal hover:text-blue-500"
-              >
-                Pricing
-              </Link>
-            </li>
-            <li>
-              <Link
-                to="/the-company"
-                className="text-base font-normal hover:text-blue-500"
-              >
-                The Company
-              </Link>
-            </li>
-            <li>
-              <Link
-                to="/terms-and-conditions"
-                className="text-base font-normal hover:text-blue-500"
-              >
-                Terms & Policies
-              </Link>
-            </li>
-          </ul>
-        </nav>
-      </div>
-
-      {/* Sign In and Sign Up Buttons */}
-      <div className="w-[30%] flex justify-end space-x-4">
-        <div className="flex items-center space-x-4">
-          <div>
-            <ul className="flex space-x-4 flex-col">
-              {languages.map((item, index) => (
-                <li key={index} className="text-base font-normal hover:text-blue-500">
-                  {item.name}
+        {/* Navigation Menu for Desktop */}
+        <div className="hidden lg:flex w-[50%] justify-end menu_section">
+          <nav>
+            <ul className="flex justify-end xl:space-x-8 space-x-5">
+              {menuItems.map((item) => (
+                <li key={item.path}>
+                  <Link
+                    to={item.path}
+                    className="xl:text-base text-sm font-normal hover:text-blue-500"
+                  >
+                    {item.name}
+                  </Link>
                 </li>
               ))}
             </ul>
-          </div>
-          <div>
-            <Link
-              to="/login"
-              className="text-base font-normal hover:text-blue-500"
+          </nav>
+        </div>
+
+        {/* Sign In and Sign Up Buttons for Desktop */}
+        <div className="flex lg:w-[30%] w-[60%] justify-end items-center space-x-4 gap-3 button_section">
+          <div className="relative">
+            {/* Language Dropdown */}
+            <button
+              className="flex items-center xl:text-[15px] text-sm font-normal uppercase hover:text-blue-500"
+              onClick={() => setDropdownOpen(!dropdownOpen)}
             >
-              Login
+              {selectedLanguage}
+              <img
+                src="/assets/home/downward-arrow.png"
+                alt="Dropdown"
+                className="ml-2 w-4 h-4"
+              />
+            </button>
+
+            {/* Dropdown Menu */}
+            {dropdownOpen && (
+              <ul className="absolute bg-white shadow-lg xl:text-[15px] text-sm uppercase rounded-md mt-2 py-2 w-20">
+                {languages
+                  .filter((lang) => lang.name !== selectedLanguage)
+                  .map((lang) => (
+                    <li
+                      key={lang.name}
+                      onClick={() => handleLanguageSelect(lang.name)}
+                      className="cursor-pointer px-4 py-2 hover:bg-gray-100"
+                    >
+                      {lang.name}
+                    </li>
+                  ))}
+              </ul>
+            )}
+          </div>
+          <div className="flex gap-4 items-center">
+            <div className="login_border relative xl:text-[15px] text-sm">
+              <Link to="/login" className=" font-normal hover:text-blue-500">
+                Login
+              </Link>
+            </div>
+
+            <Link to="/Signin">
+              <button className="bg-orange text-[15px] font-semibold text-white px-4 py-2 rounded">
+                Sign Up for Free
+              </button>
             </Link>
           </div>
         </div>
-
-        <Link to="/Signin">
-          <button className="bg-orange text-white px-4 py-2 rounded">
-            Sign Up for Free
+        {/* Mobile Menu Button */}
+        <div className="lg:hidden lg:w-[10%] w-[10%] flex justify-end items-center mobile_burger_menu">
+          <button
+            className="text-xl focus:outline-none"
+            onClick={() => setMenuOpen(!menuOpen)}
+          >
+            <MenuIcon className="w-6 h-6" />
           </button>
-        </Link>
+        </div>
+      </div>
+
+      {/* Mobile Navigation Menu */}
+      <div
+        className={`lg:hidden mobile_navigation_menu fixed top-0 right-0 bg-white shadow-lg z-40 transform ${
+          menuOpen ? "translate-x-0" : "translate-x-full"
+        } h-full transition-transform duration-300 ease-in-out w-1/2`}
+      >
+        <div className="flex flex-col items-start py-8 px-5">
+          <button
+            className="text-2xl mb-4 self-end"
+            onClick={() => setMenuOpen(false)}
+          >
+            <CloseIcon className="w-6 h-6" />
+          </button>
+          <nav className="w-full">
+            <ul className="flex flex-col  space-y-4">
+              {menuItems.map((item) => (
+                <li key={item.path}>
+                  <Link
+                    to={item.path}
+                    className="text-base font-normal hover:text-blue-500"
+                    onClick={() => setMenuOpen(false)} // Close menu on click
+                  >
+                    {item.name}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+            <div className="flex flex-col gap-4 items-center mobile_menu_button mt-10">
+              <div className=" relative xl:text-[15px] w-full text-sm">
+              
+              <Link to="/login" >
+                <button className="bg-orange w-full text-[15px] font-semibold text-white px-4 py-2 rounded">
+                  Login
+                </button>
+              </Link>
+              </div>
+
+              <Link to="/Signin" className="w-full">
+                <button className="bg-orange text-[15px] w-full font-semibold text-white px-4 py-2 rounded">
+                  Sign Up for Free
+                </button>
+              </Link>
+            </div>
+          </nav>
+        </div>
       </div>
     </div>
   );
