@@ -23,7 +23,7 @@ function App() {
           <Route path="/SigninNext" element={<SigninNext />} />
           <Route path="/SigninForm" element={<SigninForm />} />
           <Route path="/step-by-step" element={<Subscription />} />
-          <Route path="/NewProject" element={<NewProject />} />
+          <Route path="/newProject" element={<NewProject />} />
           <Route path="/EditProject" element={<EditProject />} />
         </Routes>
       </Router>

@@ -1,8 +1,9 @@
-import React, { useState } from "react";
-import { Link } from "react-router-dom";
+import React, { useEffect, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
 import Logo from "./Logo";
 import MenuIcon from "@mui/icons-material/Menu";
 import CloseIcon from "@mui/icons-material/Close";
+import LanguageIcon from '@mui/icons-material/Language';
 
 function Header() {
   const languages = [{ name: "Eng" }, { name: "Kan" }, { name: "Hin" }];
@@ -18,6 +19,12 @@ function Header() {
   const [selectedLanguage, setSelectedLanguage] = useState(languages[0].name);
   const [dropdownOpen, setDropdownOpen] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
+  const location = useLocation(); // this is used to get the current location
+
+  // Close menu when the route changes
+  useEffect(() => {
+    setMenuOpen(false); // Close the burger menu when the page changes
+  }, [location]);
 
   const handleLanguageSelect = (language) => {
     setSelectedLanguage(language);
@@ -26,7 +33,7 @@ function Header() {
 
   return (
     <div className="bg-white sticky top-0 z-50">
-      <div className="flex items-center justify-between container mx-auto py-8 2xl:px-0 px-5">
+      <div className="flex items-center justify-between container mx-auto py-5 2xl:px-0 px-5">
         {/* Logo Section */}
         <div className="lg:w-[20%] w-[30%] flex items-center logo_section">
           <Logo />
@@ -91,12 +98,13 @@ function Header() {
             </div>
 
             <Link to="/Signin">
-              <button className="bg-orange text-[15px] font-semibold text-white px-4 py-2 rounded">
+              <button className="bg-orange btn text-[15px] font-semibold text-white px-4 py-2 rounded">
                 Sign Up for Free
               </button>
             </Link>
           </div>
         </div>
+
         {/* Mobile Menu Button */}
         <div className="lg:hidden lg:w-[10%] w-[10%] flex justify-end items-center mobile_burger_menu">
           <button
@@ -108,13 +116,21 @@ function Header() {
         </div>
       </div>
 
+      {/* Overlay Background when Menu is Open */}
+      {menuOpen && (
+        <div
+          className="fixed inset-0 bg-black bg-opacity-50 z-30"
+          onClick={() => setMenuOpen(false)}
+        ></div>
+      )}
+
       {/* Mobile Navigation Menu */}
       <div
-        className={`lg:hidden mobile_navigation_menu fixed top-0 right-0 bg-white shadow-lg z-40 transform ${
-          menuOpen ? "translate-x-0" : "translate-x-full"
-        } h-full transition-transform duration-300 ease-in-out w-1/2`}
+        className={`lg:hidden mobile_navigation_menu fixed top-0 right-0 bg-white shadow-lg z-40 h-full transition-all duration-300 ease-in-out transform ${
+          menuOpen ? "translate-x-0 opacity-100" : "translate-x-full opacity-0"
+        } w-1/2`}
       >
-        <div className="flex flex-col items-start py-8 px-5">
+        <div className="flex flex-col items-start py-8 px-5 h-full">
           <button
             className="text-2xl mb-4 self-end"
             onClick={() => setMenuOpen(false)}
@@ -122,7 +138,7 @@ function Header() {
             <CloseIcon className="w-6 h-6" />
           </button>
           <nav className="w-full">
-            <ul className="flex flex-col  space-y-4">
+            <ul className="flex flex-col space-y-4">
               {menuItems.map((item) => (
                 <li key={item.path}>
                   <Link
@@ -136,15 +152,43 @@ function Header() {
               ))}
             </ul>
             <div className="flex flex-col gap-4 items-center mobile_menu_button mt-10">
-              <div className=" relative xl:text-[15px] w-full text-sm">
-              
-              <Link to="/login" >
-                <button className="bg-orange w-full text-[15px] font-semibold text-white px-4 py-2 rounded">
-                  Login
+              <div className="relative flex gap-3 items-center self-start">
+                {/* Language Dropdown */}
+                <LanguageIcon />
+                <button
+                  className="flex items-center xl:text-[15px] text-sm font-normal uppercase hover:text-blue-500"
+                  onClick={() => setDropdownOpen(!dropdownOpen)}
+                >
+                  {selectedLanguage}
+                  <img
+                    src="/assets/home/downward-arrow.png"
+                    alt="Dropdown"
+                    className="ml-2 w-4 h-4"
+                  />
                 </button>
-              </Link>
+                {dropdownOpen && (
+                  <ul className="absolute bg-white shadow-lg xl:text-[15px] -right-[29px] top-3 text-sm uppercase z-10 rounded-md mt-2 py-2 w-20">
+                    {languages
+                      .filter((lang) => lang.name !== selectedLanguage)
+                      .map((lang) => (
+                        <li
+                          key={lang.name}
+                          onClick={() => handleLanguageSelect(lang.name)}
+                          className="cursor-pointer  px-4 py-2 hover:bg-gray-100"
+                        >
+                          {lang.name}
+                        </li>
+                      ))}
+                  </ul>
+                )}
               </div>
-
+              <div className="relative xl:text-[15px] w-full text-sm">
+                <Link to="/login">
+                  <button className="bg-orange w-full text-[15px] font-semibold text-white px-4 py-2 rounded">
+                    Login
+                  </button>
+                </Link>
+              </div>
               <Link to="/Signin" className="w-full">
                 <button className="bg-orange text-[15px] w-full font-semibold text-white px-4 py-2 rounded">
                   Sign Up for Free

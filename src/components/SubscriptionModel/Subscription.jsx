@@ -3,8 +3,8 @@ import { Link } from "react-router-dom";
 
 function Subscription() {
   return (
-    <section className="container mx-auto lg:px-0 px-4 my-[36px] ">
-      <div className="border border-white-text-color py-[22px] px-[35px] max-w-[636px] mx-auto rounded-[50px] shadow-[rgba(0,_0,_0,_0.24)_0px_3px_8px]">
+    <section className=" lg:px-0 px-4 py-[36px] bg-fixed bg-no-repeat bg-cover" style={{backgroundImage: `url(/assets/login/signup-bg.png)`}}>
+      <div className="border bg-white border-white-text-color py-[22px] px-[35px] max-w-[636px] mx-auto rounded-[50px] shadow-[rgba(0,_0,_0,_0.24)_0px_3px_8px]">
         <div className="text-center">
           <h2 className="text-green text-[40px] font-semibold mb-2 ">
             Premium

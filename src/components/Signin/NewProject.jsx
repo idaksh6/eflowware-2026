@@ -7,7 +7,7 @@ const NewProject = () => {
         setIsChecked(event.target.checked);
     };
   return (
-    <div className='bg-no-repeat bg-cover h-auto' style={{backgroundImage: `url(/assets/login/signup-bg.png)`}}>
+    <div className='bg-no-repeat bg-cover bg-fixed h-auto' style={{backgroundImage: `url(/assets/login/signup-bg.png)`}}>
         <div className='container mx-auto'>
             <div className='md:py-20 py-10'>
                 <div className='flex justify-center'>

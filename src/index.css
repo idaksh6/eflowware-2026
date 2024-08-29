@@ -77,6 +77,15 @@ body {
   margin-left: 24px;
 }
 
+.btn {
+  transition: transform 0.3s ease-out; 
+}
+
+.btn:hover {
+  transform: scale(0.95);
+}
+
+
 
 @media(max-width:968px) {
   .heading_border::before {
@@ -105,7 +114,40 @@ body {
     display: none !important;
   }
 }
+@media(min-width:1334px ) and (max-width:1350px)
+{
+  .logo_section {
+    width: 17% !important;
+  }
 
+  .menu_section {
+    width: 53% !important;
+  }
+}
+@media(min-width:1092px ) and (max-width:1108px)
+{
+  .logo_section {
+    width: 19% !important;
+  }
+
+  .menu_section {
+    width: 51% !important;
+  }
+}
+
+@media(max-width:425px)
+{
+  .mobile_navigation_menu {
+    width: 65% !important;
+  }
+}
+
+@media(max-width:555px)
+{
+  .logo_section{
+    width: 50% !important;
+  }
+}
 
 @media(min-width:1279px) and (max-width:1333px) {
   .logo_section {

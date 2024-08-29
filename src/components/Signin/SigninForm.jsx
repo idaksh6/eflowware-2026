@@ -24,7 +24,7 @@ const SigninForm = () => {
   };
 
   return (
-    <div className='bg-no-repeat bg-cover h-auto' style={{backgroundImage: `url(/assets/login/signup-bg.png)`}}>
+    <div className='bg-no-repeat bg-cover bg-fixed h-full' style={{backgroundImage: `url(/assets/login/signup-bg.png)`}}>
         <div className='container mx-auto'>
             
             <div className='md:py-6'>
@@ -207,7 +207,7 @@ const SigninForm = () => {
                                 </div>
                                 
                             </div>
-                            <Link to={"/Newproject"} className='inline-flex my-4 items-center font-medium px-12 py-2 text-base text-center text-white bg-orange rounded-lg hover:bg-orange focus:ring-4 focus:outline-none focus:ring-orange '>Sign Up</Link>
+                            <Link to={"/newProject"} className='inline-flex my-4 items-center font-medium px-12 py-2 text-base text-center text-white bg-orange rounded-lg hover:bg-orange focus:ring-4 focus:outline-none focus:ring-orange '>Sign Up</Link>
                         </div>
                     </div>
                 </form>
