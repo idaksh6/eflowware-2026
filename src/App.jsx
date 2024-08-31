@@ -10,6 +10,8 @@ import Home from './components/Home/Home';
 import Subscription from './components/SubscriptionModel/Subscription';
 import NewProject from './components/Signin/NewProject';
 import EditProject from './components/Signin/EditProject';
+import Login from './components/Login/login';
+import PasswordDisplay from './components/Login/PasswordDisplay';
 
 function App() {
   return (
@@ -25,6 +27,8 @@ function App() {
           <Route path="/step-by-step" element={<Subscription />} />
           <Route path="/newProject" element={<NewProject />} />
           <Route path="/EditProject" element={<EditProject />} />
+          <Route path="/login" element={<Login />} />
+          <Route path="/enter-password" element={<PasswordDisplay />} />
         </Routes>
       </Router>
     </div>
