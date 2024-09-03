@@ -1,9 +1,9 @@
 import React from 'react'
 import { Link } from 'react-router-dom'
 
-const SigninNext = () => {
+const SignupNext = () => {
   return (
-    <div className='bg-no-repeat bg-cover bg-fixed h-[calc(100vh_-78.5px)]' style={{backgroundImage: `url(/assets/login/signup-bg.png)`}}>
+    // <div className='bg-no-repeat bg-cover bg-fixed h-[calc(100vh_-78.5px)]' style={{backgroundImage: `url(/assets/login/signup-bg.png)`}}>
         <div className='container mx-auto lg:px-0 px-4'>
             <div className='md:py-20 py-10'>
                 <div className='flex justify-center '>
@@ -18,7 +18,7 @@ const SigninNext = () => {
                             
                             
                             <div className='text-center my-8'>
-                                <Link to="/SigninForm" className="inline-flex items-center font-medium px-12 py-2 text-base text-center text-white bg-[#ED7D31] rounded-lg hover:bg-[#ED7D31] focus:ring-4 focus:outline-none focus:ring-[#ED7D31] ">
+                                <Link to="/signup-form" className="inline-flex items-center font-medium px-12 py-2 text-base text-center text-white bg-[#ED7D31] rounded-lg hover:bg-[#ED7D31] focus:ring-4 focus:outline-none focus:ring-[#ED7D31] ">
                                     Next
                                 </Link>
                             </div>
@@ -31,8 +31,8 @@ const SigninNext = () => {
                 </div>
             </div>
         </div>
-    </div>
+    // </div>
   )
 }
 
-export default SigninNext
+export default SignupNext
