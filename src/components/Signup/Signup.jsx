@@ -1,12 +1,11 @@
 import React from "react";
 import { Link } from "react-router-dom";
 
-const Signin = () => {
+const Signup = () => {
   return (
-    <div
-      className="bg-no-repeat bg-cover bg-fixed h-[calc(100vh_-78.5px)]"
-      style={{ backgroundImage: `url(/assets/login/signup-bg.png)` }}
-    >
+    // <div className="bg-no-repeat bg-cover bg-fixed h-[calc(100vh_-78.5px)]"
+    //   style={{ backgroundImage: `url(/assets/login/signup-bg.png)` }}
+    // >
       <div className="container mx-auto lg:px-0 px-4">
         <div className="md:py-20 py-10">
           <div className="flex justify-center ">
@@ -50,7 +49,7 @@ const Signin = () => {
                 </div>
                 <div className="text-center mt-4">
                   <Link
-                    to={"/SigninVarify"}
+                    to={"/signup-varify"}
                     className="inline-flex items-center px-8 py-2 text-base text-center text-white bg-[#ED7D31] rounded-lg hover:bg-[#ED7D31] focus:ring-4 focus:outline-none focus:ring-[#ED7D31] "
                   >
                     Continue
@@ -61,8 +60,8 @@ const Signin = () => {
           </div>
         </div>
       </div>
-    </div>
+    // </div>
   );
 };
 
-export default Signin;
+export default Signup;
