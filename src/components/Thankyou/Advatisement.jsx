@@ -6,19 +6,19 @@ const Advatisement = () => {
         <div className='flex justify-center'> 
             <img className=" text-center"  src="assets/advatisement/Rectangle-42.png" alt="" />
         </div>
-        <div className=''> 
+        <div className='flex justify-center'> 
             <img className=" text-center" src="assets/advatisement/Rectangle 43.png" alt="" />
         </div>
-        <div className=''> 
+        <div className='flex justify-center'> 
             <img className=" text-center" src="assets/advatisement/Rectangle 44.png" alt="" />
         </div>
-        <div className=''> 
+        <div className='flex justify-center'> 
             <img className=" text-center" src="assets/advatisement/Rectangle 45.png" alt="" />
         </div>
-        <div className=''> 
+        <div className='flex justify-center'> 
             <img className=" text-center" src="assets/advatisement/Rectangle 46.png" alt="" />
         </div>
-        <div className=''> 
+        <div className='flex justify-center'> 
             <img className=" text-center" src="assets/advatisement/Rectangle 47.png" alt="" />
         </div>
         
