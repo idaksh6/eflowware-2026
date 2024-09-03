@@ -2,9 +2,9 @@ import React from 'react'
 
 const Advatisement = () => {
   return (
-    <div className='grid md:grid-cols-6 lg:grid-cols-3  grid-cols-2 gap-4 items-center py-4'>
-        <div className=''> 
-            <img className=" text-center" src="assets/advatisement/Rectangle-42.png" alt="" />
+    <div className='grid lg:grid-cols-6 md:grid-cols-3 sm:grid-cols-2 grid-cols-1   gap-4 items-center py-4 px-4'>
+        <div className='flex justify-center'> 
+            <img className=" text-center"  src="assets/advatisement/Rectangle-42.png" alt="" />
         </div>
         <div className=''> 
             <img className=" text-center" src="assets/advatisement/Rectangle 43.png" alt="" />
