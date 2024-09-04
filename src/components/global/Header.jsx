@@ -189,7 +189,7 @@ function Header() {
                   </button>
                 </Link>
               </div>
-              <Link to="/Signin" className="w-full">
+              <Link to="/signup" className="w-full">
                 <button className="bg-orange text-[15px] w-full font-semibold text-white px-4 py-2 rounded">
                   Sign Up for Free
                 </button>
