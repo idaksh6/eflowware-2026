@@ -10,17 +10,11 @@
     "preview": "vite preview"
   },
   "dependencies": {
-    "@emotion/react": "^11.13.3",
-    "@emotion/styled": "^11.13.0",
-    "@mui/icons-material": "^6.0.0",
-    "@mui/material": "^5.16.7",
     "array-move": "^4.0.0",
     "firebase": "^10.13.0",
     "react": "^18.3.1",
-    "react-beautiful-dnd": "^13.1.1",
     "react-dom": "^18.3.1",
     "react-router-dom": "^6.26.1",
-    "react-sortable-hoc": "^2.0.0",
     "react-sortablejs": "^6.1.4"
   },
   "devDependencies": {
