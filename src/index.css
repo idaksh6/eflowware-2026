@@ -86,6 +86,23 @@ body {
 }
 
 
+.process_builder_sidebar::-webkit-scrollbar{
+  display: none;
+}
+.process_builder_sidebar::-webkit-scrollbar{
+  scrollbar-width: none;
+}
+
+.custom-shadow {
+  box-shadow: 0px -4px 10px rgba(0, 0, 0, 0.1); 
+}
+
+.custom-left-shadow {
+  box-shadow: -4px 0px 10px rgba(0, 0, 0, 0.2);
+}
+
+
+
 
 @media(max-width:968px) {
   .heading_border::before {

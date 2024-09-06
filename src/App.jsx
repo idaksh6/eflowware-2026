@@ -20,12 +20,16 @@ import MotionTimer from "./components/Main/MotionTimer";
 import { ProjectProvider } from "./contexts/api/ProjectContext";
 import { IndustryProvider } from "./contexts/api/IndustryContext";
 import { MotionGroupProvider } from "./contexts/api/MotionGroupContext";
+import ProcessFrameCard from "./components/global/ProcessFrameCard";
+import ProcessBuilder from "./components/Process Builder/ProcessBuilder";
+
+
 
 function App() {
   return (
     <div className="">
       <Router>
-        <Header />
+       <Header />
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/signup" element={<Signup />} />
@@ -39,6 +43,8 @@ function App() {
           <Route path="/login" element={<Login />} />
           <Route path="/enter-password" element={<PasswordDisplay />} />
           <Route path="/forgot-password" element={<ForgotPassword />} />
+          <Route path="/process-frame" element={<ProcessFrameCard />} />
+          <Route path="/process-builder" element={<ProcessBuilder />} />
           <Route
             path="/edit-process"
             element={

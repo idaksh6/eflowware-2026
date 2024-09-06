@@ -1,4 +1,3 @@
-// src/context/ProjectContext.jsx
 import React, { createContext, useState, useEffect } from "react";
 
 // Create a context
@@ -92,24 +91,33 @@ const fetchProjects = () => {
 // Provider component
 export const ProjectProvider = ({ children }) => {
   const [projects, setProjects] = useState([]);
+  const [selectedProject, setSelectedProject] = useState(null); // New state for selected project
 
   // Function to fetch industries
   const loadProjects = async () => {
     try {
       const data = await fetchProjects();
       setProjects(data);
+      setSelectedProject(data[0]); // Set the first project as the default selected project
     } catch (error) {
-      console.error("Failed to fetch industries", error);
+      console.error("Failed to fetch projects", error);
     }
   };
 
   useEffect(() => {
-    // Fetch industries on component mount
+    // Fetch projects on component mount
     loadProjects();
   }, []);
 
   return (
-    <ProjectContext.Provider value={{ projects, fetchProjects: loadProjects }}>
+    <ProjectContext.Provider
+      value={{
+        projects,
+        fetchProjects: loadProjects,
+        selectedProject, 
+        setSelectedProject, 
+      }}
+    >
       {children}
     </ProjectContext.Provider>
   );
