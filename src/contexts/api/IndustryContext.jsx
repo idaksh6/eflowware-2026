@@ -12,6 +12,16 @@ const fetchIndustries = () => {
         { id: 1, name: "Pharmacy" },
         { id: 2, name: "Restaurant" },
         { id: 3, name: "Retail" },
+        { id: 4, name: "Pharmacy" },
+        { id: 5, name: "Restaurant" },
+        { id: 6, name: "Retail" },
+        { id: 7, name: "Pharmacy" },
+        { id: 8, name: "Restaurant" },
+        { id: 9, name: "Retail" },
+        { id: 10, name: "Pharmacy" },
+        { id: 11, name: "Restaurant" },
+        { id: 12, name: "Retail" },
+
         // Add more dummy industries as needed
       ]);
     }, 1000); // Simulate a delay
