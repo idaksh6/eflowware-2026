@@ -1,0 +1,20 @@
+/* IndustryComponent.css */
+
+/* Custom scrollbar styles for WebKit-based browsers */
+.custom-scrollbar::-webkit-scrollbar {
+  width: 8px; /* Thinner scrollbar width */
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+  background: #f1f1f1; /* Background color of the scrollbar track */
+  border-radius: 10px; /* Rounded corners for the track */
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+  background: rgb(237 125 49); /* Color of the scrollbar thumb */
+  border-radius: 10px; /* Rounded corners for the thumb */
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+  background: rgb(237 125 49); /* Darker shade when hovering */
+}
