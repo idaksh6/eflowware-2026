@@ -3,7 +3,7 @@ import ProjectCard from "./ProjectCard";
 
 function Sidebar() {
   return (
-    <div className="rounded-xl custom-left-shadow">
+    <div className="rounded-xl custom-left-shadow ">
       <div className="bg-black flex py-[18px] px-4 justify-between gap-2 rounded-tl-xl">
         <span className="text-white text-xl font-medium">Process Builder</span>
         <img src="/assets/ProcessBuilder/ToogleMenu.png" alt="" />
