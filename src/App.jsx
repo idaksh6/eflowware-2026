@@ -17,7 +17,7 @@ import ProjectSetup from "./components/Signup/ProjectSetup";
 import Thankyou from "./components/global/Thankyou";
 import EditProcess from "./components/EditProcess/EditProcess";
 import MotionTimer from "./components/MotionTimer/MotionTimer";
-import { ProjectProvider } from "./contexts/api/ProjectContext";
+
 import { IndustryProvider } from "./contexts/api/IndustryContext";
 import { MotionGroupProvider } from "./contexts/api/MotionGroupContext";
 import ProcessFrameCard from "./components/global/ProcessFrameCard";
@@ -48,9 +48,9 @@ function App() {
           <Route
             path="/edit-process"
             element={
-              <ProjectProvider>
+              
                 <EditProcess />
-              </ProjectProvider>
+             
             }
           />
           <Route

@@ -1,16 +1,14 @@
-import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import App from './App.jsx'
-import './index.css'
-import { ProjectProvider } from './contexts/api/ProjectContext.jsx'
-import { GroupProvider } from './contexts/api/ProjectGroupContext.jsx'
+import { StrictMode } from "react";
+import { createRoot } from "react-dom/client";
+import App from "./App.jsx";
+import "./index.css";
+import { ProcessBuilderProvider } from "./contexts/api/ProcessBuilderContext.jsx";
 
-createRoot(document.getElementById('root')).render(
+
+createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <ProjectProvider>
-      <GroupProvider>
+    <ProcessBuilderProvider>
       <App />
-      </GroupProvider>
-    </ProjectProvider>
-  </StrictMode>,
-)
+    </ProcessBuilderProvider>
+  </StrictMode>
+);

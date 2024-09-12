@@ -1,16 +1,7 @@
-import React, { useState } from "react";
+import React from "react";
 
-function NewGroupForm({handleClose }) {
-  const [isChecked, setIsChecked] = useState(false);
-
-
-  const handleChange = (event) => {
-    setIsChecked(event.target.checked);
-  };
+function NewGroupForm({handleClose}) {
  
-
-
-  
   return (
     <div className="container mx-auto">
       <div className="md:py-20 py-10">
