@@ -18,18 +18,16 @@ import Thankyou from "./components/global/Thankyou";
 import EditProcess from "./components/EditProcess/EditProcess";
 import MotionTimer from "./components/MotionTimer/MotionTimer";
 import { ProjectProvider } from "./contexts/api/ProjectContext";
-import { IndustryProvider } from "./contexts/api/IndustryContext";
-import { MotionGroupProvider } from "./contexts/api/MotionGroupContext";
+// import { IndustryProvider } from "./contexts/api/IndustryContext";
+import { MotionTimerProvider } from "./contexts/api/MotionTimerContext";
 import ProcessFrameCard from "./components/global/ProcessFrameCard";
 import ProcessBuilder from "./components/Process Builder/ProcessBuilder";
-
-
 
 function App() {
   return (
     <div className="">
       <Router>
-       <Header />
+        <Header />
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/signup" element={<Signup />} />
@@ -56,11 +54,9 @@ function App() {
           <Route
             path="/motion-timer"
             element={
-              <IndustryProvider>
-                <MotionGroupProvider>
-                  <MotionTimer />
-                </MotionGroupProvider>
-              </IndustryProvider>
+              <MotionTimerProvider>
+                <MotionTimer />
+              </MotionTimerProvider>
             }
           />
           <Route path="/thank-you" element={<Thankyou />} />
