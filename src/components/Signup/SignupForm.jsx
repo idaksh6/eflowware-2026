@@ -201,7 +201,7 @@ const SigninForm = () => {
                                             {/* </div> */}
                                         </div>
                                         <div>
-                                            <span className='text-xs font-normal text-[#000000]'>For Others, please <Link className='text-orange underline underline-offset-1' data-modal-target="authentication-modal" data-modal-toggle="authentication-modal" aria-haspopup="dialog" aria-expanded={isModalOpen} aria-controls="hs-scroll-inside-viewport-modal" onClick={handleOpenModal} to="#">click here </Link> to fill in the form so that our Expert can contact you to create this new Industry Segment, just for you.</span>
+                                            <span className='text-xs font-normal text-[#000000]'>For Others, please <Link className='text-orange underline underline-offset-1' data-modal-target="crud-modal" data-modal-toggle="crud-modal" onClick={handleOpenModal} to="#">click here </Link> to fill in the form so that our Expert can contact you to create this new Industry Segment, just for you.</span>
                                         </div>
                                     </div>
                                 </div>
@@ -216,38 +216,40 @@ const SigninForm = () => {
 
         
 
-      {isModalOpen && (
-        <div id="hs-scroll-inside-viewport-modal" className="fixed inset-0 z-[80] flex items-center justify-center bg-black bg-opacity-50"role="dialog" tabIndex="-1" aria-labelledby="hs-scroll-inside-viewport-modal-label">
-            <div className="bg-white shadow-md rounded-xl p-4 max-w-2xl w-full md:h-fit h-[90%] md:mx-4 md:my-4 mx-4 my-20 overflow-hidden">
-            
-                <div className='flex justify-end'>
-                    <button type="button" className="p-2 rounded-full border border-[#000000] text-[#000000] bg-gray-100 text-gray-800 hover:bg-gray-200 focus:outline-none focus:bg-gray-200    " aria-label="Close"onClick={handleCloseModal}>
-                        <span className="sr-only">Close</span>
-                        <svg className="w-4 h-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                            <path d="M18 6 6 18"></path>
-                            <path d="m6 6 12 12"></path>
-                        </svg>
-                    </button>
-                </div>
-                <div className=" ">
-                    <h3 className="font-medium text-xl text-[#00000080] text-center pb-4" >
-                        Talk to our Experts
-                    </h3>
-                    <p className='font-normal text-sm text-[#00000080] text-center'>Please provide us with the following information and one of our expert will reach out to you within 3 working days</p>
+    {isModalOpen && (
+        <div id="crud-modal" tabIndex="-1" aria-hidden="true" className=" overflow-y-auto overflow-x-hidden fixed bottom-0 top-0 right-0 left-0 z-50 bg-black bg-opacity-50 flex justify-center items-center w-full md:inset-0  max-h-full">
+            <div className="relative p-4 w-full max-w-2xl max-h-full"> 
+                
+                <div className="relative bg-white rounded-lg shadow dark:bg-gray-700">
+                
+                    <div className='flex justify-end p-4'>
+                        <button type="button" className="p-2 rounded-full border border-[#000000] text-[#000000] bg-gray-100 text-gray-800 hover:bg-gray-200 focus:outline-none focus:bg-gray-200    " aria-label="Close"onClick={handleCloseModal}>
+                            <span className="sr-only">Close</span>
+                            <svg className="w-4 h-4" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                                <path d="M18 6 6 18"></path>
+                                <path d="m6 6 12 12"></path>
+                            </svg>
+                        </button>
+                    </div>
+                    <div className=" ">
+                        <h3 className="font-medium text-xl text-[#00000080] text-center pb-4" >
+                            Talk to our Experts
+                        </h3>
+                        <p className='font-normal text-sm text-[#00000080] text-center px-2'>Please provide us with the following information and one of our expert will reach out to you within 3 working days</p>
+                        
+                    </div>
                     
-                </div>
-                <div className="p-4 overflow-y-auto  md:max-h-96 max-h-72">
-                    <div className="space-y-4">
-                        <form action="">
-                            <div className="mb-4.5 py-2 flex  gap-6 md:flex-row flex-col">
+                    <form className="p-4 md:p-5">
+                        <div className="grid gap-4 mb-4 grid-cols-2">
+                            <div className="col-span-2 sm:col-span-1">
                                 <div className="w-full ">
                                     <label className="mb-3 block text-sm font-medium text-[#00000080] ">
                                         First Name*
                                     </label>
                                     <input type="text" required placeholder="First Name" className="w-full text-sm rounded border border-[#DEDEDE] bg-transparent px-5 py-2 font-normal text-[#00000080] outline-none transition focus:border-primary active:border-primary disabled:cursor-default disabled:bg-whiter "/>
                                 </div>
-
-                                
+                            </div>
+                            <div className="col-span-2 sm:col-span-1">
                                 <div className="w-full ">
                                     <label className="mb-3 block text-sm font-medium text-[#00000080] ">
                                     Surname / Last Name*
@@ -255,16 +257,15 @@ const SigninForm = () => {
                                     <input type="text" placeholder="Surname / Last Name" required className="w-full text-sm rounded border border-[#DEDEDE] bg-transparent px-5 py-2 font-normal text-[#00000080] outline-none transition focus:border-primary active:border-primary disabled:cursor-default disabled:bg-whiter"/>
                                 </div>
                             </div>
-
-                            <div className="mb-4.5 py-2 flex  gap-6 md:flex-row flex-col">
+                            <div className="col-span-2 sm:col-span-1">
                                 <div className="w-full ">
                                     <label className="mb-3 block text-sm font-medium text-[#00000080] ">
                                         Company Email*
                                     </label>
                                     <input type="email" required placeholder="Email" className="w-full text-sm rounded border border-[#DEDEDE] bg-transparent px-5 py-2 font-normal text-[#00000080] outline-none transition focus:border-primary active:border-primary disabled:cursor-default disabled:bg-whiter "/>
                                 </div>
-
-                                
+                            </div>
+                            <div className="col-span-2 sm:col-span-1">
                                 <div className="w-full ">
                                     <label className="mb-3 block text-sm font-medium text-[#00000080] ">
                                     Contact No.
@@ -272,8 +273,7 @@ const SigninForm = () => {
                                     <input type="text" placeholder="Contact No." required className="w-full rounded border text-sm border-[#DEDEDE] bg-transparent px-5 py-2 font-normal text-[#00000080] outline-none transition focus:border-primary active:border-primary disabled:cursor-default disabled:bg-whiter"/>
                                 </div>
                             </div>
-
-                            <div className="mb-4.5 py-2 flex  gap-6 md:flex-row flex-col">
+                            <div className="col-span-2 sm:col-span-1">
                                 <div className="w-full ">
                                     <label className="mb-3 block text-sm font-medium text-[#00000080] ">
                                     Country*
@@ -286,7 +286,8 @@ const SigninForm = () => {
                                     </select>
                                 </div>
 
-                                
+                            </div>
+                            <div className="col-span-2 sm:col-span-1">
                                 <div className="w-full ">
                                     <label className="mb-3 block text-sm font-medium text-[#00000080] ">
                                     Industry*
@@ -298,9 +299,9 @@ const SigninForm = () => {
                                         <option value="3">Industry 3</option>
                                     </select>
                                 </div>
-                            </div>
 
-                            <div className="mb-4.5 py-2 flex  gap-6 md:flex-row flex-col">
+                            </div>
+                            <div className="col-span-2">
                                 <div className="w-full ">
                                     <label className="mb-3 block text-sm font-medium text-[#00000080] ">
                                         Please tell us what you would like to know or discuss? *
@@ -308,20 +309,18 @@ const SigninForm = () => {
                                     <textarea rows={'4'} className='w-full rounded border text-sm text-[#00000080] border-[#DEDEDE] bg-transparent px-5 py-2 font-normal outline-none transition focus:border-primary active:border-primary disabled:cursor-default disabled:bg-whiter ' placeholder='I would like to add a new Industry Segment call “Transportation”' name="" id=""></textarea>
                                 </div>
                             </div>
-                            <div className="mb-4.5 py-2 flex  gap-6 md:flex-row flex-col">
+                            <div className="col-span-2">
                                 <div className="w-full flex items-center">
                                     <input id="checkbox" type="checkbox" value="" className="w-4 h-4 text-blue-600 border-[#00000080] rounded "/>
                                     <label htmlFor="checkbox" className="ms-2 text-xs font-normal text-[#00000080]">By checking the box and clicking “Submit”, you are agreeing to Flowware’s Privacy Statement.</label>
                                 </div>
                             </div>
-                            <div>
-                            <button type='submit' className='inline-flex my-4 items-center font-medium px-12 py-2 text-base text-center text-white bg-orange rounded-lg hover:bg-orange focus:ring-4 focus:outline-none focus:ring-orange '>Submit</button>
-                            </div>
-                        </form>
-                    </div>
+                        </div>
+                        <button type='submit' className='inline-flex my-4 items-center font-medium px-12 py-2 text-base text-center text-white bg-orange rounded-lg hover:bg-orange focus:ring-4 focus:outline-none focus:ring-orange '>Submit</button>
+                    </form>
                 </div>
             </div>
-        </div>
+        </div> 
         )}
     </div>
   )
