@@ -1,0 +1,6 @@
+/* MarketingPositionNew.module.css or MarketingPositionNew.css */
+@media (min-width: 1024px) and (max-width: 1334px) {
+  .custom-width {
+    width: 100px;
+  }
+}

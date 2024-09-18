@@ -1,23 +1,21 @@
-import React, { useState, useEffect, useCallback, useRef } from "react";
-import { Reorder, motion } from "framer-motion";
+import React from "react";
+import { motion, AnimatePresence } from "framer-motion";
 
 const MotionDetail = ({
   expandedGroupId,
   group,
   motionDetails,
   loadingDetails,
-  fetchMotionDetails,
 }) => {
   return (
-    <>
+    <AnimatePresence>
       {expandedGroupId === group.id && (
         <motion.div
-          className="bg-gray-100 w-full overflow-auto"
-          layout // Automatically animate layout changes
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
-          transition={{ duration: 0.2 }} // Control the speed of the transition
+          initial={{ height: 0, opacity: 0 }}
+          animate={{ height: "auto", opacity: 1 }}
+          exit={{ height: 0, opacity: 0 }}
+          transition={{ duration: 0.4, ease: "easeInOut" }}
+          className="bg-gray-100 w-full overflow-hidden overflow-x-auto "
         >
           {loadingDetails ? (
             <div></div>
@@ -92,8 +90,8 @@ const MotionDetail = ({
               </thead>
               <tbody>
                 {motionDetails.map((detail, index) => (
-                  <tr key={index} className="">
-                    <td className="relative pl-[30px] pt-0 pb-0 flex justify-center items-start ">
+                  <tr key={index}>
+                    <td className="relative pl-[30px] pt-0 pb-0 flex justify-center items-start">
                       <img
                         src={`assets/main/${
                           index === motionDetails.length - 1
@@ -145,7 +143,7 @@ const MotionDetail = ({
           )}
         </motion.div>
       )}
-    </>
+    </AnimatePresence>
   );
 };
 

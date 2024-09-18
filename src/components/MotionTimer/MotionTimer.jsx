@@ -1,10 +1,9 @@
-import React, { useState, useEffect, useCallback, useRef } from "react";
-// import { useIndustries } from "../../contexts/api/IndustryContext";
-import { useMotionTimer } from "../../contexts/api/MotionTimerContext";
-import IndustryList from "./IndustryList"; // Import the new component
+import React, { useState, useEffect, useRef } from "react";
+import IndustryList from "./IndustryList";
 import MotionGroup from "./MotionGroup";
 import ContextMenu from "./ContextMenu";
 import SelectedIndustry from "./SelectedIndustry";
+import { useMotionTimer } from "../../contexts/api/MotionTimerContext";
 
 const MotionTimer = () => {
   const {
@@ -17,6 +16,7 @@ const MotionTimer = () => {
     loadingDetails,
     fetchMotionGroups,
     fetchMotionDetails,
+    defaultIndustry,
   } = useMotionTimer();
 
   const [selectedIndustry, setSelectedIndustry] = useState(null);
@@ -25,22 +25,27 @@ const MotionTimer = () => {
   const [contextMenu, setContextMenu] = useState(null);
   const contextMenuRef = useRef(null);
 
+  useEffect(() => {
+    // Set the first industry as selected on load
+    if (industries.length > 0) {
+      setSelectedIndustry(industries[0]);
+    }
+  }, [industries]);
+
   return (
-    <div className="flex flex-col rounded-xl md:flex-row m-10 h-auto shadow-2xl ">
-      {/* Industry List Component  */}
+    <div className="flex flex-col rounded-xl md:flex-row mt-11 h-auto shadow-2xl container mx-auto">
       <IndustryList
         industries={industries}
         selectedIndustry={selectedIndustry}
         setSelectedIndustry={setSelectedIndustry}
         loading={loading}
       />
-      {/* Industry List Component */}
-
       <section className="w-full pt-5 text-left bg-white text-black rounded-r-lg shadow-lg">
-        {/* Selected Industry Component */}
-        <SelectedIndustry selectedIndustry={selectedIndustry} />
-
-        {/* Motion Group Component */}
+        <SelectedIndustry
+          selectedIndustry={selectedIndustry}
+          defaultIndustry={defaultIndustry}
+          loading={loading}
+        />
         <MotionGroup
           motionGroups={motionGroups}
           motionDetails={motionDetails}
@@ -57,10 +62,7 @@ const MotionTimer = () => {
           setContextMenu={setContextMenu}
           selectedIndustry={selectedIndustry}
         />
-        {/* Motion Group Component */}
       </section>
-
-      {/* Context Menu component */}
       <ContextMenu
         contextMenu={contextMenu}
         contextMenuRef={contextMenuRef}
@@ -69,7 +71,6 @@ const MotionTimer = () => {
         motionGroups={motionGroups}
         setMotionGroups={setMotionGroups}
       />
-      {/* Context Menu component */}
     </div>
   );
 };

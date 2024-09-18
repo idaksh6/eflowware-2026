@@ -15,11 +15,15 @@ import PasswordDisplay from "./components/Login/PasswordDisplay";
 import ForgotPassword from "./components/Login/ForgotPassword";
 import ProjectSetup from "./components/Signup/ProjectSetup";
 import Thankyou from "./components/global/Thankyou";
-import EditProcess from "./components/EditProcess/EditProcess";
+import ProjectLists from "./components/ProjectLists/ProjectLists";
 import MotionTimer from "./components/MotionTimer/MotionTimer";
 import { MotionTimerProvider } from "./contexts/api/MotionTimerContext";
+import { ProcessBuilderProvider } from "./contexts/api/ProcessBuilderContext";
 import ProcessFrameCard from "./components/global/ProcessFrameCard";
 import ProcessBuilder from "./components/Process Builder/ProcessBuilder";
+import ExecutiveDashboard from "./components/ExecutiveDashboard/ExecutiveDashboard";
+import SelectProject from "./components/ExecutiveDashboard/SelectProject";
+import { ExecutiveDashboardProvider } from "./contexts/api/ExecutiveDashboardContext";
 
 function App() {
   return (
@@ -41,12 +45,16 @@ function App() {
           <Route path="/forgot-password" element={<ForgotPassword />} />
           <Route path="/process-frame" element={<ProcessFrameCard />} />
           <Route path="/process-builder" element={<ProcessBuilder />} />
+
           <Route
             path="/edit-process"
-            element={  
-                <EditProcess />
+            element={
+              <ProcessBuilderProvider>
+                <ProjectLists />
+              </ProcessBuilderProvider>
             }
           />
+
           <Route
             path="/motion-timer"
             element={
@@ -55,6 +63,18 @@ function App() {
               </MotionTimerProvider>
             }
           />
+
+          <Route path="/executive-dashboard" element={<SelectProject />} />
+
+          <Route
+            path="/executive-dashboard/:projectId"
+            element={
+              <ExecutiveDashboardProvider>
+                <ExecutiveDashboard />
+              </ExecutiveDashboardProvider>
+            }
+          />
+
           <Route path="/thank-you" element={<Thankyou />} />
         </Routes>
       </Router>
