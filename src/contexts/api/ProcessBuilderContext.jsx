@@ -13,7 +13,7 @@ export const ProcessBuilderProvider = ({ children }) => {
 
 
   useEffect(() => {
-    const storedProject = localStorage.getItem('selectedProject');
+    const storedProject = localStorage.getItem("selectedProject");
     if (storedProject) {
       setSelectedProject(JSON.parse(storedProject));
     }
@@ -21,14 +21,16 @@ export const ProcessBuilderProvider = ({ children }) => {
 
   useEffect(() => {
     if (selectedProject) {
-      localStorage.setItem('selectedProject', JSON.stringify(selectedProject));
+      localStorage.setItem("selectedProject", JSON.stringify(selectedProject));
     }
   }, [selectedProject]);
 
   const fetchProjects = async () => {
     try {
-      const response = await axios.get("https://flowware.free.mockoapp.net/api/projects");
-      setProjects(response.data);
+      const response = await axios.get(
+        "https://flowware.free.mockoapp.net/api/projects"
+      );
+      setProjects(response.data.data);
     } catch (err) {
       console.error("Failed to fetch projects:", err);
     }
@@ -36,7 +38,9 @@ export const ProcessBuilderProvider = ({ children }) => {
 
   const fetchGroups = async (projectId) => {
     try {
-      const response = await axios.get(`https://flowware.free.mockoapp.net/api/projects/${projectId}/groups`);
+      const response = await axios.get(
+        `https://flowware.free.mockoapp.net/api/projects/${projectId}/groups`
+      );
       setGroups(response.data);
     } catch (err) {
       console.error("Failed to fetch groups:", err);
@@ -56,7 +60,9 @@ export const ProcessBuilderProvider = ({ children }) => {
 
   const fetchTasks = async (processId) => {
     try {
-      const response = await axios.get(`https://flowware.free.mockoapp.net/api/processes/${processId}/tasks`);
+      const response = await axios.get(
+        `https://flowware.free.mockoapp.net/api/processes/${processId}/tasks`
+      );
       setTasks(response.data);
     } catch (err) {
       console.error("Failed to fetch tasks:", err);

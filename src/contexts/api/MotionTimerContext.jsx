@@ -10,32 +10,54 @@ export const useMotionTimer = () => {
 export const MotionTimerProvider = ({ children }) => {
   const [industries, setIndustries] = useState([]);
   const [motionGroups, setMotionGroups] = useState([]);
-  const [motionDetails, setMotionDetails] = useState([]); // New state for motion details
+  const [motionDetails, setMotionDetails] = useState([]);
   const [loading, setLoading] = useState(true);
-  const [loadingGroups, setLoadingGroups] = useState(false);
-  const [loadingDetails, setLoadingDetails] = useState(false); // New loading state for details
+  const [loadingGroups, setLoadingGroups] = useState(true);
+  const [loadingDetails, setLoadingDetails] = useState(false);
+  const [selectedIndustry, setSelectedIndustry] = useState(null);
+  const [error, setError] = useState(null);
+
+  // Replace with actual userId and token
+  const userId = 1; // Static userId for now
+  const token = "2121212"; // Replace this with the actual JWT token
+
+  // Set up axios with Authorization header
+  const axiosInstance = axios.create({
+    headers: {
+      Authorization: `Bearer ${token}`,
+      "Content-Type": "application/json",
+    },
+  });
 
   // Fetch industries on mount
   useEffect(() => {
     const fetchIndustries = async () => {
+      setLoading(true);
       try {
-        const response = await axios.get(
-          "https://flowware.free.mockoapp.net/api/industries"
+        const response = await axiosInstance.get(
+          `https://flowware.free.mockoapp.net/api/user-industries/${userId}`
         );
-        setIndustries(response.data);
+        setIndustries(response.data.data);
       } catch (error) {
         console.error("Error fetching industries:", error);
+        setError("Failed to load industries.");
       } finally {
         setLoading(false);
       }
     };
 
     fetchIndustries();
-  }, []);
+  }, [userId]);
 
-  // Fetch motion groups based on selected industry
+  useEffect(() => {
+    if (selectedIndustry) {
+      fetchMotionGroups(selectedIndustry.id);
+    }
+  }, [selectedIndustry]);
+
   const fetchMotionGroups = async (industryId) => {
     setLoadingGroups(true);
+
     try {
       const response = await axios.get(
         `https://flowware.free.mockoapp.net/api/motiongroups/${industryId}`
@@ -48,16 +70,15 @@ export const MotionTimerProvider = ({ children }) => {
     }
   };
 
-  // Fetch motion details based on selected motion group
   const fetchMotionDetails = async (groupId) => {
     setLoadingDetails(true);
-    setMotionDetails([]); // Clear motion details before fetching new ones
+    setMotionDetails([]);
 
     try {
       const response = await axios.get(
         `https://flowware.free.mockoapp.net/api/motiondetails/${groupId}`
       );
-      setMotionDetails(response.data.motion_details || []); // Ensure it's an empty array if no data
+      setMotionDetails(response.data.motion_details || []);
     } catch (error) {
       console.error("Error fetching motion details:", error);
     } finally {
@@ -74,9 +95,11 @@ export const MotionTimerProvider = ({ children }) => {
         setMotionGroups,
         loading,
         loadingGroups,
-        loadingDetails, // Expose the loading state for details
+        loadingDetails,
         fetchMotionGroups,
         fetchMotionDetails,
+        selectedIndustry,
+        setSelectedIndustry,
       }}
     >
       {children}

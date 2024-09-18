@@ -1,15 +1,16 @@
 import React from "react";
+import Skeleton from "react-loading-skeleton";
 
-const SelectedIndustry = ({ selectedIndustry }) => {
+const SelectedIndustry = ({ selectedIndustry, loading }) => {
   return (
-    <>
-      {selectedIndustry ? (
+    <div>
+      {loading ? (
+        <Skeleton width={200} height={20} className="ml-6" />
+      ) : selectedIndustry ? (
         <h1 className="text-lg pl-6 font-medium">{selectedIndustry.name}</h1>
-      ) : (
-        <h1 className="text-lg pl-6 text-gray-500">No industry selected</h1>
-      )}
+      ) : null}
       <div className="border-b border-[#ADADAD] mt-3 mb-4"></div>
-    </>
+    </div>
   );
 };
 
