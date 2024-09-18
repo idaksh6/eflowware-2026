@@ -1,21 +1,17 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
 import axios from "axios";
 
-// Create the context
 const ProcessBuilderContext = createContext();
 
-// Provider Component
 export const ProcessBuilderProvider = ({ children }) => {
   const [projects, setProjects] = useState([]);
   const [groups, setGroups] = useState([]);
-  const [processes, setProcesses] = useState([]);
+  const [process, setProcess] = useState([]);
   const [tasks, setTasks] = useState([]);
-
   const [selectedProject, setSelectedProject] = useState(null);
   const [selectedGroup, setSelectedGroup] = useState(null);
-  const [selectedProcess, setSelectedProcess] = useState(null);
 
-  // Load selected project from local storage on initial render
+
   useEffect(() => {
     const storedProject = localStorage.getItem('selectedProject');
     if (storedProject) {
@@ -23,14 +19,12 @@ export const ProcessBuilderProvider = ({ children }) => {
     }
   }, []);
 
-  // Save selected project to local storage whenever it changes
   useEffect(() => {
     if (selectedProject) {
       localStorage.setItem('selectedProject', JSON.stringify(selectedProject));
     }
   }, [selectedProject]);
 
-  // Fetch all projects
   const fetchProjects = async () => {
     try {
       const response = await axios.get("https://flowware.free.mockoapp.net/api/projects");
@@ -40,7 +34,6 @@ export const ProcessBuilderProvider = ({ children }) => {
     }
   };
 
-  // Fetch groups for the selected project
   const fetchGroups = async (projectId) => {
     try {
       const response = await axios.get(`https://flowware.free.mockoapp.net/api/projects/${projectId}/groups`);
@@ -50,17 +43,17 @@ export const ProcessBuilderProvider = ({ children }) => {
     }
   };
 
-  // Fetch processes for the selected group
-  const fetchProcesses = async (groupId) => {
+  const fetchProcesses = async () => {
     try {
-      const response = await axios.get(`https://flowware.free.mockoapp.net/api/groups/${groupId}/processes`);
-      setProcesses(response.data);
+      const response = await axios.get(`https://flowware.free.mockoapp.net/api/groups/1/processes`);
+      setProcess(response.data);
     } catch (err) {
       console.error("Failed to fetch processes:", err);
     }
   };
+  
+  
 
-  // Fetch tasks for the selected process
   const fetchTasks = async (processId) => {
     try {
       const response = await axios.get(`https://flowware.free.mockoapp.net/api/processes/${processId}/tasks`);
@@ -75,7 +68,7 @@ export const ProcessBuilderProvider = ({ children }) => {
       value={{
         projects,
         groups,
-        processes,
+        process,
         tasks,
         fetchProjects,
         fetchGroups,
@@ -85,8 +78,6 @@ export const ProcessBuilderProvider = ({ children }) => {
         setSelectedProject,
         selectedGroup,
         setSelectedGroup,
-        selectedProcess,
-        setSelectedProcess
       }}
     >
       {children}
@@ -94,7 +85,6 @@ export const ProcessBuilderProvider = ({ children }) => {
   );
 };
 
-// Custom hook for using the context
 export const useProcessBuilder = () => {
   return useContext(ProcessBuilderContext);
 };

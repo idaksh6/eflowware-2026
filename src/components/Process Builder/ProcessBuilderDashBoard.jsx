@@ -5,10 +5,10 @@ import ProcessBody from "./ProcessBody";
 function ProcessBuilderDashBoard() {
   return (
     <div className="flex ">
-      <div className="w-[27%]">
+      <div className="w-[26%]">
         <Sidebar />
       </div>
-      <div className="w-[73%] bg-white shadow-xl rounded-br-xl">
+      <div className="w-[74%] bg-white shadow-xl rounded-br-xl">
         <ProcessBody />
       </div>
     </div>

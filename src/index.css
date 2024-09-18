@@ -102,6 +102,17 @@ body {
 }
 
 
+.task_builder li.active{
+  color: var(--orange);
+  border: 1px solid #DEE2E6;
+  border-top-left-radius: 6px;
+  border-top-right-radius: 6px;
+  border-bottom: none;
+}
+.task_builder td{
+  vertical-align: middle;
+}
+
 
 
 @media(max-width:968px) {

@@ -5,7 +5,7 @@ import MotionDetail from "./MotionDetail";
 
 const MotionGroup = ({
   motionGroups,
-  motionDetails,
+  motionDetails, 
   setMotionGroups,
   loadingDetails,
   expandedGroupId,
