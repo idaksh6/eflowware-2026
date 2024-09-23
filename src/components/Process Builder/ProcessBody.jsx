@@ -14,6 +14,8 @@ const ProcessBody = () => {
   const [selectedGroupName, setSelectedGroupName] = useState("");
   const [selectedProcessName, setSelectedProcessName] = useState("");
   const [showGroups, setShowGroups] = useState(true);
+  const [showProcess, setshowProcess] = useState(true);
+  
   const [showProcessCard, setShowProcessCard] = useState(false); // Manage process card visibility
 
   const handleSubmitNewGroup = () => {
@@ -75,7 +77,7 @@ const ProcessBody = () => {
     if (selectedProject) {
       fetchGroups(selectedProject.ProjectId);
     }
-  }, [selectedProject, fetchGroups]);
+  }, []);
 
   // Determine if TasksBuilder is visible
   const isTasksBuilderVisible = !!selectedProcessName;
@@ -160,7 +162,7 @@ const ProcessBody = () => {
         )}
         <div>
           {showProcessCard ? (
-            <ProcessCard groupId={selectedGroupId} onProcessClick={handleProcessClick} />
+           showProcess && <ProcessCard groupId={selectedGroupId} onProcessClick={handleProcessClick} />
           ) : (
             showGroups && <GroupsCard onGroupClick={handleGroupClick} />
           )}

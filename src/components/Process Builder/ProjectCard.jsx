@@ -20,7 +20,7 @@ const ProjectCard = () => {
 
   useEffect(() => {
     fetchProjects();
-  }, [fetchProjects]);
+  }, []);
 
   const handleProjectClick = (project) => {
     setSelectedProject(project);

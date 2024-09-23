@@ -30,7 +30,7 @@ export const ProcessBuilderProvider = ({ children }) => {
       const response = await axios.get(
         "https://flowware.free.mockoapp.net/api/projects"
       );
-      setProjects(response.data.data);
+      setProjects(response.data);
     } catch (err) {
       console.error("Failed to fetch projects:", err);
     }
