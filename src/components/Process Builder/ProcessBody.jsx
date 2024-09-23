@@ -162,7 +162,7 @@ const ProcessBody = () => {
         )}
         <div>
           {showProcessCard ? (
-           showProcess && <ProcessCard groupId={selectedGroupId} onProcessClick={handleProcessClick} />
+            <ProcessCard groupId={selectedGroupId} onProcessClick={handleProcessClick} />
           ) : (
             showGroups && <GroupsCard onGroupClick={handleGroupClick} />
           )}

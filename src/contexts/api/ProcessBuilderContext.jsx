@@ -11,7 +11,6 @@ export const ProcessBuilderProvider = ({ children }) => {
   const [selectedProject, setSelectedProject] = useState(null);
   const [selectedGroup, setSelectedGroup] = useState(null);
 
-
   useEffect(() => {
     const storedProject = localStorage.getItem("selectedProject");
     if (storedProject) {
@@ -47,16 +46,38 @@ export const ProcessBuilderProvider = ({ children }) => {
     }
   };
 
-  const fetchProcesses = async () => {
+  /** Code by abhishek to fetch process */
+  // const fetchProcesses = async () => {
+  //   try {
+  //     const response = await axios.get(
+  //       `https://flowware.free.mockoapp.net/api/groups/1/processes`
+  //     );
+  //     setProcess(response.data);
+  //   } catch (err) {
+  //     console.error("Failed to fetch processes:", err);
+  //   }
+  // };
+
+  const fetchProcesses = async (groupId) => {
     try {
-      const response = await axios.get(`https://flowware.free.mockoapp.net/api/groups/1/processes`);
-      setProcess(response.data);
+      const response = await axios.get(
+        `https://flowware.free.mockoapp.net/api/groups/${groupId}/processes`
+      );
+      // Assuming each process has a 'groupId' field to link it back to its group
+      const processesWithGroupId = response.data.map((process) => ({
+        ...process,
+        groupId,
+      }));
+      setProcess((prevProcesses) => [
+        ...prevProcesses,
+        ...processesWithGroupId,
+      ]);
+
+      console.log(process);
     } catch (err) {
       console.error("Failed to fetch processes:", err);
     }
   };
-  
-  
 
   const fetchTasks = async (processId) => {
     try {
