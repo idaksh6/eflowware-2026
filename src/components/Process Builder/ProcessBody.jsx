@@ -75,7 +75,7 @@ const ProcessBody = () => {
     if (selectedProject) {
       fetchGroups(selectedProject.ProjectId);
     }
-  }, [selectedProject, fetchGroups]);
+  }, []);
 
   // Determine if TasksBuilder is visible
   const isTasksBuilderVisible = !!selectedProcessName;
@@ -160,7 +160,10 @@ const ProcessBody = () => {
         )}
         <div>
           {showProcessCard ? (
-            <ProcessCard groupId={selectedGroupId} onProcessClick={handleProcessClick} />
+            <ProcessCard
+              groupId={selectedGroupId}
+              onProcessClick={handleProcessClick}
+            />
           ) : (
             showGroups && <GroupsCard onGroupClick={handleGroupClick} />
           )}

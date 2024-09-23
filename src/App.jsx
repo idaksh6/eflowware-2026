@@ -24,6 +24,7 @@ import ProcessBuilder from "./components/Process Builder/ProcessBuilder";
 import ExecutiveDashboard from "./components/ExecutiveDashboard/ExecutiveDashboard";
 import SelectProject from "./components/ExecutiveDashboard/SelectProject";
 import { ExecutiveDashboardProvider } from "./contexts/api/ExecutiveDashboardContext";
+import { CustomizedReports } from "./components/CustomizedReports/CustomizedReports";
 
 function App() {
   return (
@@ -74,6 +75,8 @@ function App() {
               </ExecutiveDashboardProvider>
             }
           />
+
+          <Route path="/customized-reports" element={<CustomizedReports />} />
 
           <Route path="/thank-you" element={<Thankyou />} />
         </Routes>

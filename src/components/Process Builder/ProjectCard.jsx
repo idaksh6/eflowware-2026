@@ -13,14 +13,14 @@ const ProjectCard = () => {
     selectedProject,
     setSelectedGroup,
     setShowProcessCard,
-    updateSelectedGroup // Add this
+    updateSelectedGroup, // Add this
   } = useProcessBuilder();
 
   const [selectedGroupId, setSelectedGroupId] = useState(null);
 
   useEffect(() => {
     fetchProjects();
-  }, [fetchProjects]);
+  }, []);
 
   const handleProjectClick = (project) => {
     setSelectedProject(project);
@@ -86,7 +86,8 @@ const ProjectCard = () => {
                     {group.name} ({group.groupId})
                   </h4>
                 </div>
-                {selectedGroupId === group.groupId && renderProcessesForGroup(group.groupId)}
+                {selectedGroupId === group.groupId &&
+                  renderProcessesForGroup(group.groupId)}
               </div>
             ))}
           </div>
