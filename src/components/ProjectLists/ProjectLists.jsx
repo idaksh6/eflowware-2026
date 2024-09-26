@@ -3,6 +3,7 @@ import { useProcessBuilder } from "../../contexts/api/ProcessBuilderContext";
 import { useLocation, useNavigate } from "react-router-dom"; // Import necessary hooks
 import Skeleton from "react-loading-skeleton"; // Import Skeleton
 import "react-loading-skeleton/dist/skeleton.css"; // Skeleton styles
+import { useTranslation } from "react-i18next";
 
 const ProjectLists = () => {
   const { projects, fetchProjects } = useProcessBuilder(); // Fetch data from context
@@ -11,16 +12,18 @@ const ProjectLists = () => {
 
   const [loading, setLoading] = useState(true); // Add loading state
 
-  // Set the title based on the route
+  const { t, i18n } = useTranslation();
+
+  // Set the title based on the route and language
   const title =
     location.pathname === "/executive-dashboard"
-      ? "Select Project to Display Board"
-      : "Select Project to Edit";
+      ? t("select_project_display") // Translation key for displaying the project board
+      : t("select_project_edit"); // Translation key for editing the project
 
   useEffect(() => {
     // Fetch projects when component mounts
     fetchProjects().finally(() => setLoading(false)); // Set loading to false when data is fetched
-  }, [fetchProjects]);
+  }, [i18n.language]); // Refetch when language changes
 
   // Handle project click
   const handleProjectClick = (projectId) => {

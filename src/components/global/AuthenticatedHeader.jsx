@@ -1,9 +1,14 @@
 import React, { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import Logo from "./Logo";
+import { useTranslation } from "react-i18next";
 
 function AuthenticatedHeader() {
-  const languages = [{ name: "Eng" }, { name: "Kan" }, { name: "Hin" }];
+  const languages = [
+    { name: "Eng", code: "en" },
+    { name: "French", code: "fr" },
+    { name: "Hin", code: "hi" },
+  ];
   const menuItems = [
     { name: "Process Builder", path: "/process-builder" },
     { name: "Edit Process", path: "/edit-process" },
@@ -20,18 +25,24 @@ function AuthenticatedHeader() {
   const [menuOpen, setMenuOpen] = useState(false);
   const location = useLocation();
 
+  const { i18n, t } = useTranslation();
+
   // Close menu when the route changes
   useEffect(() => {
     setMenuOpen(false); // Close the burger menu when the page changes
   }, [location]);
 
   const handleLanguageSelect = (language) => {
-    setSelectedLanguage(language);
+    setSelectedLanguage(language.name);
+    i18n.changeLanguage(language.code); // Switch language globally
     setDropdownOpen(false);
   };
 
   return (
-    <div className="bg-white sticky top-0 z-50 shadow-2xl" style={{ boxShadow: "0px 4px 4px 0px rgba(0, 0, 0, 0.25)" }}>
+    <div
+      className="bg-white sticky top-0 z-50 shadow-2xl"
+      style={{ boxShadow: "0px 4px 4px 0px rgba(0, 0, 0, 0.25)" }}
+    >
       <div className="border-b border-b-[#D9D9D9]">
         <div className="flex items-center justify-between container mx-auto py-5 2xl:px-0 px-5">
           {/* Logo Section */}
@@ -62,8 +73,8 @@ function AuthenticatedHeader() {
                     .filter((lang) => lang.name !== selectedLanguage)
                     .map((lang) => (
                       <li
-                        key={lang.name}
-                        onClick={() => handleLanguageSelect(lang.name)}
+                        key={lang.code}
+                        onClick={() => handleLanguageSelect(lang)}
                         className="cursor-pointer px-4 py-2 hover:bg-gray-100"
                       >
                         {lang.name}
