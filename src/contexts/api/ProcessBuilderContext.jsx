@@ -1,9 +1,12 @@
 import React, { createContext, useContext, useEffect, useState } from "react";
 import axios from "axios";
+import { useTranslation } from "react-i18next"; // Import the useTranslation hook
 
 const ProcessBuilderContext = createContext();
 
 export const ProcessBuilderProvider = ({ children }) => {
+  const { i18n } = useTranslation(); // Access the current language
+
   const [projects, setProjects] = useState([]);
   const [groups, setGroups] = useState([]);
   const [process, setProcess] = useState([]);
@@ -24,12 +27,15 @@ export const ProcessBuilderProvider = ({ children }) => {
     }
   }, [selectedProject]);
 
+  // Function to fetch projects based on language
   const fetchProjects = async () => {
+    const apiBaseURL =
+      i18n.language === "fr"
+        ? `${import.meta.env.VITE_API_BASE_URL}/fre/projects`
+        : `${import.meta.env.VITE_API_BASE_URL}/projects`; // Switch API based on language
+
     try {
-      const response = await axios.get(
-        `${import.meta.env.VITE_API_BASE_URL}/projects`
-        // "https://flowware.free.mockoapp.net/api/projects"
-      );
+      const response = await axios.get(apiBaseURL);
       setProjects(response.data);
     } catch (err) {
       console.error("Failed to fetch projects:", err);

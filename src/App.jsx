@@ -11,7 +11,7 @@ import Home from "./components/Home/Home";
 import Subscription from "./components/SubscriptionModel/Subscription";
 import NewProject from "./components/Signup/NewProject";
 import EditProject from "./components/Signup/EditProject";
-import Login from "./components/Login/login";
+import Login from "./components/Login/Login";
 import PasswordDisplay from "./components/Login/PasswordDisplay";
 import ForgotPassword from "./components/Login/ForgotPassword";
 import ProjectSetup from "./components/Signup/ProjectSetup";
@@ -27,6 +27,7 @@ import SelectProject from "./components/ExecutiveDashboard/SelectProject";
 import { ExecutiveDashboardProvider } from "./contexts/api/ExecutiveDashboardContext";
 import { CustomizedReports } from "./components/CustomizedReports/CustomizedReports";
 import { test } from "./test";
+import "./i18n"; // Import your i18n configuration
 
 // Define your router with the loader
 // const router = createBrowserRouter([
