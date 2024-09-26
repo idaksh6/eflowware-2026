@@ -101,7 +101,7 @@ const ProjectCard = () => {
       {projects.map((project) => (
         <div key={project.ProjectId}>
           <div
-            className="flex items-center p-4 rounded-lg shadow-md hover:shadow-lg w-fit transition-shadow duration-300 bg-white"
+            className="flex items-center p-4 rounded-lg shadow-md hover:shadow-lg w-full transition-shadow duration-300 bg-white"
             onClick={() => handleProjectClick(project)}
           >
             <img
@@ -111,7 +111,7 @@ const ProjectCard = () => {
             />
             <div>
               <h2 className="text-lg font-medium">{project.ProjectId}</h2>
-              <p className="text-gray-700">{project.title}</p>
+              <p className="text-gray-700 ">{project.title}</p>
               <p className="text-gray-500 text-sm max-w-[217px]">
                 {project.description}
               </p>

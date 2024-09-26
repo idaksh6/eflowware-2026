@@ -49,7 +49,7 @@ export const ProcessBuilderProvider = ({ children }) => {
   };
 
   /** Code by abhishek to fetch process */
-  const fetchProcesses = async () => {
+  const fetchProcesses = async (groupId) => {
     try {
       const response = await axios.get(
         `${import.meta.env.VITE_API_BASE_URL}/groups/${groupId}/processes`
@@ -61,26 +61,24 @@ export const ProcessBuilderProvider = ({ children }) => {
     }
   };
 
-  // const fetchProcesses = async (groupId) => {
+  // const fetchProcesses = async (groupId) => { 
   //   try {
   //     const response = await axios.get(
   //       `https://flowware.free.mockoapp.net/api/groups/${groupId}/processes`
   //     );
-  //     // Assuming each process has a 'groupId' field to link it back to its group
-  //     const processesWithGroupId = response.data.map((process) => ({
+      
+  //     // Set the processes directly, replacing the existing ones if the group changes
+  //     setProcess(response.data.map((process) => ({
   //       ...process,
-  //       groupId,
-  //     }));
-  //     setProcess((prevProcesses) => [
-  //       ...prevProcesses,
-  //       ...processesWithGroupId,
-  //     ]);
+  //       groupId,  // Link process to the group it belongs to
+  //     })));
 
-  //     console.log(process);
+  //     console.log("Processes fetched for group:", groupId, response.data);
   //   } catch (err) {
   //     console.error("Failed to fetch processes:", err);
   //   }
   // };
+
 
   const fetchTasks = async (processId) => {
     try {

@@ -109,11 +109,11 @@ function AuthenticatedHeader() {
         </div>
       </div>
 
-      <div className="container mx-auto py-3">
+      <div className="container mx-auto py-3 header_menu_authenticated 2xl:px-0 px-5">
         {/* Navigation Menu for Desktop */}
-        <div className="hidden lg:flex justify-start menu_section">
+        <div className="hidden lg:flex justify-start menu_section_authenticated w-full">
           <nav>
-            <ul className="flex justify-end xl:space-x-8 space-x-5">
+            <ul className="flex justify-end xl:space-x-8 space-x-6">
               {menuItems.map((item) => (
                 <li
                   key={item.path}
