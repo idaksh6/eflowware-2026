@@ -48,7 +48,7 @@ const Header = ({ projectId }) => {
               key={0}
               className={`${
                 activeIndex === 0 ? "active" : ""
-              } px-4 lg:px-12 py-3 font-medium`}
+              } px-3 lg:px-12 py-3 font-medium`}
               onClick={() => handleListItemClick(0, activeIndex)}
             >
               Process
@@ -57,7 +57,7 @@ const Header = ({ projectId }) => {
               key={1}
               className={`${
                 activeIndex === 1 ? "active" : ""
-              } px-4 lg:px-12 py-3 font-medium`}
+              } px-3 lg:px-12 py-3 font-medium`}
               onClick={() => handleListItemClick(1, activeIndex)}
             >
               Cost
@@ -66,7 +66,7 @@ const Header = ({ projectId }) => {
               key={2}
               className={`${
                 activeIndex === 2 ? "active" : ""
-              } px-4 lg:px-12 py-3 font-medium`}
+              } px-3 lg:px-12 py-3 font-medium`}
               onClick={() => handleListItemClick(2, activeIndex)}
             >
               XXXX
@@ -75,7 +75,7 @@ const Header = ({ projectId }) => {
               key={3}
               className={`${
                 activeIndex === 3 ? "active" : ""
-              } px-4 lg:px-12 py-3 font-medium`}
+              } px-3 lg:px-12 py-3 font-medium`}
               onClick={() => handleListItemClick(3, activeIndex)}
             >
               XXXX
@@ -84,7 +84,7 @@ const Header = ({ projectId }) => {
         </nav>
 
         {/* Search and PDF Icon */}
-        <nav className="mt-2 mr-4 w-full lg:w-1/2 flex flex-col lg:flex-row items-center justify-between lg:justify-end mb-2 border-b border-b-[#DEE2E6] ">
+        <nav className="mt-3 mr-4 w-full lg:w-1/2 flex flex-col lg:flex-row items-center justify-between lg:justify-end mb-3  border-b border-b-[#DEE2E6] ">
           <div className="relative w-full lg:w-auto px-4 lg:px-0">
             <input
               className="rounded-full w-full lg:w-[18rem] py-2 pr-10 pl-4 border border-[#ECF6FB] bg-[#ECF6FB]"

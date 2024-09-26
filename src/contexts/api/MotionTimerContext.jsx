@@ -19,7 +19,7 @@ export const MotionTimerProvider = ({ children }) => {
 
   // Replace with actual userId and token
   const userId = 1; // Static userId for now
-  const token = "2121212"; // Replace this with the actual JWT token
+  const token = "1111"; // Replace this with the actual JWT token
 
   // Set up axios with Authorization header
   const axiosInstance = axios.create({
@@ -35,7 +35,7 @@ export const MotionTimerProvider = ({ children }) => {
       setLoading(true);
       try {
         const response = await axiosInstance.get(
-          `https://flowware.free.mockoapp.net/api/user-industries/${userId}`
+          `${import.meta.env.VITE_API_BASE_URL}/user-industries/${userId}`
         );
         setIndustries(response.data.data);
       } catch (error) {
@@ -60,7 +60,7 @@ export const MotionTimerProvider = ({ children }) => {
 
     try {
       const response = await axios.get(
-        `https://flowware.free.mockoapp.net/api/motiongroups/${industryId}`
+        `${import.meta.env.VITE_API_BASE_URL}/motiongroups/${industryId}`
       );
       setMotionGroups(response.data.motion_groups);
     } catch (error) {
@@ -76,7 +76,7 @@ export const MotionTimerProvider = ({ children }) => {
 
     try {
       const response = await axios.get(
-        `https://flowware.free.mockoapp.net/api/motiondetails/${groupId}`
+        `${import.meta.env.VITE_API_BASE_URL}/motiondetails/${groupId}`
       );
       setMotionDetails(response.data.motion_details || []);
     } catch (error) {
@@ -100,6 +100,7 @@ export const MotionTimerProvider = ({ children }) => {
         fetchMotionDetails,
         selectedIndustry,
         setSelectedIndustry,
+        setMotionDetails,
       }}
     >
       {children}

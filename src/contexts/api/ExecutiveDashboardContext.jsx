@@ -40,16 +40,21 @@ export const ExecutiveDashboardProvider = ({ children }) => {
   const [topInternalProjectCost, setTopInternalProjectCost] = useState();
 
   // All required API's for dashboard
-  const AVERAGE_VOLUME_API =
-    "https://flowware.free.mockoapp.net/api/average-volume";
-  const MARKKET_POSITIONING_API =
-    "https://flowware.free.mockoapp.net/api/market-positioning";
+  const AVERAGE_VOLUME_API = `${
+    import.meta.env.VITE_API_BASE_URL
+  }/average-volume`;
 
-  const TOPEXTERNALPROJECTSAPI =
-    "https://flowware.free.mockoapp.net/api/external-projects";
+  const MARKKET_POSITIONING_API = `${
+    import.meta.env.VITE_API_BASE_URL
+  }/market-positioning`;
 
-  const TOPINTERNALPROJECTSAPI =
-    "https://flowware.free.mockoapp.net/api/top-internal-projects";
+  const TOPEXTERNALPROJECTSAPI = `${
+    import.meta.env.VITE_API_BASE_URL
+  }/external-projects`;
+
+  const TOPINTERNALPROJECTSAPI = `${
+    import.meta.env.VITE_API_BASE_URL
+  }top-internal-projects`;
 
   /** Based on Average Volume **/
   const fetchData = async () => {

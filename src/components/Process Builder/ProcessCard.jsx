@@ -8,7 +8,7 @@ const ProcessCard = ({ groupId, onProcessClick }) => {
     if (groupId) {
       fetchProcesses(groupId);
     }
-  }, [groupId, fetchProcesses]);
+  }, []);
 
   // Filter processes by the selected groupId
   const filteredProcesses = process.filter((p) => p.groupId === groupId);

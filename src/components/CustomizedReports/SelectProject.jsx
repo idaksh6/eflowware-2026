@@ -17,6 +17,7 @@ export const SelectProject = () => {
     fetchProjects,
     fetchGroups,
     fetchProcesses,
+    setProcess,
     process,
   } = useProcessBuilder();
 
@@ -79,6 +80,8 @@ export const SelectProject = () => {
               selectedProjectGroups={groups}
               loadingGroups={loadingGroups}
               handleSelectGroup={handleSelectGroup}
+              setProcess={setProcess}
+              process={process}
             />
           </div>
         </div>

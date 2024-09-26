@@ -1,0 +1,55 @@
+.flow-chart-container {
+  padding: 20px;
+}
+
+.flow-chart {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.flow-step {
+  padding: 15px;
+  border-radius: 10px;
+  color: white;
+  text-align: center;
+  min-width: 150px;
+}
+
+.orange {
+  background-color: orange;
+}
+
+.red {
+  background-color: red;
+}
+
+.blue {
+  background-color: blue;
+}
+
+.purple {
+  background-color: purple;
+}
+
+.pink {
+  background-color: pink;
+}
+
+.flow-arrow {
+  margin-left: 10px;
+  font-size: 24px;
+}
+
+.task-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 20px;
+}
+
+.task-table th,
+.task-table td {
+  border: 1px solid black;
+  padding: 10px;
+  text-align: left;
+}
