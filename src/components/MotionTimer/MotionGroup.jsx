@@ -1,4 +1,4 @@
-import React, { useEffect } from "react";
+import React, { useState, useEffect } from "react";
 import { Reorder } from "framer-motion";
 import { CiSquarePlus, CiSquareMinus } from "react-icons/ci";
 import MotionDetail from "./MotionDetail";
@@ -22,7 +22,11 @@ const MotionGroup = ({
   selectedIndustry,
   fetchMotionDetails,
   onCreateNewGroup,
+  setMotionDetails,
 }) => {
+  const [editGroupId, setEditGroupId] = useState(null); // Track which group is being edited
+  const [newGroupName, setNewGroupName] = useState(""); // Track new group name during edit
+
   const handleRightClick = (event, group) => {
     event.preventDefault();
     setSelectedGroup(group);
@@ -31,6 +35,33 @@ const MotionGroup = ({
       x: event.pageX,
       y: event.pageY,
     });
+  };
+
+  const handleDoubleClick = (group) => {
+    setEditGroupId(group.id); // Enable edit mode for the clicked item
+    setNewGroupName(group.name); // Set the current group name in the input
+  };
+
+  const handleInputChange = (event) => {
+    setNewGroupName(event.target.value);
+  };
+
+  const handleBlur = (group) => {
+    saveGroupName(group); // Save changes when the input loses focus
+  };
+
+  const handleKeyDown = (event, group) => {
+    if (event.key === "Enter") {
+      saveGroupName(group); // Save changes when Enter is pressed
+    }
+  };
+
+  const saveGroupName = (group) => {
+    const updatedGroups = motionGroups.map((g) =>
+      g.id === group.id ? { ...g, name: newGroupName } : g
+    );
+    setMotionGroups(updatedGroups); // Update the group name in the state
+    setEditGroupId(null); // Exit edit mode
   };
 
   useEffect(() => {
@@ -49,10 +80,12 @@ const MotionGroup = ({
   useEffect(() => {
     const handleClickOutside = (event) => {
       if (
-        contextMenuRef.current &&
-        !contextMenuRef.current.contains(event.target)
+        (contextMenuRef.current &&
+          !contextMenuRef.current.contains(event.target)) ||
+        contextMenuRef.current == null
       ) {
         setContextMenu(null);
+        setSelectedGroup(null);
       }
     };
 
@@ -62,12 +95,25 @@ const MotionGroup = ({
     };
   }, []);
 
+  const handleAddNewMotion = () => {
+    const newGroup = { id: `new-${Date.now()}`, name: "New Group" };
+    const updatedGroups = [...motionGroups];
+    updatedGroups.splice(motionGroups.length, 0, newGroup);
+    setMotionGroups(updatedGroups);
+    setContextMenu(null);
+  };
+
+  const handleRowClick = (event, group) => {
+    event.preventDefault();
+    setSelectedGroup(group);
+  };
+
   if (loadingGroups) {
     return (
       <div className="w-11/12 mx-auto border border-[#DEE2E6] overflow-x-auto mb-8">
         {/* Header Skeleton */}
         <div className="flex min-w-[400px] border-b border-[#DEE2E6] font-medium text-base">
-          <div className="p-3 w-10/12 md:w-1/12 border-r border-[#DEE2E6]">
+          <div className="p-3 w-1/12 md:w-1/12 border-r border-[#DEE2E6]">
             <Skeleton width="100%" height="20px" />
           </div>
           <div className="p-3 w-11/12">
@@ -103,9 +149,7 @@ const MotionGroup = ({
     <div className="w-11/12 mx-auto border border-[#DEE2E6] overflow-x-auto mb-8">
       {/* Header */}
       <div className="flex min-w-[400px] border-b border-[#DEE2E6] font-medium text-base">
-        <div className="p-3 w-10/12 md:w-1/12 border-r border-[#DEE2E6]">
-          SL.NO.
-        </div>
+        <div className="p-3  md:w-1/12 border-r border-[#DEE2E6]">SL.NO.</div>
         <div className="p-3 w-11/12">Motion Group</div>
       </div>
 
@@ -122,7 +166,9 @@ const MotionGroup = ({
             <Reorder.Item
               value={group}
               as="div"
-              onContextMenu={(e) => handleRightClick(e, group)}
+              onClick={(e) => handleRowClick(e, group)} // Handle row click
+              onContextMenu={(e) => handleRightClick(e, group)} // Handle right-click for context menu
+              onDoubleClick={() => handleDoubleClick(group)} // Double-click to edit
               className={`relative flex items-center min-w-[400px] border-b border-[#DEE2E6] ${
                 selectedGroup?.id === group.id ? "bg-[#D6EAF8]" : ""
               }`}
@@ -137,8 +183,20 @@ const MotionGroup = ({
               >
                 {index + 1}
               </div>
-              <div className="p-3 w-11/12 cursor-pointer text-[15px]">
-                {group.name}
+              <div className="p-3 w-10/12 cursor-pointer text-[15px]">
+                {editGroupId === group.id ? (
+                  <input
+                    type="text"
+                    value={newGroupName}
+                    onChange={handleInputChange}
+                    onBlur={() => handleBlur(group)}
+                    onKeyDown={(e) => handleKeyDown(e, group)}
+                    className="border rounded px-2 py-1 w-full"
+                    autoFocus
+                  />
+                ) : (
+                  group.name
+                )}
               </div>
               <div className="p-3 text-[15px] flex justify-between items-center">
                 {expandedGroupId === group.id ? (
@@ -169,6 +227,7 @@ const MotionGroup = ({
               loadingDetails={loadingDetails}
               motionDetails={motionDetails}
               fetchMotionDetails={fetchMotionDetails}
+              setMotionDetails={setMotionDetails}
             />
           </React.Fragment>
         ))}
@@ -180,7 +239,9 @@ const MotionGroup = ({
               className="w-4 h-4 md:w-5 md:h-5"
             />
           </button>
-          <span className="ml-2 text-base">Add New Motion</span>
+          <button className="ml-2 text-base" onClick={handleAddNewMotion}>
+            Add New Motion
+          </button>
         </div>
       </Reorder.Group>
     </div>

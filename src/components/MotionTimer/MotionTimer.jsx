@@ -17,6 +17,7 @@ const MotionTimer = () => {
     fetchMotionGroups,
     fetchMotionDetails,
     defaultIndustry,
+    setMotionDetails,
   } = useMotionTimer();
 
   const [selectedIndustry, setSelectedIndustry] = useState(null);
@@ -33,7 +34,7 @@ const MotionTimer = () => {
   }, [industries]);
 
   return (
-    <div className="flex flex-col rounded-xl md:flex-row mt-11 h-auto shadow-2xl container mx-auto">
+    <div className="flex flex-col rounded-xl md:flex-row my-11 min-h-lvh shadow-2xl container mx-auto">
       <IndustryList
         industries={industries}
         selectedIndustry={selectedIndustry}
@@ -61,6 +62,7 @@ const MotionTimer = () => {
           contextMenuRef={contextMenuRef}
           setContextMenu={setContextMenu}
           selectedIndustry={selectedIndustry}
+          setMotionDetails={setMotionDetails}
         />
       </section>
       <ContextMenu

@@ -5,6 +5,8 @@ export const SelectGroups = ({
   selectedProjectGroups,
   loadingGroups,
   handleSelectGroup,
+  setProcess,
+  process,
   // Added this prop to track selected groups
 }) => {
   const getMessage = () => {

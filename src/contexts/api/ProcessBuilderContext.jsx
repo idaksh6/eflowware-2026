@@ -27,7 +27,8 @@ export const ProcessBuilderProvider = ({ children }) => {
   const fetchProjects = async () => {
     try {
       const response = await axios.get(
-        "https://flowware.free.mockoapp.net/api/projects"
+        `${import.meta.env.VITE_API_BASE_URL}/projects`
+        // "https://flowware.free.mockoapp.net/api/projects"
       );
       setProjects(response.data);
     } catch (err) {
@@ -38,7 +39,8 @@ export const ProcessBuilderProvider = ({ children }) => {
   const fetchGroups = async (projectId) => {
     try {
       const response = await axios.get(
-        `https://flowware.free.mockoapp.net/api/projects/${projectId}/groups`
+        `${import.meta.env.VITE_API_BASE_URL}/projects/${projectId}/groups`
+        // `https://flowware.free.mockoapp.net/api/projects/${projectId}/groups`
       );
       setGroups(response.data);
     } catch (err) {
@@ -61,7 +63,8 @@ export const ProcessBuilderProvider = ({ children }) => {
   const fetchProcesses = async (groupId) => {
     try {
       const response = await axios.get(
-        `https://flowware.free.mockoapp.net/api/groups/${groupId}/processes`
+        `${import.meta.env.VITE_API_BASE_URL}/groups/${groupId}/processes`
+        // `https://flowware.free.mockoapp.net/api/groups/${groupId}/processes`
       );
       // Assuming each process has a 'groupId' field to link it back to its group
       const processesWithGroupId = response.data.map((process) => ({
@@ -82,7 +85,8 @@ export const ProcessBuilderProvider = ({ children }) => {
   const fetchTasks = async (processId) => {
     try {
       const response = await axios.get(
-        `https://flowware.free.mockoapp.net/api/processes/${processId}/tasks`
+        `${import.meta.env.VITE_API_BASE_URL}/processes/${processId}/tasks`
+        // `https://flowware.free.mockoapp.net/api/processes/${processId}/tasks`
       );
       setTasks(response.data);
     } catch (err) {
@@ -105,6 +109,7 @@ export const ProcessBuilderProvider = ({ children }) => {
         setSelectedProject,
         selectedGroup,
         setSelectedGroup,
+        setProcess,
       }}
     >
       {children}

@@ -1,6 +1,7 @@
 import "./App.css";
 import React from "react";
 import { BrowserRouter as Router, Route, Routes } from "react-router-dom";
+import { createBrowserRouter, RouterProvider } from "react-router-dom";
 import Header from "./components/global/Header";
 import Signup from "./components/Signup/Signup";
 import SignupVarify from "./components/Signup/SignupVarify";
@@ -25,6 +26,16 @@ import ExecutiveDashboard from "./components/ExecutiveDashboard/ExecutiveDashboa
 import SelectProject from "./components/ExecutiveDashboard/SelectProject";
 import { ExecutiveDashboardProvider } from "./contexts/api/ExecutiveDashboardContext";
 import { CustomizedReports } from "./components/CustomizedReports/CustomizedReports";
+import { test } from "./test";
+
+// Define your router with the loader
+// const router = createBrowserRouter([
+//   {
+//     path: "/executive-dashboard",
+//     element: <SelectProject />,
+//     loader: test, // Attach the loader function
+//   },
+// ]);
 
 function App() {
   return (
@@ -65,7 +76,11 @@ function App() {
             }
           />
 
-          <Route path="/executive-dashboard" element={<SelectProject />} />
+          <Route
+            path="/executive-dashboard"
+            element={<SelectProject />}
+            loader={test}
+          />
 
           <Route
             path="/executive-dashboard/:projectId"
@@ -84,5 +99,13 @@ function App() {
     </div>
   );
 }
+
+// const App = () => {
+//   return (
+//     <RouterProvider router={router}>
+//       {/* Your app content goes here */}
+//     </RouterProvider>
+//   );
+// };
 
 export default App;
