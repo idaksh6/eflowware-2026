@@ -1,11 +1,9 @@
-import React from 'react'
+import React, { useState } from "react";
 
 function FlowChart() {
-  return (
-    <div>
-      This is the Flowchart Section
-    </div>
-  )
+
+
+  return <div>This is the Flowchart Section</div>;
 }
 
-export default FlowChart
+export default FlowChart;

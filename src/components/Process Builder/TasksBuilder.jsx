@@ -32,7 +32,7 @@ function TasksBuilder({ selectedProcessName }) {
 
   return (
     <div className="container m-auto py-4 ">
-      <nav className="text-black flex justify-between items-center mb-2 text-base border-b border-b-[#DEE2E6] "> 
+      <nav className="text-black flex justify-between items-center mb-4 text-base border-b border-b-[#DEE2E6] "> 
         <ul className="flex gap-6  cursor-pointer task_builder">
           <li
             className={activeIndex === 0 ? "active px-6 py-4" : "px-6 py-4"}

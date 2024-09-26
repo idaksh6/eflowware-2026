@@ -7,8 +7,8 @@ function Header() {
 
   return (
   <>
-  <NonAuthenticatedHeader/>
-  {/* <AuthenticatedHeader/> */}
+  {/* <NonAuthenticatedHeader/> */}
+  <AuthenticatedHeader/>
   </>
   );
 }

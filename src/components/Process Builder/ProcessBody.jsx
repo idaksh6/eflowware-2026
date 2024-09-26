@@ -4,7 +4,7 @@ import NewGroupForm from "./NewGroupForm";
 import NewProcessForm from "./NewProcessForm";
 import GroupsCard from "./GroupsCard";
 import ProcessCard from "./ProcessCard";
-import TasksBuilder from "./TasksBuilder"; // Import TasksBuilder
+import TasksBuilder from "./TasksBuilder";
 
 const ProcessBody = () => {
   const { selectedProject, fetchGroups, fetchProcesses } = useProcessBuilder();
@@ -14,11 +14,11 @@ const ProcessBody = () => {
   const [selectedGroupName, setSelectedGroupName] = useState("");
   const [selectedProcessName, setSelectedProcessName] = useState("");
   const [showGroups, setShowGroups] = useState(true);
-  const [showProcessCard, setShowProcessCard] = useState(false); // Manage process card visibility
+  const [showProcessCard, setShowProcessCard] = useState(false);
 
   const handleSubmitNewGroup = () => {
     setIsFormVisible(!isFormVisible);
-    setIsProcessFormVisible(false); // Ensure process form is hidden
+    setIsProcessFormVisible(false);
   };
 
   const handleSubmitNewProcess = () => {
@@ -46,10 +46,10 @@ const ProcessBody = () => {
   const handleBackToGroups = () => {
     setSelectedGroupId(null);
     setSelectedGroupName("");
-    setSelectedProcessName(""); // Clear selectedProcessName
+    setSelectedProcessName("");
     setShowProcessCard(false);
     setShowGroups(true);
-    fetchGroups(selectedProject.ProjectId); // Refetch groups to refresh the view
+    fetchGroups(selectedProject.ProjectId);
   };
 
   const handleProjectClick = () => {
@@ -57,45 +57,40 @@ const ProcessBody = () => {
     setShowProcessCard(false);
     setSelectedGroupId(null);
     setSelectedGroupName("");
-    setSelectedProcessName(""); // Clear selectedProcessName
+    setSelectedProcessName("");
   };
 
   const handleProcessClick = (process) => {
-    setSelectedProcessName(process.name); // Set selected process name
-    setShowProcessCard(false); // Hide process cards
-  };
-
-  const handleGroupNameClick = () => {
-    if (selectedGroupId) {
-      handleGroupClick(selectedGroupId, selectedGroupName);
-    }
+    setSelectedProcessName(process.name);
+    setShowProcessCard(false);
   };
 
   useEffect(() => {
     if (selectedProject) {
       fetchGroups(selectedProject.ProjectId);
     }
-  }, []);
+  }, [selectedProject]);
 
-  // Determine if TasksBuilder is visible
+  useEffect(() => {
+    if (selectedGroupId) {
+      fetchProcesses(selectedGroupId); // Fetch processes when selectedGroupId changes
+    }
+  }, [selectedGroupId, fetchProcesses]);
+
   const isTasksBuilderVisible = !!selectedProcessName;
 
   return (
     <div className="process-body-container">
       <div className="bg-white px-6 py-3 flex justify-between items-center border-b border-b-[#ADADAD] rounded-tr-xl custom-shadow">
         <span className="text-lg font-medium">
-          <span
-            onClick={handleProjectClick}
-            className="cursor-pointer hover:text-orange"
-          >
+          <span onClick={handleProjectClick} className="cursor-pointer hover:text-orange">
             {selectedProject ? selectedProject.title : "No Project Selected"}
           </span>
           {selectedGroupName && (
             <>
               <span style={{ color: "black" }}> &gt; </span>
-              {/* Add an onClick to handle group name click */}
               <span
-                onClick={handleGroupNameClick} // Clicking on group name triggers process fetching
+                onClick={() => handleGroupClick(selectedGroupId, selectedGroupName)} // Ensures group is clickable to go back
                 className="cursor-pointer hover:text-orange"
                 style={{ color: "#676767", fontSize: "15px" }}
               >
@@ -115,31 +110,17 @@ const ProcessBody = () => {
 
         <div>
           {showGroups && !isTasksBuilderVisible && !showProcessCard && (
-            <button
-              onClick={handleSubmitNewGroup}
-              className="bg-[#0B98D1] px-4 py-2 text-base font cursor-pointer text-white flex p-1.5 gap-[5px] items-center rounded-[5px]"
-            >
+            <button onClick={handleSubmitNewGroup} className="bg-[#0B98D1] px-4 py-2 text-base font cursor-pointer text-white flex p-1.5 gap-[5px] items-center rounded-[5px]">
               <div className="bg-white rounded-full h-6 w-6 flex justify-center items-center">
-                <img
-                  className="h-3 w-3"
-                  src="/assets/ProcessBuilder/PlusAdd.png"
-                  alt="Add"
-                />
+                <img className="h-3 w-3" src="/assets/ProcessBuilder/PlusAdd.png" alt="Add" />
               </div>
               <span>Add New Group</span>
             </button>
           )}
           {showProcessCard && !isTasksBuilderVisible && (
-            <button
-              onClick={handleSubmitNewProcess}
-              className="bg-[#0B98D1] px-4 py-2 text-base font cursor-pointer text-white flex p-1.5 gap-[5px] items-center rounded-[5px]"
-            >
+            <button onClick={handleSubmitNewProcess} className="bg-[#0B98D1] px-4 py-2 text-base font cursor-pointer text-white flex p-1.5 gap-[5px] items-center rounded-[5px]">
               <div className="bg-white rounded-full h-6 w-6 flex justify-center items-center">
-                <img
-                  className="h-3 w-3"
-                  src="/assets/ProcessBuilder/PlusAdd.png"
-                  alt="Add"
-                />
+                <img className="h-3 w-3" src="/assets/ProcessBuilder/PlusAdd.png" alt="Add" />
               </div>
               <span>Add New Process</span>
             </button>
@@ -160,10 +141,7 @@ const ProcessBody = () => {
         )}
         <div>
           {showProcessCard ? (
-            <ProcessCard
-              groupId={selectedGroupId}
-              onProcessClick={handleProcessClick}
-            />
+            <ProcessCard groupId={selectedGroupId} onProcessClick={handleProcessClick} />
           ) : (
             showGroups && <GroupsCard onGroupClick={handleGroupClick} />
           )}
