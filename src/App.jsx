@@ -28,6 +28,7 @@ import { ExecutiveDashboardProvider } from "./contexts/api/ExecutiveDashboardCon
 import { CustomizedReports } from "./components/CustomizedReports/CustomizedReports";
 import { test } from "./test";
 import "./i18n"; // Import your i18n configuration
+import StepByStep from "./components/StepByStep/StepByStepSetUp";
 
 // Define your router with the loader
 // const router = createBrowserRouter([
@@ -50,6 +51,10 @@ function App() {
           <Route path="/signup-next" element={<SignupNext />} />
           <Route path="/signup-form" element={<SignupForm />} />
           <Route path="/step-by-step" element={<Subscription />} />
+
+          {/* NEW ROUTE */}
+          <Route path="/stepbystep" element={<ProcessBuilder />} />
+
           <Route path="/project-setup" element={<ProjectSetup />} />
           <Route path="/new-project" element={<NewProject />} />
           <Route path="/edit-project" element={<EditProject />} />
