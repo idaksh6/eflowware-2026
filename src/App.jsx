@@ -82,22 +82,22 @@ function App() {
             }
           />
 
-          {/* <Route
+          <Route
             path="/executive-dashboard"
             element={<SelectProject />}
             loader={test}
-          /> */}
+          />
 
-          {/* <Route
+          <Route
             path="/executive-dashboard/:projectId"
             element={
               <ExecutiveDashboardProvider>
                 <ExecutiveDashboard />
               </ExecutiveDashboardProvider>
             }
-          /> */}
+          />
 
-          {/* <Route path="/customized-reports" element={<CustomizedReports />} /> */}
+          <Route path="/customized-reports" element={<CustomizedReports />} />
 
           <Route path="/thank-you" element={<Thankyou />} />
         </Routes>
