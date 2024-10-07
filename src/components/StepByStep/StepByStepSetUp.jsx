@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { UOMSetUp } from "./UOMSetUp";
+import { UOMSetUp } from "./UOMSetup/UOMSetUp";
 import { AddSteps } from "./AddSteps";
 
 function StepByStepSetUp() {
