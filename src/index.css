@@ -212,7 +212,7 @@ body {
   }
 
   .mobile_burger_menu {
-    display: block !important;
+    display: flex !important;
   }
 
   .mobile_navigation_menu {
@@ -315,3 +315,5 @@ body {
   width: 125px;
   overflow: hidden;
 }
+
+

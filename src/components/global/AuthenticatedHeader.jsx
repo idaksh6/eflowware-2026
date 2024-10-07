@@ -92,31 +92,31 @@ function AuthenticatedHeader() {
                 <img src="/assets/home/Header/logout.png" alt="" />
               </Link>
             </div>
+            <div className="lg:hidden lg:w-[10%] w-[10%] flex justify-end items-center mobile_burger_menu text-end">
+              <button
+                className="text-xl focus:outline-none"
+                onClick={() => setMenuOpen(!menuOpen)}
+              >
+                {/* MOBILE BURGER MENU ICON SVG */}
+                <svg
+                  xmlns="http://www.w3.org/2000/svg"
+                  fill="none"
+                  viewBox="0 0 24 24"
+                  strokeWidth={1.5}
+                  stroke="currentColor"
+                  className="size-6"
+                >
+                  <path
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    d="M3.75 6.75h16.5M3.75 12h16.5M12 17.25h8.25"
+                  />
+                </svg>
+              </button>
+            </div>
           </div>
 
           {/* Mobile Menu Button */}
-          <div className="lg:hidden lg:w-[10%] w-[10%] flex justify-end items-center mobile_burger_menu">
-            <button
-              className="text-xl focus:outline-none"
-              onClick={() => setMenuOpen(!menuOpen)}
-            >
-              {/* MOBILE BURGER MENU ICON SVG */}
-              <svg
-                xmlns="http://www.w3.org/2000/svg"
-                fill="none"
-                viewBox="0 0 24 24"
-                strokeWidth={1.5}
-                stroke="currentColor"
-                className="size-6"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  d="M3.75 6.75h16.5M3.75 12h16.5M12 17.25h8.25"
-                />
-              </svg>
-            </button>
-          </div>
         </div>
       </div>
 

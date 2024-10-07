@@ -32,7 +32,7 @@ function TasksBuilder({ selectedProcessName }) {
 
   return (
     <div className="container m-auto py-4 ">
-      <nav className="text-black flex justify-between items-center mb-4 text-base border-b border-b-[#DEE2E6] "> 
+      <nav className="text-black flex justify-between items-center mb-4 text-base border-b border-b-[#DEE2E6] overflow-x-auto "> 
         <ul className="flex gap-6  cursor-pointer task_builder">
           <li
             className={activeIndex === 0 ? "active px-6 py-4" : "px-6 py-4"}
@@ -63,7 +63,7 @@ function TasksBuilder({ selectedProcessName }) {
         </ul>
         <div>
           <img src="/assets/ProcessBuilder/pdfImage.png" alt="" />
-        </div>
+        </div> 
       </nav>
       {handleNav()}
     </div>

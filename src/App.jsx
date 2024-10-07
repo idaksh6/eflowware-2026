@@ -28,6 +28,7 @@ import { ExecutiveDashboardProvider } from "./contexts/api/ExecutiveDashboardCon
 import { CustomizedReports } from "./components/CustomizedReports/CustomizedReports";
 import { test } from "./test";
 import "./i18n"; // Import your i18n configuration
+import ResourceCalculatorMainBody from "./components/Resource Calculator/ResourceCalculatorMainBody";
 
 // Define your router with the loader
 // const router = createBrowserRouter([
@@ -58,6 +59,8 @@ function App() {
           <Route path="/forgot-password" element={<ForgotPassword />} />
           <Route path="/process-frame" element={<ProcessFrameCard />} />
           <Route path="/process-builder" element={<ProcessBuilder />} />
+          {/* <Route path="/resource-calculator" element={<ResourceCalculatorMainBody />} /> */}
+
 
           <Route
             path="/edit-process"
@@ -77,22 +80,22 @@ function App() {
             }
           />
 
-          <Route
+          {/* <Route
             path="/executive-dashboard"
             element={<SelectProject />}
             loader={test}
-          />
+          /> */}
 
-          <Route
+          {/* <Route
             path="/executive-dashboard/:projectId"
             element={
               <ExecutiveDashboardProvider>
                 <ExecutiveDashboard />
               </ExecutiveDashboardProvider>
             }
-          />
+          /> */}
 
-          <Route path="/customized-reports" element={<CustomizedReports />} />
+          {/* <Route path="/customized-reports" element={<CustomizedReports />} /> */}
 
           <Route path="/thank-you" element={<Thankyou />} />
         </Routes>
