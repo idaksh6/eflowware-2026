@@ -33,7 +33,7 @@ function TaskDetails() {
 
   return (
     <div className="overflow-hidden task_builder">
-      <div className="border border-[#DEE2E6] overflow-x-hidden mb-8">
+      <div className="border border-[#DEE2E6] overflow-x-auto mb-8">
         {/* Table Header */}
         <table className="w-full border-collapse">
           <thead>

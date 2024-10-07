@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { Reorder } from "framer-motion";
+import { Reorder, motion, AnimatePresence } from "framer-motion";
 import { Link } from "react-router-dom";
 
 function ChangeLog() {
@@ -59,8 +59,8 @@ function ChangeLog() {
   };
 
   return (
-    <div className="overflow-hidden task_builder">
-      <div className=" border-[#DEE2E6] overflow-x-hidden mb-8">
+    <div className="task_builder overflow-x-auto">
+      <div className=" border-[#DEE2E6]  mb-8">
         {/* Table Header */}
         <table className="w-full border-collapse">
           <thead className="bg-[#F3F3F3] border border-[#DEE2E6]">
@@ -109,67 +109,74 @@ function ChangeLog() {
                     </td>
                   </Reorder.Item>
 
-                  {expandedRow === task.id && (
-                    <tr className="bg-gray-100">
-                      <td colSpan={6} className="p-3">
-                        <table className="w-full text-left max-w-[800px] mx-auto relative">
-                          <div className="absolute -top-3 -left-8">
-                            <img
-                              src="/assets/ProcessBuilder/FormsIcon.svg"
-                              alt="Form Icon"
-                            />
-                          </div>
-                          <thead className="bg-[#F0FCFF]">
-                            <tr>
-                              <th className="p-3 border border-[#DEE2E6]">
-                                Prepared By
-                              </th>
-                              <th className="p-3 border border-[#DEE2E6]">
-                                Reviewed By
-                              </th>
-                              <th className="p-3 border border-[#DEE2E6]">
-                                Approved By
-                              </th>
-                            </tr>
-                          </thead>
-                          <tbody>
-                            <tr>
-                              <td className="p-3 border border-[#DEE2E6]">
-                                {task.PreparedBy}
-                              </td>
-                              <td className="p-3 border border-[#DEE2E6] ">
-                              <div className="flex flex-col gap-3">
-                                  <span> {task.ReviewedBy}</span>
-                                  {!task.review && (
-                                    <button className="bg-orange rounded-[5px] px-8 py-2 text-center text-[15px] font-medium text-white">
-                                      Send for Review
-                                    </button>
-                                  )}
-                                </div>
-                              </td>
-                              <td className="p-3 border border-[#DEE2E6] ">
-                                <div className="flex flex-col gap-3">
-                                  <span> {task.ApprovedBy}</span>
-                                  {!task.approve && (
-                                    <button className="bg-[#DEDEDE] rounded-[5px] px-8 py-2 text-center text-[15px] font-medium text-black">
-                                      Send for Approve
-                                    </button>
-                                  )}
-                                </div>
-                              </td>
-                            </tr>
-                          </tbody>
-                        </table>
-                      </td>
-                    </tr>
-                  )}
+                  <AnimatePresence>
+                    {expandedRow === task.id && (
+                      <motion.tr
+                        initial={{ opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: "auto" }}
+                        exit={{ opacity: 0, height: 0 }}
+                        transition={{ duration: 0.4 }}
+                        className="bg-gray-100"
+                      >
+                        <td colSpan={6} className="p-3">
+                          <table className="w-full text-left max-w-[800px] mx-auto relative">
+                            <div className="absolute -top-3 -left-8">
+                              <img
+                                src="/assets/ProcessBuilder/FormsIcon.svg"
+                                alt="Form Icon"
+                              />
+                            </div>
+                            <thead className="bg-[#F0FCFF]">
+                              <tr>
+                                <th className="p-3 border border-[#DEE2E6]">
+                                  Prepared By
+                                </th>
+                                <th className="p-3 border border-[#DEE2E6]">
+                                  Reviewed By
+                                </th>
+                                <th className="p-3 border border-[#DEE2E6]">
+                                  Approved By
+                                </th>
+                              </tr>
+                            </thead>
+                            <tbody>
+                              <tr>
+                                <td className="p-3 border border-[#DEE2E6]">
+                                  {task.PreparedBy}
+                                </td>
+                                <td className="p-3 border border-[#DEE2E6]">
+                                  <div className="flex flex-col gap-3">
+                                    <span> {task.ReviewedBy}</span>
+                                    {!task.review && (
+                                      <button className="bg-orange rounded-[5px] px-8 py-2 text-center text-[15px] font-medium text-white">
+                                        Send for Review
+                                      </button>
+                                    )}
+                                  </div>
+                                </td>
+                                <td className="p-3 border border-[#DEE2E6]">
+                                  <div className="flex flex-col gap-3">
+                                    <span> {task.ApprovedBy}</span>
+                                    {!task.approve && (
+                                      <button className="bg-[#DEDEDE] rounded-[5px] px-8 py-2 text-center text-[15px] font-medium text-black">
+                                        Send for Approve
+                                      </button>
+                                    )}
+                                  </div>
+                                </td>
+                              </tr>
+                            </tbody>
+                          </table>
+                        </td>
+                      </motion.tr>
+                    )}
+                  </AnimatePresence>
                 </React.Fragment>
               ))}
             </Reorder.Group>
           </tbody>
         </table>
-
-    </div>
+      </div>
     </div>
   );
 }

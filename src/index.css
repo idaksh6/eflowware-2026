@@ -193,13 +193,26 @@ body {
   }
 }
 
+@media(max-width:1091px)
+{
+  .header_menu_authenticated{
+    padding: 0 !important;
+  }
+}
+
 @media(min-width:1024px) and (max-width:1091px) {
   .menu_section {
     display: none !important;
   }
+  .menu_section_authenticated {
+    display: none !important;
+  }
+  .header_menu_authenticated{
+    padding: 0 !important;
+  }
 
   .mobile_burger_menu {
-    display: block !important;
+    display: flex !important;
   }
 
   .mobile_navigation_menu {
@@ -289,4 +302,18 @@ body {
   align-items: center;
   font-size: 13px;
 }
+
+.custom-text-clamp-100{
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  width: 100px;
+  overflow: hidden;
+}
+.custom-text-clamp-125{
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  width: 125px;
+  overflow: hidden;
+}
+
 

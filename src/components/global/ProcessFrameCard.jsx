@@ -1,9 +1,9 @@
 import React from 'react'
 
-function ProcessFrameCard() {
+function ProcessFrameCard({onClick }) {
   return (
     <div className='container mx-auto py-14'>
-      <img src="/assets/home/process frame.png" alt="" />
+      <img className='cursor-pointer' onClick={onClick} src="/assets/home/process frame.png" alt="" />
     </div>
   )
 }

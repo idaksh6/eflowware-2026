@@ -85,7 +85,7 @@ const ProcessBody = () => {
 
   return (
     <div className="process-body-container">
-      <div className="bg-white px-6 py-3 flex justify-between items-center border-b border-b-[#ADADAD] rounded-tr-xl custom-shadow">
+      <div className="bg-white px-6 py-3 flex lg:flex-row flex-col gap-5 justify-between items-center border-b border-b-[#ADADAD] rounded-tr-xl custom-shadow">
         <span className="text-lg font-medium">
           <span
             onClick={handleProjectClick}
