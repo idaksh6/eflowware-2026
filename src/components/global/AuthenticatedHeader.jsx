@@ -51,47 +51,50 @@ function AuthenticatedHeader() {
           </div>
 
           {/* Sign In and Sign Up Buttons for Desktop */}
-          <div className="flex lg:w-[30%] w-[60%] justify-end items-center space-x-4 gap-3 button_section">
-            <div className="relative">
-              {/* Language Dropdown */}
-              <button
-                className="flex items-center xl:text-[15px] text-sm font-normal uppercase hover:text-orange"
-                onClick={() => setDropdownOpen(!dropdownOpen)}
-              >
-                {selectedLanguage}
-                <img
-                  src="/assets/home/downward-arrow.png"
-                  alt="Dropdown"
-                  className="ml-2 w-4 h-4"
-                />
-              </button>
+          <div className="flex lg:w-[30%] w-[60%] justify-end items-center space-x-4 gap-3 ">
+            <div className="flex button_section gap-3 items-center">
+              <div className="relative">
+                {/* Language Dropdown */}
+                <button
+                  className="flex items-center xl:text-[15px] text-sm font-normal uppercase hover:text-orange"
+                  onClick={() => setDropdownOpen(!dropdownOpen)}
+                >
+                  {selectedLanguage}
+                  <img
+                    src="/assets/home/downward-arrow.png"
+                    alt="Dropdown"
+                    className="ml-2 w-4 h-4"
+                  />
+                </button>
 
-              {/* Dropdown Menu */}
-              {dropdownOpen && (
-                <ul className="absolute bg-white shadow-lg xl:text-[15px] text-sm uppercase rounded-md mt-2 py-2 w-20">
-                  {languages
-                    .filter((lang) => lang.name !== selectedLanguage)
-                    .map((lang) => (
-                      <li
-                        key={lang.code}
-                        onClick={() => handleLanguageSelect(lang)}
-                        className="cursor-pointer px-4 py-2 hover:bg-gray-100"
-                      >
-                        {lang.name}
-                      </li>
-                    ))}
-                </ul>
-              )}
-            </div>
-            <div className="flex gap-4 items-center">
-              <Link>
-                <img src="/assets/home/Header/usericon.png" alt="" />
-              </Link>
+                {/* Dropdown Menu */}
+                {dropdownOpen && (
+                  <ul className="absolute bg-white shadow-lg xl:text-[15px] text-sm uppercase rounded-md mt-2 py-2 w-20">
+                    {languages
+                      .filter((lang) => lang.name !== selectedLanguage)
+                      .map((lang) => (
+                        <li
+                          key={lang.code}
+                          onClick={() => handleLanguageSelect(lang)}
+                          className="cursor-pointer px-4 py-2 hover:bg-gray-100"
+                        >
+                          {lang.name}
+                        </li>
+                      ))}
+                  </ul>
+                )}
+              </div>
+              <div className="flex gap-4 items-center">
+                <Link>
+                  <img src="/assets/home/Header/usericon.png" alt="" />
+                </Link>
 
-              <Link to="">
-                <img src="/assets/home/Header/logout.png" alt="" />
-              </Link>
+                <Link to="">
+                  <img src="/assets/home/Header/logout.png" alt="" />
+                </Link>
+              </div>
             </div>
+
             <div className="lg:hidden lg:w-[10%] w-[10%] flex justify-end items-center mobile_burger_menu text-end">
               <button
                 className="text-xl focus:outline-none"

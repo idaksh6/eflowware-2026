@@ -109,26 +109,32 @@ function DirectResource() {
                         <div className="overflow-x-auto relative">
                           <table className="w-full border-collapse mb-4 max-w-[1045px] ml-10">
                             <thead>
-                            <tr className="border-0 border-[#DEE2E6] font-medium text-base text-left">
-                                <th className="p-3">
+                              <tr className="border-0 border-[#DEE2E6] font-medium text-base text-left">
+                                <th className="">
                                   <img
                                     src="/assets/Resource Calculator/StraightLine.png"
                                     alt="Straight Arrow"
-                                    className="h-10 mx-auto"
+                                    className="h-16  mx-auto"
                                   />
                                 </th>
-                                <th className="p-3 "></th>
-                                <th className="p-3  "></th>
-                                <th className="p-3 "></th>
-                                <th className="p-3 "></th>
-                                <th className="p-3 "></th>
-                                <th className="p-3 "></th>
-                                <th className="p-3 "></th>
-                                <th className="p-3 "></th>
-                                <th className="p-3 "></th>
+                                <th className=""></th>
+                                <th className=""></th>
+                                <th className=""></th>
+                                <th className=""></th>
+                                <th className=""></th>
+                                <th className=""></th>
+                                <th className=""></th>
+                                <th className=""></th>
+                                <th className=""></th>
                               </tr>
                               <tr className="border-0 border-[#DEE2E6] font-medium text-base text-left">
-                                <th className="p-3"></th>
+                                <th className="">
+                                <img
+                                    src="/assets/Resource Calculator/StraightLine.png"
+                                    alt="Straight Arrow"
+                                    className="h-16 mx-auto"
+                                  />
+                                </th>
                                 <th className="p-3 border border-l border-[#DEE2E6]">
                                   Code
                                 </th>
@@ -162,9 +168,15 @@ function DirectResource() {
                               {manpowerData.map((data, index) => (
                                 <tr
                                   key={index}
-                                  className="relative border border-[#DEE2E6]"
+                                  className=""
                                 >
-                                  <td className="p-3 border-r border-[#DEE2E6]"></td>
+                                  <td className=" ">
+                                    <img
+                                      src="/assets/main/right-and-down-arrow.png"
+                                      alt="Straight Arrow"
+                                      className="h-14 mx-auto"
+                                    />
+                                  </td>
                                   <td className="p-3 border-r border-[#DEE2E6]">
                                     {data.code}
                                   </td>
@@ -235,7 +247,7 @@ function DirectResource() {
                               {equipmentData.map((data, index) => (
                                 <tr
                                   key={index}
-                                  className="relative border border-[#DEE2E6]"
+                                  className="relative"
                                 >
                                   <td className="p-3 border-r border-[#DEE2E6]">
                                     {data.code}
