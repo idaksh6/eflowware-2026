@@ -64,13 +64,13 @@ const MotionDetail = ({
           animate={{ height: "auto", opacity: 1 }}
           exit={{ height: 0, opacity: 0 }}
           transition={{ duration: 0.4, ease: "easeInOut" }}
-          className="bg-gray-100 w-full overflow-hidden overflow-x-auto "
+          className="bg-gray-100 w-full overflow-hidden overflow-x-auto min-w-[400px]"
         >
           {loadingDetails ? (
             <div></div>
           ) : (
             <table
-              className={`w-full text-[15px] min-w-max ${
+              className={`w-full  min-w-max ${
                 motionDetails.length === 0 ? "ml-8" : ""
               }`}
             >

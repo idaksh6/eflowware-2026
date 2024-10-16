@@ -5,6 +5,8 @@ import NewProcessForm from "./NewProcessForm";
 import GroupsCard from "./GroupsCard";
 import ProcessCard from "./ProcessCard";
 import TasksBuilder from "./TasksBuilder";
+import StepByStepSetUp from "../StepByStep/StepByStepSetUp"; // Import your StepByStep component
+import { useLocation } from "react-router-dom"; // Import useLocation from react-router-dom
 
 const ProcessBody = () => {
   const { selectedProject, fetchGroups, fetchProcesses } = useProcessBuilder();
@@ -16,8 +18,8 @@ const ProcessBody = () => {
   const [showGroups, setShowGroups] = useState(true);
   const [showProcessCard, setShowProcessCard] = useState(false);
 
-  
- 
+  const location = useLocation(); // Get the current route
+
   const handleSubmitNewGroup = () => {
     setIsFormVisible(!isFormVisible);
     setIsProcessFormVisible(false);
@@ -86,7 +88,10 @@ const ProcessBody = () => {
     <div className="process-body-container">
       <div className="bg-white px-6 py-3 flex lg:flex-row flex-col gap-5 justify-between items-center border-b border-b-[#ADADAD] rounded-tr-xl custom-shadow">
         <span className="text-lg font-medium">
-          <span onClick={handleProjectClick} className="cursor-pointer hover:text-orange">
+          <span
+            onClick={handleProjectClick}
+            className="cursor-pointer hover:text-orange"
+          >
             {selectedProject ? selectedProject.title : "No Project Selected"}
           </span>
           {selectedGroupName && (
@@ -113,17 +118,31 @@ const ProcessBody = () => {
 
         <div>
           {showGroups && !isTasksBuilderVisible && !showProcessCard && (
-            <button onClick={handleSubmitNewGroup} className="bg-[#0B98D1] px-4 py-2 text-base font cursor-pointer text-white flex p-1.5 gap-[5px] items-center rounded-[5px]">
+            <button
+              onClick={handleSubmitNewGroup}
+              className="bg-[#0B98D1] px-4 py-2 text-base font cursor-pointer text-white flex p-1.5 gap-[5px] items-center rounded-[5px]"
+            >
               <div className="bg-white rounded-full h-6 w-6 flex justify-center items-center">
-                <img className="h-3 w-3" src="/assets/ProcessBuilder/PlusAdd.png" alt="Add" />
+                <img
+                  className="h-3 w-3"
+                  src="/assets/ProcessBuilder/PlusAdd.png"
+                  alt="Add"
+                />
               </div>
               <span>Add New Group</span>
             </button>
           )}
           {showProcessCard && !isTasksBuilderVisible && (
-            <button onClick={handleSubmitNewProcess} className="bg-[#0B98D1] px-4 py-2 text-base font cursor-pointer text-white flex p-1.5 gap-[5px] items-center rounded-[5px]">
+            <button
+              onClick={handleSubmitNewProcess}
+              className="bg-[#0B98D1] px-4 py-2 text-base font cursor-pointer text-white flex p-1.5 gap-[5px] items-center rounded-[5px]"
+            >
               <div className="bg-white rounded-full h-6 w-6 flex justify-center items-center">
-                <img className="h-3 w-3" src="/assets/ProcessBuilder/PlusAdd.png" alt="Add" />
+                <img
+                  className="h-3 w-3"
+                  src="/assets/ProcessBuilder/PlusAdd.png"
+                  alt="Add"
+                />
               </div>
               <span>Add New Process</span>
             </button>
@@ -131,7 +150,7 @@ const ProcessBody = () => {
         </div>
       </div>
 
-      <div className="h-[760px] overflow-y-scroll process_builder_sidebar py-4 relative px-5">
+      <div className="h-[780px] overflow-y-scroll process_builder_sidebar py-4 relative px-5">
         {isFormVisible && (
           <div className="absolute left-0 right-0 bg-white z-20">
             <NewGroupForm handleClose={handleCloseGroupForm} />
@@ -144,12 +163,20 @@ const ProcessBody = () => {
         )}
         <div>
           {showProcessCard ? (
-            <ProcessCard groupId={selectedGroupId} onProcessClick={handleProcessClick} />
+            <ProcessCard
+              groupId={selectedGroupId}
+              onProcessClick={handleProcessClick}
+            />
           ) : (
             showGroups && <GroupsCard onGroupClick={handleGroupClick} />
           )}
-          {isTasksBuilderVisible && (
-            <TasksBuilder selectedProcessName={selectedProcessName} />
+          {location.pathname === "/process-builder" &&
+            isTasksBuilderVisible && (
+              <TasksBuilder selectedProcessName={selectedProcessName} />
+            )}
+          {location.pathname === "/stepbystep" && isTasksBuilderVisible && (
+            // <TasksBuilder selectedProcessName={selectedProcessName} />
+            <StepByStepSetUp selectedProcessName={selectedProcessName} /> // Render StepByStep component for this route
           )}
         </div>
       </div>

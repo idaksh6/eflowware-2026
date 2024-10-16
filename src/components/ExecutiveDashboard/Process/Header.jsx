@@ -28,7 +28,7 @@ const Header = ({ projectId }) => {
   return (
     <>
       {/* Header Title and Location */}
-      <div className="flex flex-col lg:flex-row items-start lg:items-center justify-between p-4">
+      <div className="bg-white sm:bg-none flex flex-col lg:flex-row items-start lg:items-center justify-between p-4">
         <h1 className="font-medium text-sm lg:text-base">
           ABC-GOO1-P001 | Process EDI order
         </h1>
@@ -40,9 +40,9 @@ const Header = ({ projectId }) => {
       <div className="border-b border-[#ADADAD]"></div>
 
       {/* Navigation Tabs and Search */}
-      <div className="flex flex-col lg:flex-row">
+      <div className="bg-white sm:bg-none flex flex-col lg:flex-row">
         {/* Navigation Tabs */}
-        <nav className="mt-3 ml-4 w-11/12 lg:w-1/2 text-black flex justify-between lg:justify-start items-center mb-3 text-base border-b border-b-[#DEE2E6]">
+        <nav className="mt-3 ml-4 w-11/12 lg:w-1/2 text-black flex justify-between lg:justify-start items-center mb-3 text-base border-b border-b-[#DEE2E6] overflow-auto">
           <ul className="flex w-full lg:justify-start task_builder cursor-pointer">
             <li
               key={0}
@@ -94,7 +94,7 @@ const Header = ({ projectId }) => {
             <img
               src="/assets/ExecutiveDashboard/search-icon.png" // Replace this with the actual image path
               alt="Search"
-              className="absolute top-1/2 right-4 transform -translate-y-1/2 w-4 h-4  sm:mr-4 lg:mr-1"
+              className="absolute top-1/2 right-4 transform -translate-y-1/2 w-4 h-4 mr-4 lg:mr-1"
             />
           </div>
 
