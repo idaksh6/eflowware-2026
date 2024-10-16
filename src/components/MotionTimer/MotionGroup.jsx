@@ -113,7 +113,7 @@ const MotionGroup = ({
       <div className="w-11/12 mx-auto border border-[#DEE2E6] overflow-x-auto mb-8">
         {/* Header Skeleton */}
         <div className="flex min-w-[400px] border-b border-[#DEE2E6] font-medium text-base">
-          <div className="p-3 w-1/12 md:w-1/12 border-r border-[#DEE2E6]">
+          <div className="p-3 w-1/12 border-r border-[#DEE2E6]">
             <Skeleton width="100%" height="20px" />
           </div>
           <div className="p-3 w-11/12">
@@ -149,8 +149,10 @@ const MotionGroup = ({
     <div className="w-11/12 mx-auto border border-[#DEE2E6] overflow-x-auto mb-8">
       {/* Header */}
       <div className="flex min-w-[400px] border-b border-[#DEE2E6] font-medium text-base">
-        <div className="p-3  md:w-1/12 border-r border-[#DEE2E6]">SL.NO.</div>
-        <div className="p-3 w-11/12">Motion Group</div>
+        <div className="sm:p-2 pt-2 pb-2 text-center w-1/12 min-w-[12%] md:min-w-[10%] md:w-[10%] border-r border-[#DEE2E6]">
+          S.NO
+        </div>
+        <div className="sm:p-2 pt-2 pb-2 pl-2 w-10/12 ">Motion Group</div>
       </div>
 
       {/* Reorderable List */}
@@ -169,12 +171,12 @@ const MotionGroup = ({
               onClick={(e) => handleRowClick(e, group)} // Handle row click
               onContextMenu={(e) => handleRightClick(e, group)} // Handle right-click for context menu
               onDoubleClick={() => handleDoubleClick(group)} // Double-click to edit
-              className={`relative flex items-center min-w-[400px] border-b border-[#DEE2E6] ${
+              className={`relative flex items-center min-w-[400px] ${
                 selectedGroup?.id === group.id ? "bg-[#D6EAF8]" : ""
               }`}
             >
               <div
-                className="p-3 w-1/12 text-center border-r border-[#DEE2E6] cursor-pointer text-[15px]"
+                className="p-3 w-1/12 md:w-[10%] min-w-[12%] md:min-w-[10%] text-center border-r border-[#DEE2E6] cursor-pointer"
                 onClick={() =>
                   setExpandedGroupId(
                     expandedGroupId === group.id ? null : group.id
@@ -183,7 +185,7 @@ const MotionGroup = ({
               >
                 {index + 1}
               </div>
-              <div className="p-3 w-10/12 cursor-pointer text-[15px]">
+              <div className="p-3 w-10/12 cursor-pointer">
                 {editGroupId === group.id ? (
                   <input
                     type="text"
@@ -198,10 +200,10 @@ const MotionGroup = ({
                   group.name
                 )}
               </div>
-              <div className="p-3 text-[15px] flex justify-between items-center">
+              <div className="p-3 flex justify-between items-center">
                 {expandedGroupId === group.id ? (
                   <CiSquareMinus
-                    className="text-red-500 text-xl cursor-pointer text-[15px]"
+                    className="text-red-500 text-xl cursor-pointer"
                     onClick={() =>
                       setExpandedGroupId(
                         expandedGroupId === group.id ? null : group.id
@@ -210,7 +212,7 @@ const MotionGroup = ({
                   />
                 ) : (
                   <CiSquarePlus
-                    className="text-blue-800 text-xl cursor-pointer text-[15px]"
+                    className="text-blue-800 text-xl cursor-pointer"
                     onClick={() =>
                       setExpandedGroupId(
                         expandedGroupId === group.id ? null : group.id
@@ -231,17 +233,21 @@ const MotionGroup = ({
             />
           </React.Fragment>
         ))}
-        <div className="bg--900 flex justify-end p-3">
-          <button>
-            <img
-              src="assets/main/plus-icon.png"
-              alt="Add Motion Icon"
-              className="w-4 h-4 md:w-5 md:h-5"
-            />
-          </button>
-          <button className="ml-2 text-base" onClick={handleAddNewMotion}>
-            Add New Motion
-          </button>
+        <div className="flex justify-end p-3 min-w-[400px]">
+          <div>
+            <button>
+              <img
+                src="assets/main/plus-icon.png"
+                alt="Add Motion Icon"
+                className="w-4 h-4 md:w-5 md:h-5"
+              />
+            </button>
+          </div>
+          <div>
+            <button className="ml-2 text-base" onClick={handleAddNewMotion}>
+              Add New Motion
+            </button>
+          </div>
         </div>
       </Reorder.Group>
     </div>

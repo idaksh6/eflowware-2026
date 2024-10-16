@@ -64,7 +64,10 @@ function App() {
           <Route path="/forgot-password" element={<ForgotPassword />} />
           <Route path="/process-frame" element={<ProcessFrameCard />} />
           <Route path="/process-builder" element={<ProcessBuilder />} />
-          {/* <Route path="/resource-calculator" element={<ResourceCalculatorMainBody />} /> */}
+          <Route
+            path="/resource-calculator"
+            element={<ResourceCalculatorMainBody />}
+          />
 
           <Route
             path="/edit-process"
@@ -84,20 +87,20 @@ function App() {
             }
           />
 
-          {/* <Route
+          <Route
             path="/executive-dashboard"
             element={<SelectProject />}
             loader={test}
-          /> */}
+          />
 
-          {/* <Route
+          <Route
             path="/executive-dashboard/:projectId"
             element={
               <ExecutiveDashboardProvider>
                 <ExecutiveDashboard />
               </ExecutiveDashboardProvider>
             }
-          /> */}
+          />
 
           {/* <Route path="/customized-reports" element={<CustomizedReports />} /> */}
 

@@ -6,8 +6,8 @@ import { useTranslation } from "react-i18next";
 function AuthenticatedHeader() {
   const languages = [
     { name: "Eng", code: "en" },
-    { name: "French", code: "fr" },
-    { name: "Hin", code: "hi" },
+    // { name: "French", code: "fr" },
+    // { name: "Hin", code: "hi" },
   ];
   const menuItems = [
     { name: "Process Builder", path: "/process-builder" },
@@ -56,7 +56,7 @@ function AuthenticatedHeader() {
               {/* Language Dropdown */}
               <button
                 className="flex items-center xl:text-[15px] text-sm font-normal uppercase hover:text-orange"
-                onClick={() => setDropdownOpen(!dropdownOpen)}
+                //onClick={() => setDropdownOpen(!dropdownOpen)}
               >
                 {selectedLanguage}
                 <img

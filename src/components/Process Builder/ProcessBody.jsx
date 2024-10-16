@@ -151,7 +151,7 @@ const ProcessBody = () => {
         </div>
       </div>
 
-      <div className="h-[760px] overflow-y-scroll process_builder_sidebar py-4 relative px-5">
+      <div className="h-[780px] overflow-y-scroll process_builder_sidebar py-4 relative px-5">
         {isFormVisible && (
           <div className="absolute left-0 right-0 bg-white z-20">
             <NewGroupForm handleClose={handleCloseGroupForm} />

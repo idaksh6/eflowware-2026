@@ -7,7 +7,7 @@ const SelectedIndustry = ({ selectedIndustry, loading }) => {
       {loading ? (
         <Skeleton width={200} height={20} className="ml-6" />
       ) : selectedIndustry ? (
-        <h1 className="text-lg pl-6 font-medium">{selectedIndustry.name}</h1>
+        <h1 className="md:text-lg pl-6 font-medium">{selectedIndustry.name}</h1>
       ) : null}
       <div className="border-b border-[#ADADAD] mt-3 mb-4"></div>
     </div>

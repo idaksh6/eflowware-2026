@@ -34,14 +34,14 @@ const MotionTimer = () => {
   }, [industries]);
 
   return (
-    <div className="flex flex-col rounded-xl md:flex-row my-11 min-h-lvh container mx-auto 2xl:px-0 px-5 ">
+    <div className="flex flex-col rounded-xl md:flex-row my-11 min-h-lvh container mx-auto 2xl:px-0 px-5">
       <IndustryList
         industries={industries}
         selectedIndustry={selectedIndustry}
         setSelectedIndustry={setSelectedIndustry}
         loading={loading}
       />
-      <section className="w-full pt-5 text-left bg-white text-black rounded-r-lg shadow-lg">
+      <section className="w-full pt-5 text-left bg-white text-black rounded-r-lg shadow-lg overflow-auto">
         <SelectedIndustry
           selectedIndustry={selectedIndustry}
           defaultIndustry={defaultIndustry}

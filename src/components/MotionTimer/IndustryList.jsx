@@ -41,13 +41,13 @@ const IndustryList = ({
       className={`transition-all duration-300 bg-[#F4F4F4] text-black rounded-lg md:rounded-l-lg shadow-lg mb-4 md:mb-0 ${
         isCollapsed
           ? "w-full md:w-16 h-16 md:h-auto"
-          : "w-full md:w-3/12 h-auto"
+          : "md:w-1/5 min-w-[25%] h-auto"
       } pt-6`}
     >
       {/* Header with collapse icon */}
       <div className="flex justify-between items-center">
         <h1
-          className={`font-medium text-lg md:text-xl pl-4 transition-all duration-300 ${
+          className={`font-medium text-lg md:text-lg pl-4 transition-all duration-300 ${
             isCollapsed ? "opacity-100" : "opacity-100"
           }`}
         >
@@ -100,7 +100,7 @@ const IndustryList = ({
                 className={`transition-all duration-300 ${
                   isCollapsed
                     ? "opacity-0 w-0 overflow-hidden md:w-full"
-                    : "opacity-100 w-full"
+                    : "opacity-100 w-full text-base"
                 }`}
               >
                 {industry.name}
