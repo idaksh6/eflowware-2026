@@ -28,8 +28,12 @@ const ProjectLists = () => {
   // Handle project click
   const handleProjectClick = (projectId) => {
     console.log(projectId);
+    // Navigate to the appropriate route
     if (location.pathname === "/executive-dashboard") {
       navigate(`/executive-dashboard/${projectId}`);
+    } else {
+      // Navigate to edit-process/{projectId} when not on executive dashboard
+      navigate(`/edit-process/${projectId}`);
     }
   };
 

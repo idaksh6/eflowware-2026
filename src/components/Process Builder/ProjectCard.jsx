@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useProcessBuilder } from "../../contexts/api/ProcessBuilderContext";
+import { useParams, useLocation } from "react-router-dom";
 
 const ProjectCard = ({ isCollapsed, onProjectClick }) => {
   const {
@@ -13,14 +14,28 @@ const ProjectCard = ({ isCollapsed, onProjectClick }) => {
     selectedProject,
     setSelectedGroup,
     setShowProcessCard,
-    updateSelectedGroup
+    updateSelectedGroup,
   } = useProcessBuilder();
 
   const [selectedGroupId, setSelectedGroupId] = useState(null);
+  const { projectId } = useParams();
+  const location = useLocation();
+
+  const isEditProcessRoute = location.pathname.startsWith("/edit-process");
 
   useEffect(() => {
     fetchProjects();
   }, []);
+
+  useEffect(() => {
+    if (isEditProcessRoute && projectId) {
+      const project = projects.find((p) => p.ProjectId === projectId);
+      if (project) {
+        setSelectedProject(project);
+        fetchGroups(project.ProjectId);
+      }
+    }
+  }, [isEditProcessRoute, projectId, projects]);
 
   const handleProjectClick = (project) => {
     setSelectedProject(project);
@@ -87,7 +102,8 @@ const ProjectCard = ({ isCollapsed, onProjectClick }) => {
                     {group.name} ({group.groupId})
                   </h4>
                 </div>
-                {selectedGroupId === group.groupId && renderProcessesForGroup(group.groupId)}
+                {selectedGroupId === group.groupId &&
+                  renderProcessesForGroup(group.groupId)}
               </div>
             ))}
           </div>
@@ -97,32 +113,36 @@ const ProjectCard = ({ isCollapsed, onProjectClick }) => {
     return null;
   };
 
+  const renderProject = (project) => (
+    <div key={project.ProjectId}>
+      <div
+        className="flex items-center p-4 rounded-lg shadow-md hover:shadow-lg w-full transition-shadow duration-300 bg-white"
+        onClick={() => handleProjectClick(project)}
+      >
+        <img
+          src="/assets/main/project-folder-icon.png"
+          alt="Project Icon"
+          className="mr-4"
+        />
+        {!isCollapsed && (
+          <div>
+            <h2 className="text-lg font-medium">{project.ProjectId}</h2>
+            <p className="text-gray-700">{project.title}</p>
+            <p className="text-gray-500 text-sm max-w-[217px]">
+              {project.description}
+            </p>
+          </div>
+        )}
+      </div>
+      {!isCollapsed && renderGroupsForProject(project)}
+    </div>
+  );
+
   return (
     <div className="flex flex-col gap-4 cursor-pointer">
-      {projects.map((project) => (
-        <div key={project.ProjectId}>
-          <div
-            className="flex items-center p-4 rounded-lg shadow-md hover:shadow-lg w-full transition-shadow duration-300 bg-white"
-            onClick={() => handleProjectClick(project)}
-          >
-            <img
-              src="assets/main/project-folder-icon.png"
-              alt="Project Icon"
-              className="mr-4"
-            />
-            {!isCollapsed && (
-              <div>
-                <h2 className="text-lg font-medium">{project.ProjectId}</h2>
-                <p className="text-gray-700">{project.title}</p>
-                <p className="text-gray-500 text-sm max-w-[217px]">
-                  {project.description}
-                </p>
-              </div>
-            )}
-          </div>
-          {!isCollapsed && renderGroupsForProject(project)}
-        </div>
-      ))}
+      {isEditProcessRoute
+        ? selectedProject && renderProject(selectedProject)
+        : projects.map(renderProject)}
     </div>
   );
 };

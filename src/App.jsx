@@ -30,6 +30,7 @@ import { test } from "./test";
 import "./i18n"; // Import your i18n configuration
 import StepByStep from "./components/StepByStep/StepByStepSetUp";
 import ResourceCalculatorMainBody from "./components/Resource Calculator/ResourceCalculatorMainBody";
+import { EditProcess } from "./components/EditProcess/EditProcess";
 
 // Define your router with the loader
 // const router = createBrowserRouter([
@@ -76,6 +77,11 @@ function App() {
                 <ProjectLists />
               </ProcessBuilderProvider>
             }
+          />
+
+          <Route
+            path="/edit-process/:projectId" // Accept projectId as a route parameter
+            element={<EditProcess />}
           />
 
           <Route
