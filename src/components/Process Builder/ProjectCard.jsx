@@ -1,7 +1,7 @@
 import React, { useEffect, useState } from "react";
 import { useProcessBuilder } from "../../contexts/api/ProcessBuilderContext";
 
-const ProjectCard = ({ isCollapsed, onProjectClick }) => {
+const ProjectCard = ({ isCollapsed, onProjectClick, }) => {
   const {
     projects,
     fetchProjects,
@@ -17,6 +17,8 @@ const ProjectCard = ({ isCollapsed, onProjectClick }) => {
   } = useProcessBuilder();
 
   const [selectedGroupId, setSelectedGroupId] = useState(null);
+  const [DisplayOpenMenu, setDisplayOpenMenu] = useState(false);
+  
 
   useEffect(() => {
     fetchProjects();
@@ -26,7 +28,9 @@ const ProjectCard = ({ isCollapsed, onProjectClick }) => {
     setSelectedProject(project);
     fetchGroups(project.ProjectId);
     setSelectedGroupId(null);
-    onProjectClick(); // Close the sidebar after clicking a project (mobile)
+    onProjectClick();
+    setDisplayOpenMenu(!DisplayOpenMenu);
+   
   };
 
   const handleGroupClick = (group) => {

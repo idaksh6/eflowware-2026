@@ -10,10 +10,10 @@ function Banner() {
   };
 
   return (
-    <div className="relative">
+    <div className="relative h-full">
       {/* Background with overlay */}
       <div
-        className="bg-no-repeat bg-cover flex flex-col items-end relative"
+        className="bg-no-repeat bg-cover flex flex-col items-end justify-center relative h-full"
         style={{ backgroundImage: `url(/assets/home/Banner-1.png)` }}
       >
         {/* Gradient overlay */}
@@ -27,8 +27,8 @@ function Banner() {
 
         {/* Content over the overlay */}
         <div className="container mx-auto 2xl:px-0 px-5 relative z-10">
-          <div className="flex flex-col h-[100vh] justify-center items-end">
-            <div className="flex flex-col gap-5 md:px-0 px-2">
+          <div className="flex flex-col  justify-center items-end">
+            <div className="flex flex-col gap-5 md:px-0 px-2 justify-center">
               <div>
                 <img
                   className="md:h-12 h-9"

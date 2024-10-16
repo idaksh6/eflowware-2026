@@ -29,7 +29,7 @@ function NonAuthenticatedHeader() {
   };
   return (
     <div
-      className="bg-white sticky top-0 z-50 shadow-2xl"
+      className="bg-[#F4F4F4] sticky top-0 z-50 shadow-2xl"
       style={{ boxShadow: "0px 4px 4px 0px rgba(0, 0, 0, 0.25)" }}
     >
       <div className="flex items-center justify-between container mx-auto py-5 2xl:px-0 px-5">
@@ -62,7 +62,7 @@ function NonAuthenticatedHeader() {
         <div className="flex lg:w-[30%] w-[60%] justify-end items-center space-x-4 gap-3 button_section">
           <div className="relative">
             {/* Language Dropdown */}
-            <button
+            {/* <button
               className="flex items-center xl:text-[15px] text-sm font-normal uppercase hover:text-orange"
               onClick={() => setDropdownOpen(!dropdownOpen)}
             >
@@ -72,7 +72,7 @@ function NonAuthenticatedHeader() {
                 alt="Dropdown"
                 className="ml-2 w-4 h-4"
               />
-            </button>
+            </button> */}
 
             {/* Dropdown Menu */}
             {dropdownOpen && (
@@ -92,7 +92,7 @@ function NonAuthenticatedHeader() {
             )}
           </div>
           <div className="flex gap-4 items-center">
-            <div className="login_border relative xl:text-[15px] text-sm">
+            <div className=" relative xl:text-[15px] text-sm">   {/* login_border is a class here to have side left border   */}
               <Link
                 to="/login"
                 className={`xl:text-base text-sm font-normal hover:text-orange ${

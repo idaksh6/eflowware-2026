@@ -9,7 +9,7 @@ const Signup = () => {
       <div className="container mx-auto lg:px-0 px-4">
         <div className="md:py-20 py-10">
           <div className="flex justify-center ">
-            <img className="h-11 text-center" src="/Flowware-logo.png" alt="" />
+            <img className="h-11 text-center object-cover" src="/Flowware-logo.png" alt="" />
           </div>
           <div className="flex justify-center">
             <div className="card py-8 mx-auto ">

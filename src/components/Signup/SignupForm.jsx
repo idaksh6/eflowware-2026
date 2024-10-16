@@ -25,7 +25,7 @@ const SigninForm = () => {
   };
 
   return (
-    // <div className='bg-no-repeat bg-cover bg-fixed h-full' style={{backgroundImage: `url(/assets/login/signup-bg.png)`}}>
+     <div className='bg-no-repeat bg-cover bg-fixed ' style={{backgroundImage: `url(/assets/login/signup-bg.png)`}}>
         <div className='container mx-auto'>
             
             <div className='md:py-6'>
@@ -213,7 +213,7 @@ const SigninForm = () => {
                     </div>
                 </form>
             </div>
-        {/* </div> */}
+        </div>
 
         
 

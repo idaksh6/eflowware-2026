@@ -43,7 +43,7 @@ function ForgotPassword() {
                   <div className="flex justify-center">
                     <Link
                       to="/enter-password"
-                      className="inline-flex items-center justify-center w-full px-10 py-3 text-base font-medium text-white bg-[#ED7D31] rounded-lg hover:bg-[#D96A1D] focus:outline-none focus:ring-2 focus:ring-[#ED7D31] md:w-auto"
+                      className="inline-flex items-center justify-center w-full px-[46px] py-2 text-base font-medium text-white bg-[#ED7D31] rounded-lg hover:bg-[#D96A1D] focus:outline-none focus:ring-2 focus:ring-[#ED7D31] md:w-auto"
                     >
                       Send
                     </Link>

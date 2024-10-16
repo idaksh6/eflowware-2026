@@ -43,6 +43,7 @@ const ProcessBody = () => {
     setShowProcessCard(true);
     setIsFormVisible(false);
     setShowGroups(false);
+    setSelectedProcessName("");
   };
 
   const handleBackToGroups = () => {
@@ -93,7 +94,7 @@ const ProcessBody = () => {
               <span style={{ color: "black" }}> &gt; </span>
               <span
                 onClick={() => handleGroupClick(selectedGroupId, selectedGroupName)} // Ensures group is clickable to go back
-                className="cursor-pointer hover:text-orange"
+                className="cursor-pointer hover:text-orange handleGroupClick"
                 style={{ color: "#676767", fontSize: "15px" }}
               >
                 {selectedGroupName} ({selectedGroupId})

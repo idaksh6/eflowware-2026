@@ -55,7 +55,7 @@ function AuthenticatedHeader() {
             <div className="flex button_section gap-3 items-center">
               <div className="relative">
                 {/* Language Dropdown */}
-                <button
+                {/* <button
                   className="flex items-center xl:text-[15px] text-sm font-normal uppercase hover:text-orange"
                   onClick={() => setDropdownOpen(!dropdownOpen)}
                 >
@@ -65,7 +65,7 @@ function AuthenticatedHeader() {
                     alt="Dropdown"
                     className="ml-2 w-4 h-4"
                   />
-                </button>
+                </button> */}
 
                 {/* Dropdown Menu */}
                 {dropdownOpen && (
@@ -127,7 +127,7 @@ function AuthenticatedHeader() {
         {/* Navigation Menu for Desktop */}
         <div className="hidden lg:flex justify-start menu_section_authenticated w-full">
           <nav>
-            <ul className="flex justify-end xl:space-x-8 space-x-6">
+            <ul className="flex justify-end xl:space-x-8 space-x-5">
               {menuItems.map((item) => (
                 <li
                   key={item.path}
@@ -213,7 +213,7 @@ function AuthenticatedHeader() {
             <div className="flex flex-col gap-4 items-center mobile_menu_button mt-10">
               <div className="relative flex gap-3 items-center self-start">
                 {/* Language Dropdown */}
-                <svg
+                {/* <svg
                   xmlns="http://www.w3.org/2000/svg"
                   fill="none"
                   viewBox="0 0 24 24"
@@ -226,8 +226,8 @@ function AuthenticatedHeader() {
                     strokeLinejoin="round"
                     d="m10.5 21 5.25-11.25L21 21m-9-3h7.5M3 5.621a48.474 48.474 0 0 1 6-.371m0 0c1.12 0 2.233.038 3.334.114M9 5.25V3m3.334 2.364C11.176 10.658 7.69 15.08 3 17.502m9.334-12.138c.896.061 1.785.147 2.666.257m-4.589 8.495a18.023 18.023 0 0 1-3.827-5.802"
                   />
-                </svg>
-                <button
+                </svg> */}
+                {/* <button
                   className="flex items-center xl:text-[15px] text-sm font-normal uppercase hover:text-orange"
                   onClick={() => setDropdownOpen(!dropdownOpen)}
                 >
@@ -237,8 +237,8 @@ function AuthenticatedHeader() {
                     alt="Dropdown"
                     className="ml-2 w-4 h-4"
                   />
-                </button>
-                {dropdownOpen && (
+                </button> */}
+                {/* {dropdownOpen && (
                   <ul className="absolute bg-white shadow-lg xl:text-[15px] -right-[29px] top-3 text-sm uppercase z-10 rounded-md mt-2 py-2 w-20">
                     {languages
                       .filter((lang) => lang.name !== selectedLanguage)
@@ -252,7 +252,7 @@ function AuthenticatedHeader() {
                         </li>
                       ))}
                   </ul>
-                )}
+                )} */}
               </div>
               <div className="relative xl:text-[15px] w-full text-sm">
                 <Link to="/login">

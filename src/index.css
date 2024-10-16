@@ -317,3 +317,6 @@ body {
 }
 
 
+.handleGroupClick:hover{
+  color: var(--orange) !important;
+}

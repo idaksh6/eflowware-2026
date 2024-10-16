@@ -14,26 +14,11 @@ function TalkToExpert({ handleCloseModal }) {
           <div className="flex justify-end p-4">
             <button
               type="button"
-              className="p-2 rounded-full border border-[#000000] text-[#000000] bg-gray-100 text-gray-800 hover:bg-gray-200 focus:outline-none focus:bg-gray-200"
+              className="p-2 rounded-full  border-[#000000] text-[#000000] bg-gray-100 text-gray-800 hover:bg-gray-200 focus:outline-none focus:bg-gray-200"
               aria-label="Close"
               onClick={handleCloseModal}
             >
-              <span className="sr-only">Close</span>
-              <svg
-                className="w-4 h-4"
-                xmlns="http://www.w3.org/2000/svg"
-                width="24"
-                height="24"
-                viewBox="0 0 24 24"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="2"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-              >
-                <path d="M18 6 6 18"></path>
-                <path d="m6 6 12 12"></path>
-              </svg>
+              <img src="/assets/login/TalktoExpert-CloseIcon.png" alt="" />
             </button>
           </div>
           <div>
