@@ -64,7 +64,7 @@ function ChangeLog() {
         {/* Table Header */}
         <table className="w-full border-collapse">
           <thead className="bg-[#F3F3F3] border border-[#DEE2E6]">
-            <tr className="border-b border-[#DEE2E6] font-medium text-base text-left">
+            <tr className="border-b border-[#DEE2E6] font-medium text-[15px] text-left">
               <th className="p-3 border-r border-[#DEE2E6]">Date of change</th>
               <th className="p-3 border-r border-[#DEE2E6]">Type</th>
               <th className="p-3 border-r border-[#DEE2E6]">Task Code</th>
@@ -89,22 +89,22 @@ function ChangeLog() {
                     className="hover:bg-[#F0FCFF] cursor-pointer border-t border-[#DEE2E6]"
                     onClick={() => toggleRow(task.id)}
                   >
-                    <td className="p-3 border border-[#DEE2E6] text-center cursor-move">
+                    <td className="p-3 border border-[#DEE2E6] text-center cursor-move text-[14px]">
                       {task.dateOfChange}
                     </td>
-                    <td className="p-3 max-w-[300px] border border-[#DEE2E6] text-[15px]">
+                    <td className="p-3 max-w-[300px] border border-[#DEE2E6] text-[14px]">
                       {task.type}
                     </td>
-                    <td className="p-3 border border-[#DEE2E6] text-[15px]">
+                    <td className="p-3 border border-[#DEE2E6] text-[14px]">
                       {task.TaskCode}
                     </td>
-                    <td className="p-3 border border-[#DEE2E6] text-[15px]">
+                    <td className="p-3 border border-[#DEE2E6] text-[14px]">
                       {task.ChangeFrom}
                     </td>
-                    <td className="p-3 border border-[#DEE2E6] text-[15px]">
+                    <td className="p-3 border border-[#DEE2E6] text-[14px]">
                       {task.ChangeTo}
                     </td>
-                    <td className="p-3 border border-[#DEE2E6] text-[15px]">
+                    <td className="p-3 border border-[#DEE2E6] text-[14px]">
                       {task.VersionNo}
                     </td>
                   </Reorder.Item>

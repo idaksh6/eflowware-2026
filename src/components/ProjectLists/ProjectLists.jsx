@@ -38,59 +38,52 @@ const ProjectLists = () => {
   };
 
   return (
-    <div
-      className="bg-no-repeat bg-cover bg-fixed h-[calc(100vh_-_78.5px)]"
-      style={{ backgroundImage: `url(/assets/login/signup-bg.png)` }}
-    >
-      <div className="container mx-auto my-11 mt-10 rounded-xl bg-white h-auto shadow-xl">
-        <div className="bg-white rounded-lg shadow-lg p-8">
-          {/* Use the dynamic title here */}
-          <h1 className="mb-3 text-[36px] font-medium tracking-tight text-gray-900">
-            {title}
-          </h1>
+    <div className="container 2xl:px-0 px-5 mx-auto py-11 bg-fixed ">
+      <div className="bg-white rounded-lg shadow-lg p-8">
+        {/* Use the dynamic title here */}
+        <h1 className="mb-3 text-[36px] font-medium tracking-tight text-gray-900">
+          {title}
+        </h1>
 
-          <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
-            {loading
-              ? // Show Skeleton while loading
-                Array.from({ length: 4 }).map((_, index) => (
-                  <div
-                    key={index}
-                    className="flex items-center p-4 bg-[#f4f4f4] rounded-xl shadow-md cursor-pointer transition-shadow duration-300"
-                  >
-                    <Skeleton height={50} width={50} className="mr-2" />
-                    <div>
-                      <Skeleton width={100} height={20} />
-                      <Skeleton width={150} height={15} />
-                      <Skeleton width={120} height={12} />
-                    </div>
+        <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-4">
+          {loading
+            ? // Show Skeleton while loading
+              Array.from({ length: 4 }).map((_, index) => (
+                <div
+                  key={index}
+                  className="flex items-center p-4 bg-[#f4f4f4] rounded-xl shadow-md cursor-pointer transition-shadow duration-300"
+                >
+                  <Skeleton height={50} width={50} className="mr-2" />
+                  <div>
+                    <Skeleton width={100} height={20} />
+                    <Skeleton width={150} height={15} />
+                    <Skeleton width={120} height={12} />
                   </div>
-                ))
-              : // Show actual projects after loading
-                projects.map((project) => (
-                  <div
-                    key={project.ProjectId}
-                    onClick={() => handleProjectClick(project.ProjectId)} // Add click handler
-                    className="
+                </div>
+              ))
+            : // Show actual projects after loading
+              projects?.map((project) => (
+                <div
+                  key={project.ProjectId}
+                  onClick={() => handleProjectClick(project.ProjectId)} // Add click handler
+                  className="
                         flex items-center p-4 bg-[#f4f4f4] rounded-xl shadow-md cursor-pointer 
                         transition-shadow duration-300
                         hover:shadow-xl hover:bg-[#ED7D31] hover:text-white
                       "
-                  >
-                    <img
-                      src="/assets/main/project-folder-icon.png" // Ensure the correct path to the project icon
-                      alt="Project Icon"
-                      className="mr-2"
-                    />
-                    <div>
-                      <h2 className="text-lg font-medium">
-                        {project.ProjectId}
-                      </h2>
-                      <p className="text-base">{project.title}</p>
-                      <p className="text-sm">{project.description}</p>
-                    </div>
+                >
+                  <img
+                    src="/assets/main/project-folder-icon.png" // Ensure the correct path to the project icon
+                    alt="Project Icon"
+                    className="mr-2"
+                  />
+                  <div>
+                    <h2 className="text-lg font-medium">{project.ProjectId}</h2>
+                    <p className="text-base">{project.title}</p>
+                    <p className="text-sm">{project.description}</p>
                   </div>
-                ))}
-          </div>
+                </div>
+              ))}
         </div>
       </div>
     </div>

@@ -21,7 +21,7 @@ function Sidebar({ toggleSidebar, isCollapsed }) {
       {/* Sidebar Content: Hidden on Mobile when Collapsed */}
       <div
         className={`bg-[#F4F4F4] px-3 py-4 h-[760px] overflow-y-scroll process_builder_sidebar rounded-bl-xl 
-        ${isCollapsed ? "hidden" : ""} lg:block`}  // lg:block keeps it visible on desktop
+        ${isCollapsed ? "hidden" : ""} lg:block`}  
       >
         <div>
           <ProjectCard isCollapsed={isCollapsed} />

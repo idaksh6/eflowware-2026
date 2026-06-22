@@ -7,7 +7,6 @@ const IndustryList = ({
   setSelectedIndustry,
   loading,
 }) => {
-  // State to manage collapse
   const [isCollapsed, setIsCollapsed] = useState(false);
 
   let content;
@@ -18,19 +17,16 @@ const IndustryList = ({
         <Skeleton height={30} count={5} style={{ marginBottom: "1rem" }} />
       </div>
     );
-  } else if (industries.length === 0) {
+  } else if (!industries || industries.length === 0) {
     content = <div>No industry data found</div>;
   }
 
-  // Handle collapse toggle
   const handleCollapse = () => {
     setIsCollapsed(!isCollapsed);
   };
 
-  // Handle industry selection
   const handleIndustrySelect = (industry) => {
     setSelectedIndustry(industry);
-    // Collapse the list if on small screen
     if (window.innerWidth < 768) {
       setIsCollapsed(true);
     }
@@ -38,19 +34,14 @@ const IndustryList = ({
 
   return (
     <section
-      className={`transition-all duration-300 bg-[#F4F4F4] text-black rounded-lg md:rounded-l-lg shadow-lg mb-4 md:mb-0 ${
+      className={`transition-all duration-500 ease-in-out bg-[#F4F4F4] text-black rounded-lg md:rounded-l-lg shadow-lg mb-4 md:mb-0 ${
         isCollapsed
-          ? "w-full md:w-16 h-16 md:h-auto"
+          ? "w-full md:w-16 h-16 md:h-auto overflow-hidden"
           : "md:w-1/5 min-w-[25%] h-auto"
-      } pt-6`}
+      } py-6`}
     >
-      {/* Header with collapse icon */}
-      <div className="flex justify-between items-center">
-        <h1
-          className={`font-medium text-lg md:text-lg pl-4 transition-all duration-300 ${
-            isCollapsed ? "opacity-100" : "opacity-100"
-          }`}
-        >
+      <div className="flex justify-between items-center mb-2">
+        <h1 className="font-medium text-lg md:text-lg pl-4 transition-all duration-500 ease-in-out">
           {isCollapsed
             ? window.innerWidth < 768
               ? "Industry"
@@ -61,60 +52,54 @@ const IndustryList = ({
           src="assets/main/menu-icon.png"
           alt="Menu Icon"
           onClick={handleCollapse}
-          className="cursor-pointer pr-4 h-6 w-10 md:h-6 md:w-10"
+          className="cursor-pointer pr-4 h-6 w-10 md:h-6 md:w-10 transition-transform duration-500 ease-in-out"
         />
       </div>
 
-      {/* Collapsible content */}
       <div
-        className={`border-b border-[#ADADAD] mt-2 transition-all duration-300 ${
-          isCollapsed ? "hidden" : "block"
+        className={`border-b border-[#ADADAD] transition-all duration-500 ease-in-out ${
+          isCollapsed ? "hidden md:block" : "block"
         }`}
-      ></div>
+      />
 
-      <ul
-        className={`space-y-4 p-5 text-lg transition-all duration-300 overflow-hidden ${
-          isCollapsed ? "h-0 md:h-auto" : "h-auto"
-        }`}
-      >
-        {content}
-        {industries.length > 0 &&
-          industries.map((industry) => (
-            <li
-              key={industry.id}
-              onClick={() => handleIndustrySelect(industry)}
-              className={`flex items-center font-medium text-lg cursor-pointer ${
-                selectedIndustry?.id === industry.id ? "text-[#ED7D31]" : ""
-              }`}
-            >
-              {/* Arrow icon always visible */}
-              <img
-                src="assets/main/right-arrow-icon.png"
-                alt="Arrow Icon"
-                className={`mr-4 transition-all duration-300 ${
-                  isCollapsed ? "opacity-100" : "opacity-100"
-                }`}
-              />
-              {/* Industry name hidden when collapsed */}
-              <span
-                className={`transition-all duration-300 ${
-                  isCollapsed
-                    ? "opacity-0 w-0 overflow-hidden md:w-full"
-                    : "opacity-100 w-full text-base"
+      <div className="block">
+        <ul className="space-y-6 px-5 pt-4 pb-6 text-lg">
+          {content}
+          {industries && industries.length > 0 &&
+            industries.map((industry) => (
+              <li
+                key={industry.id}
+                onClick={() => handleIndustrySelect(industry)}
+                className={`flex items-center font-medium text-lg cursor-pointer transition-all duration-500 ease-in-out ${
+                  selectedIndustry?.id === industry.id ? "text-[#ED7D31]" : ""
                 }`}
               >
-                {industry.name}
-              </span>
-            </li>
-          ))}
-        <li
-          className={`flex items-center text-gray-800 font-medium text-lg ${
-            isCollapsed ? "opacity-0 w-0 overflow-hidden" : "opacity-100 w-full"
-          }`}
-        >
-          <span className="text-gray-800 font-medium mr-2">+</span> Add Industry
-        </li>
-      </ul>
+                <img
+                  src="assets/main/right-arrow-icon.png"
+                  alt="Arrow Icon"
+                  className="mr-4 transition-transform duration-500 ease-in-out"
+                />
+                <span
+                  className={`text-base transition-all duration-500 ease-in-out ${
+                    isCollapsed
+                      ? "opacity-0 w-0 hidden md:hidden"
+                      : "opacity-100 w-auto block"
+                  }`}
+                >
+                  {industry.name}
+                </span>
+              </li>
+            ))}
+          <li
+            className={`flex items-center text-gray-800 font-medium text-lg transition-all duration-500 ease-in-out ${
+              isCollapsed ? "hidden" : "block"
+            }`}
+          >
+            <span className="text-gray-800 font-medium mr-2">+</span> Add
+            Industry
+          </li>
+        </ul>
+      </div>
     </section>
   );
 };

@@ -37,16 +37,18 @@ function TaskDetails() {
         {/* Table Header */}
         <table className="w-full border-collapse">
           <thead>
-            <tr className="border-b border-[#DEE2E6] font-medium text-base text-left">
-              <th className="p-3 border-r border-[#DEE2E6]">Sl.NO.</th>
-              <th className="p-3 border-r border-[#DEE2E6]">Task description</th>
+            <tr className="border-b border-[#DEE2E6] font-medium text-[15px] text-left">
+              <th className="p-3 border-r border-[#DEE2E6] ">Sl.NO.</th>
+              <th className="p-3 border-r border-[#DEE2E6]">
+                Task description
+              </th>
               <th className="p-3 border-r border-[#DEE2E6]">Side Notes</th>
               <th className="p-3 border-r border-[#DEE2E6]">Task Owner</th>
               <th className="p-3 border-r border-[#DEE2E6]">Equipment</th>
               <th className="p-3">Action</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[#DEE2E6]">
+          <tbody className="divide-y divide-[#DEE2E6] ">
             <Reorder.Group
               axis="y"
               values={Task}
@@ -59,27 +61,30 @@ function TaskDetails() {
                   key={task.id}
                   value={task}
                   as="tr"
-                  className="hover:bg-[#F0FCFF] cursor-pointer"
+                  className="hover:bg-[#F0FCFF] cursor-pointer "
                 >
-                  <td className="p-3 border-r border-b border-[#DEE2E6] text-center cursor-move">
+                  <td className="p-3 border-r border-b border-[#DEE2E6] text-center cursor-move text-[14px]">
                     {index + 1}
                   </td>
-                  <td className="p-3 max-w-[300px] border-r border-b border-[#DEE2E6] text-[15px]">
+                  <td className="p-3 max-w-[300px] border-r border-b border-[#DEE2E6] text-[14px]">
                     {task.name}
                   </td>
-                  <td className="p-3 border-r border-b border-[#DEE2E6] text-[15px]">
+                  <td className="p-3 border-r border-b border-[#DEE2E6] text-[14px]">
                     {task.sideNotes}
                   </td>
-                  <td className="p-3 border-r border-b border-[#DEE2E6] text-[15px]">
+                  <td className="p-3 border-r border-b border-[#DEE2E6] text-[14px]">
                     {task.owner}
                   </td>
-                  <td className="p-3 border-r border-b border-[#DEE2E6] text-[15px]">
+                  <td className="p-3 border-r border-b border-[#DEE2E6] text-[14px]">
                     {task.equipment}
                   </td>
-                  <td className="p-3 text-center border-b border-[#DEE2E6]">
+                  <td className="p-3 text-center border-b border-[#DEE2E6] text-[14px]">
                     <div className="flex items-center justify-between">
                       <img src="/assets/ProcessBuilder/edit.png" alt="Edit" />
-                      <img src="/assets/ProcessBuilder/delete.png" alt="Delete" />
+                      <img
+                        src="/assets/ProcessBuilder/delete.png"
+                        alt="Delete"
+                      />
                     </div>
                   </td>
                 </Reorder.Item>
@@ -97,7 +102,7 @@ function TaskDetails() {
               className="w-4 h-4 md:w-5 md:h-5"
             />
           </button>
-          <span className="ml-2 text-base">Add New Task</span>
+          <span className="ml-2 text-[15px]">Add New Task</span>
         </div>
       </div>
       <div className="flex gap-5 justify-end text-center text-white font-medium">

@@ -1,0 +1,24 @@
+/* Place this in your CSS file */
+@media (min-width: 310px) and (max-width: 1242px) {
+  .first-str-line {
+    width: 55.8px !important;
+  }
+  .first-str-line img {
+    margin-left: 26.6px;
+  }
+}
+@media (min-width: 1244px) and (max-width: 1330px) {
+  .first-str-line {
+    width: 55.8px !important;
+  }
+  .first-str-line img {
+    margin-left: 27px;
+  }
+}
+@media (min-width: 1129px) and (max-width: 1243px) {
+  .first-str-line img {
+    height: 2.06rem;
+    margin-left: 26.6px !important;
+  }
+}
+/* And so on with the other media queries... */

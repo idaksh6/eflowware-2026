@@ -29,41 +29,66 @@ export const ProcessBuilderProvider = ({ children }) => {
 
   // Function to fetch projects based on language
   const fetchProjects = async () => {
+    const baseUrl = import.meta.env.VITE_API_BASE_URL || "";
+    const cleanBaseUrl = baseUrl.endsWith("/") ? baseUrl.slice(0, -1) : baseUrl;
+
     const apiBaseURL =
       i18n.language === "fr"
-        ? `${import.meta.env.VITE_API_BASE_URL}/fre/projects`
-        : `${import.meta.env.VITE_API_BASE_URL}/projects`; // Switch API based on language
+        ? `${cleanBaseUrl}/fre/projects`
+        : `${cleanBaseUrl}/projects`; // Switch API based on language
 
     try {
       const response = await axios.get(apiBaseURL);
-      setProjects(response.data);
+      if (Array.isArray(response.data)) {
+        setProjects(response.data);
+      } else {
+        console.error("Projects API did not return an array:", response.data);
+        setProjects([]);
+      }
     } catch (err) {
       console.error("Failed to fetch projects:", err);
+      setProjects([]);
     }
   };
 
   const fetchGroups = async (projectId) => {
+    const baseUrl = import.meta.env.VITE_API_BASE_URL || "";
+    const cleanBaseUrl = baseUrl.endsWith("/") ? baseUrl.slice(0, -1) : baseUrl;
+
     try {
       const response = await axios.get(
-        `${import.meta.env.VITE_API_BASE_URL}/projects/${projectId}/groups`
-        // `https://flowware.free.mockoapp.net/api/projects/${projectId}/groups`
+        `${cleanBaseUrl}/projects/${projectId}/groups`
       );
-      setGroups(response.data);
+      if (Array.isArray(response.data)) {
+        setGroups(response.data);
+      } else {
+        console.error("Groups API did not return an array:", response.data);
+        setGroups([]);
+      }
     } catch (err) {
       console.error("Failed to fetch groups:", err);
+      setGroups([]);
     }
   };
 
   /** Code by abhishek to fetch process */
   const fetchProcesses = async (groupId) => {
+    const baseUrl = import.meta.env.VITE_API_BASE_URL || "";
+    const cleanBaseUrl = baseUrl.endsWith("/") ? baseUrl.slice(0, -1) : baseUrl;
+
     try {
       const response = await axios.get(
-        `${import.meta.env.VITE_API_BASE_URL}/groups/${groupId}/processes`
-        // `https://flowware.free.mockoapp.net/api/groups/${groupId}/processes`
+        `${cleanBaseUrl}/groups/${groupId}/processes`
       );
-      setProcess(response.data);
+      if (Array.isArray(response.data)) {
+        setProcess(response.data);
+      } else {
+        console.error("Processes API did not return an array:", response.data);
+        setProcess([]);
+      }
     } catch (err) {
       console.error("Failed to fetch processes:", err);
+      setProcess([]);
     }
   };
 
@@ -72,7 +97,7 @@ export const ProcessBuilderProvider = ({ children }) => {
   //     const response = await axios.get(
   //       `https://flowware.free.mockoapp.net/api/groups/${groupId}/processes`
   //     );
-      
+
   //     // Set the processes directly, replacing the existing ones if the group changes
   //     setProcess(response.data.map((process) => ({
   //       ...process,
@@ -87,14 +112,22 @@ export const ProcessBuilderProvider = ({ children }) => {
 
 
   const fetchTasks = async (processId) => {
+    const baseUrl = import.meta.env.VITE_API_BASE_URL || "";
+    const cleanBaseUrl = baseUrl.endsWith("/") ? baseUrl.slice(0, -1) : baseUrl;
+
     try {
       const response = await axios.get(
-        `${import.meta.env.VITE_API_BASE_URL}/processes/${processId}/tasks`
-        // `https://flowware.free.mockoapp.net/api/processes/${processId}/tasks`
+        `${cleanBaseUrl}/processes/${processId}/tasks`
       );
-      setTasks(response.data);
+      if (Array.isArray(response.data)) {
+        setTasks(response.data);
+      } else {
+        console.error("Tasks API did not return an array:", response.data);
+        setTasks([]);
+      }
     } catch (err) {
       console.error("Failed to fetch tasks:", err);
+      setTasks([]);
     }
   };
 

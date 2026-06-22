@@ -150,7 +150,7 @@ export const AddSteps = () => {
 
   return (
     <DragDropContext onDragEnd={onDragEnd}>
-      <div className="container mx-auto p-4">
+      <div className="container mx-auto p-4 overflow-auto">
         <Reorder.Group
           axis="y"
           values={tasks}

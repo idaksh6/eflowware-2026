@@ -41,7 +41,8 @@ const ProjectCard = ({ isCollapsed, onProjectClick }) => {
     setSelectedProject(project);
     fetchGroups(project.ProjectId);
     setSelectedGroupId(null);
-    onProjectClick(); // Close the sidebar after clicking a project (mobile)
+    onProjectClick();
+    setDisplayOpenMenu(!DisplayOpenMenu);
   };
 
   const handleGroupClick = (group) => {
@@ -142,7 +143,7 @@ const ProjectCard = ({ isCollapsed, onProjectClick }) => {
     <div className="flex flex-col gap-4 cursor-pointer">
       {isEditProcessRoute
         ? selectedProject && renderProject(selectedProject)
-        : projects.map(renderProject)}
+        : projects?.map(renderProject)}
     </div>
   );
 };

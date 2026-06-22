@@ -34,7 +34,7 @@ const MotionTimer = () => {
   }, [industries]);
 
   return (
-    <div className="flex flex-col rounded-xl md:flex-row my-11 min-h-lvh container mx-auto 2xl:px-0 px-5">
+    <div className="flex flex-col rounded-xl md:flex-row py-11 min-h-lvh container mx-auto 2xl:px-0 px-5">
       <IndustryList
         industries={industries}
         selectedIndustry={selectedIndustry}

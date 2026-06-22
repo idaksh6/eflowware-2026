@@ -33,14 +33,23 @@ export const MotionTimerProvider = ({ children }) => {
   useEffect(() => {
     const fetchIndustries = async () => {
       setLoading(true);
+      const baseUrl = import.meta.env.VITE_API_BASE_URL || "";
+      const cleanBaseUrl = baseUrl.endsWith("/") ? baseUrl.slice(0, -1) : baseUrl;
+
       try {
         const response = await axiosInstance.get(
-          `${import.meta.env.VITE_API_BASE_URL}/user-industries/${userId}`
+          `${cleanBaseUrl}/user-industries/${userId}`
         );
-        setIndustries(response.data.data);
+        if (response.data && Array.isArray(response.data.data)) {
+          setIndustries(response.data.data);
+        } else {
+          console.error("Industries API did not return an array in .data:", response.data);
+          setIndustries([]);
+        }
       } catch (error) {
         console.error("Error fetching industries:", error);
         setError("Failed to load industries.");
+        setIndustries([]);
       } finally {
         setLoading(false);
       }
@@ -57,14 +66,22 @@ export const MotionTimerProvider = ({ children }) => {
 
   const fetchMotionGroups = async (industryId) => {
     setLoadingGroups(true);
+    const baseUrl = import.meta.env.VITE_API_BASE_URL || "";
+    const cleanBaseUrl = baseUrl.endsWith("/") ? baseUrl.slice(0, -1) : baseUrl;
 
     try {
       const response = await axios.get(
-        `${import.meta.env.VITE_API_BASE_URL}/motiongroups/${industryId}`
+        `${cleanBaseUrl}/motiongroups/${industryId}`
       );
-      setMotionGroups(response.data.motion_groups);
+      if (response.data && Array.isArray(response.data.motion_groups)) {
+        setMotionGroups(response.data.motion_groups);
+      } else {
+        console.error("Motion groups API returned unexpected data:", response.data);
+        setMotionGroups([]);
+      }
     } catch (error) {
       console.error("Error fetching motion groups:", error);
+      setMotionGroups([]);
     } finally {
       setLoadingGroups(false);
     }
@@ -73,14 +90,21 @@ export const MotionTimerProvider = ({ children }) => {
   const fetchMotionDetails = async (groupId) => {
     setLoadingDetails(true);
     setMotionDetails([]);
+    const baseUrl = import.meta.env.VITE_API_BASE_URL || "";
+    const cleanBaseUrl = baseUrl.endsWith("/") ? baseUrl.slice(0, -1) : baseUrl;
 
     try {
       const response = await axios.get(
-        `${import.meta.env.VITE_API_BASE_URL}/motiondetails/${groupId}`
+        `${cleanBaseUrl}/motiondetails/${groupId}`
       );
-      setMotionDetails(response.data.motion_details || []);
+      if (response.data && Array.isArray(response.data.motion_details)) {
+        setMotionDetails(response.data.motion_details);
+      } else {
+        setMotionDetails([]);
+      }
     } catch (error) {
       console.error("Error fetching motion details:", error);
+      setMotionDetails([]);
     } finally {
       setLoadingDetails(false);
     }

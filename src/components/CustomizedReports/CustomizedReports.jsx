@@ -3,8 +3,8 @@ import { SelectProject } from "../CustomizedReports/SelectProject";
 
 export const CustomizedReports = () => {
   return (
-    <div className="container mx-auto my-10">
-        <SelectProject />
+    <div className="container mx-auto py-11">
+      <SelectProject />
     </div>
   );
 };

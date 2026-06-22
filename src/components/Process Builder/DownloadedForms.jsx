@@ -10,7 +10,7 @@ function DownloadedForms({ downloadedFiles }) {
         } `}
       >
         {downloadedFiles.length > 0 ? (
-          <ul className="grid grid-cols-4 gap-5">
+          <ul className="grid lg:grid-cols-4 grid-cols-2 gap-5">
             {downloadedFiles.map((file) => (
               <li
                 key={file.id}

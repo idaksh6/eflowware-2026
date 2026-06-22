@@ -39,34 +39,31 @@ export const ExecutiveDashboardProvider = ({ children }) => {
   const [topInternalProjectTime, setTopInternalProjectTime] = useState();
   const [topInternalProjectCost, setTopInternalProjectCost] = useState();
 
+  const baseUrl = import.meta.env.VITE_API_BASE_URL || "";
+  const cleanBaseUrl = baseUrl.endsWith("/") ? baseUrl.slice(0, -1) : baseUrl;
+
   // All required API's for dashboard
-  const AVERAGE_VOLUME_API = `${
-    import.meta.env.VITE_API_BASE_URL
-  }/average-volume`;
-
-  const MARKKET_POSITIONING_API = `${
-    import.meta.env.VITE_API_BASE_URL
-  }/market-positioning`;
-
-  const TOPEXTERNALPROJECTSAPI = `${
-    import.meta.env.VITE_API_BASE_URL
-  }/external-projects`;
-
-  const TOPINTERNALPROJECTSAPI = `${
-    import.meta.env.VITE_API_BASE_URL
-  }top-internal-projects`;
+  const AVERAGE_VOLUME_API = `${cleanBaseUrl}/average-volume`;
+  const MARKKET_POSITIONING_API = `${cleanBaseUrl}/market-positioning`;
+  const TOPEXTERNALPROJECTSAPI = `${cleanBaseUrl}/external-projects`;
+  const TOPINTERNALPROJECTSAPI = `${cleanBaseUrl}/top-internal-projects`;
 
   /** Based on Average Volume **/
   const fetchData = async () => {
     try {
       const result = await axios.get(AVERAGE_VOLUME_API); // Axios request
 
-      setProductivity(result.data.results.productivity);
-      setCost(result.data.results.cost);
-      setRecommendation(result.data.results.recommendation);
+      if (result.data && result.data.results) {
+        setProductivity(result.data.results.productivity);
+        setCost(result.data.results.cost);
+        setRecommendation(result.data.results.recommendation);
+      } else {
+        console.error("Average volume API returned unexpected data:", result.data);
+      }
       setLoading(false);
     } catch (error) {
       console.log(error.message);
+      setLoading(false);
     }
   };
 
@@ -101,20 +98,23 @@ export const ExecutiveDashboardProvider = ({ children }) => {
       const response = await axios.get(MARKKET_POSITIONING_API);
       const data = response.data;
 
-      // Update the state with the new chart data
-      setChartData({
-        datasets: [
-          {
-            label: "Positioning in the market",
-            data: data.results, // Use API data here
-            backgroundColor: "#ff7f0e",
-            borderColor: "#1f77b4",
-            pointRadius: 8,
-            pointHoverRadius: 10,
-          },
-        ],
-      });
-      console.log(data.results);
+      if (data && data.results) {
+        // Update the state with the new chart data
+        setChartData({
+          datasets: [
+            {
+              label: "Positioning in the market",
+              data: data.results, // Use API data here
+              backgroundColor: "#ff7f0e",
+              borderColor: "#1f77b4",
+              pointRadius: 8,
+              pointHoverRadius: 10,
+            },
+          ],
+        });
+      } else {
+        console.error("Market positioning API returned unexpected data:", data);
+      }
     } catch (error) {
       console.error("Error fetching market positioning data:", error);
     }
@@ -167,9 +167,17 @@ export const ExecutiveDashboardProvider = ({ children }) => {
 
   /*** Fetch top 10 external projects *******/
   const fetchTopExternalProjects = async () => {
-    const result = await axios.get(TOPEXTERNALPROJECTSAPI);
-    setTopExternalProjectTime(result.data.time);
-    setTopExternalProjectCost(result.data.cost);
+    try {
+      const result = await axios.get(TOPEXTERNALPROJECTSAPI);
+      if (result.data) {
+        setTopExternalProjectTime(result.data.time || []);
+        setTopExternalProjectCost(result.data.cost || []);
+      }
+    } catch (error) {
+      console.error("Error fetching top external projects:", error);
+      setTopExternalProjectTime([]);
+      setTopExternalProjectCost([]);
+    }
   };
 
   const top_external_project_data = {
@@ -252,9 +260,17 @@ export const ExecutiveDashboardProvider = ({ children }) => {
 
   /****** Fetch top 10 internal projects  *********/
   const fetchTopInternalProjects = async () => {
-    const result = await axios.get(TOPINTERNALPROJECTSAPI);
-    setTopInternalProjectTime(result.data.time);
-    setTopInternalProjectCost(result.data.cost);
+    try {
+      const result = await axios.get(TOPINTERNALPROJECTSAPI);
+      if (result.data) {
+        setTopInternalProjectTime(result.data.time || []);
+        setTopInternalProjectCost(result.data.cost || []);
+      }
+    } catch (error) {
+      console.error("Error fetching top internal projects:", error);
+      setTopInternalProjectTime([]);
+      setTopInternalProjectCost([]);
+    }
   };
 
   const top_internal_project_data = {

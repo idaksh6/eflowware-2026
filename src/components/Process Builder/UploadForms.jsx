@@ -1,6 +1,11 @@
 import React, { useState, useEffect } from "react";
 
-function UploadForms({ uploadedFiles, setUploadedFiles, fileInputRef, clearPreview }) {
+function UploadForms({
+  uploadedFiles,
+  setUploadedFiles,
+  fileInputRef,
+  clearPreview,
+}) {
   const [fileDetails, setFileDetails] = useState([]); // Updated to handle multiple files
   const [progress, setProgress] = useState({}); // Track progress for each file
   const [isUploading, setIsUploading] = useState(false); // Track upload status
@@ -139,7 +144,7 @@ function UploadForms({ uploadedFiles, setUploadedFiles, fileInputRef, clearPrevi
         onDragLeave={handleDragLeave}
         onDrop={handleDrop}
       >
-        {fileDetails.length === 0 &&  (
+        {fileDetails.length === 0 && (
           <div className="upload-area__header">
             <img
               src="/assets/ProcessBuilder/UploadFile.png"
@@ -158,7 +163,7 @@ function UploadForms({ uploadedFiles, setUploadedFiles, fileInputRef, clearPrevi
           }`}
         >
           {fileDetails.length > 0 ? (
-            <div className="file-preview grid grid-cols-5 gap-4">
+            <div className="file-preview grid xl:grid-cols-5 lg:grid-cols-3 grid-cols-1 gap-4">
               {fileDetails.map((file, index) => (
                 <div
                   key={file.id}
@@ -188,9 +193,7 @@ function UploadForms({ uploadedFiles, setUploadedFiles, fileInputRef, clearPrevi
                     <div
                       className="circular-progress"
                       style={{
-                        "--progress-deg": `${
-                          progress[file.fileName] * 3.6
-                        }deg`,
+                        "--progress-deg": `${progress[file.fileName] * 3.6}deg`,
                       }}
                     >
                       <div className="progress"></div>

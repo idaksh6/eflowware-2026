@@ -9,7 +9,13 @@ import StepByStepSetUp from "../StepByStep/StepByStepSetUp"; // Import your Step
 import { useLocation } from "react-router-dom"; // Import useLocation from react-router-dom
 
 const ProcessBody = () => {
-  const { selectedProject, fetchGroups, fetchProcesses } = useProcessBuilder();
+  const {
+    selectedProject,
+    fetchGroups,
+    fetchProcesses,
+    projects,
+    setSelectedProject,
+  } = useProcessBuilder();
   const [isFormVisible, setIsFormVisible] = useState(false);
   const [isProcessFormVisible, setIsProcessFormVisible] = useState(false);
   const [selectedGroupId, setSelectedGroupId] = useState(null);
@@ -45,6 +51,7 @@ const ProcessBody = () => {
     setShowProcessCard(true);
     setIsFormVisible(false);
     setShowGroups(false);
+    setSelectedProcessName("");
   };
 
   const handleBackToGroups = () => {
@@ -68,6 +75,12 @@ const ProcessBody = () => {
     setSelectedProcessName(process.name);
     setShowProcessCard(false);
   };
+
+  useEffect(() => {
+    if (!selectedProject && projects && projects.length > 0) {
+      setSelectedProject(projects[0]);
+    }
+  }, [projects, selectedProject, setSelectedProject]);
 
   useEffect(() => {
     if (selectedProject) {
@@ -100,7 +113,7 @@ const ProcessBody = () => {
                 onClick={() =>
                   handleGroupClick(selectedGroupId, selectedGroupName)
                 } // Ensures group is clickable to go back
-                className="cursor-pointer hover:text-orange"
+                className="cursor-pointer hover:text-orange handleGroupClick"
                 style={{ color: "#676767", fontSize: "15px" }}
               >
                 {selectedGroupName} ({selectedGroupId})

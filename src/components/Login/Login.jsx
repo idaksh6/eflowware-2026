@@ -4,8 +4,7 @@ import { Link } from "react-router-dom";
 function Login() {
   return (
     <div
-      className="bg-no-repeat bg-cover bg-fixed h-[calc(100vh_-78.5px)]"
-      style={{ backgroundImage: `url(/assets/login/signup-bg.png)` }}
+      className="bg-no-repeat bg-cover bg-fixed "
     >
       <div className="container mx-auto lg:px-0 px-4">
         <div className="md:py-20 py-10">
