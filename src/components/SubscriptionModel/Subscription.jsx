@@ -1,112 +1,13 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import { usePlan } from "../../contexts/PlanContext";
+import { fetchPlans } from "../../services/planApi";
 
 /* ─────────────────────────────────────────────
-   PLAN DATA
+   PLAN DATA is now fetched from the API.
+   See src/services/planApi.js
+   (static mock → real API swap is 1 step)
 ───────────────────────────────────────────── */
-const plans = [
-  {
-    id: "basic",
-    name: "Basic",
-    tagline: "Perfect for individuals getting started",
-    price: "Free",
-    priceSub: "No credit card required",
-    accentColor: "#0046AF",
-    gradientFrom: "#0046AF",
-    gradientTo: "#0B98D1",
-    badge: null,
-    ctaLabel: "Get Started Free",
-    ctaSecondary: null,
-    features: [
-      {
-        heading: "Process Management",
-        items: [
-          "Up to 3 project creation",
-          "Unlimited group & task input",
-          "Basic process builder access",
-          "Standard motion library (read-only)",
-        ],
-      },
-      {
-        heading: "What's Included",
-        items: [
-          "Process Builder",
-          "Edit Process",
-          "Step By Step view",
-        ],
-      },
-    ],
-    disabledNote: "Setting, Analytics & Costing modules are locked",
-  },
-  {
-    id: "intermediate",
-    name: "Intermediate",
-    tagline: "For growing teams that need more tools",
-    price: "SGD 7.99",
-    priceSub: "per user / month · billed SGD 95.88 annually",
-    accentColor: "#ED7D31",
-    gradientFrom: "#ED7D31",
-    gradientTo: "#F5A623",
-    badge: "Most Popular",
-    ctaLabel: "Start Free Trial",
-    ctaSecondary: "or purchase now",
-    features: [
-      {
-        heading: "Everything in Basic, plus",
-        items: [
-          "Unlimited project creation",
-          "Editable motion library with work details",
-          "Resource Calculator & Motion Timer",
-          "Transacted Volume tracking",
-        ],
-      },
-      {
-        heading: "Modules Unlocked",
-        items: [
-          "Setting (Motion Timer, Resource Calculator)",
-          "Transacted Volume",
-          "Process Builder · Edit Process · Step By Step",
-        ],
-      },
-    ],
-    disabledNote: "Analytics, Allocation & Costing modules are locked",
-  },
-  {
-    id: "premium",
-    name: "Premium",
-    tagline: "Full power for enterprise operations",
-    price: "SGD 14.99",
-    priceSub: "per user / month · billed SGD 179.88 annually",
-    accentColor: "#007837",
-    gradientFrom: "#007837",
-    gradientTo: "#00A44B",
-    badge: "Full Access",
-    ctaLabel: "Sign Up for Free",
-    ctaSecondary: "or purchase now",
-    features: [
-      {
-        heading: "Everything in Intermediate, plus",
-        items: [
-          "Allocation Logic engine",
-          "Activity Costing & Project Costing",
-          "Executive Dashboard & Custom Reports",
-          "Advanced Analytics & Export",
-        ],
-      },
-      {
-        heading: "All Modules Unlocked",
-        items: [
-          "All Process modules",
-          "All Setting modules",
-          "Transacted Volume · Allocation Logic",
-          "Costing · Analytics & Reports",
-        ],
-      },
-    ],
-    disabledNote: null,
-  },
-];
 
 /* ─────────────────────────────────────────────
    CHECK ICON
@@ -290,14 +191,14 @@ function PlanCard({ plan, isSelected, onSelect }) {
         <div style={{ marginBottom: 18, textAlign: "left" }}>
           <span
             style={{
-              fontSize: plan.price === "Free" ? 36 : 30,
+              fontSize: plan.price === 0 ? 36 : 30,
               fontWeight: 800,
               fontFamily: "var(--main-font-family)",
               color: "#1a1a1a",
               lineHeight: 1,
             }}
           >
-            {plan.price}
+            {plan.priceLabel ?? plan.price}
           </span>
           <p
             style={{
@@ -308,7 +209,10 @@ function PlanCard({ plan, isSelected, onSelect }) {
               lineHeight: 1.4,
             }}
           >
-            {plan.priceSub}
+            {plan.priceSub ||
+              (plan.annualTotal
+                ? `per user / month · billed ${plan.currency} ${plan.annualTotal} annually`
+                : "No credit card required")}
           </p>
         </div>
 
@@ -433,23 +337,79 @@ function PlanCard({ plan, isSelected, onSelect }) {
    SUBSCRIPTION PAGE
 ───────────────────────────────────────────── */
 function Subscription() {
-  const { plan, selectPlan } = usePlan();
+  const { plan, selectPlan, loading: planLoading } = usePlan();
   const navigate = useNavigate();
+
+  /* API-driven plans list */
+  const [plans, setPlans] = useState([]);
+  const [plansLoading, setPlansLoading] = useState(true);
+  const [plansError, setPlansError] = useState(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    async function loadPlans() {
+      try {
+        setPlansLoading(true);
+        const res = await fetchPlans();
+        if (!cancelled && res.success) {
+          setPlans(res.data);
+        }
+      } catch (err) {
+        if (!cancelled) setPlansError(err.message || "Failed to load plans");
+      } finally {
+        if (!cancelled) setPlansLoading(false);
+      }
+    }
+    loadPlans();
+    return () => { cancelled = true; };
+  }, []);
+
   const [confirming, setConfirming] = useState(false);
   const [chosen, setChosen] = useState(plan);
+
+  /* Keep chosen in sync when plan loads from API */
+  useEffect(() => { setChosen(plan); }, [plan]);
 
   const handleSelect = (id) => {
     setChosen(id);
   };
 
-  const handleConfirm = () => {
+  const handleConfirm = async () => {
     setConfirming(true);
-    selectPlan(chosen);
-    setTimeout(() => {
-      setConfirming(false);
-      navigate("/process-builder");
-    }, 900);
+    await selectPlan(chosen);
+    setConfirming(false);
+    navigate("/process-builder");
   };
+
+  /* ── Loading state ─────────────────────── */
+  if (plansLoading || planLoading) {
+    return (
+      <div style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center",
+        background: "linear-gradient(135deg,#f8f9ff,#eef2ff)" }}>
+        <div style={{ textAlign: "center", fontFamily: "var(--main-font-family)" }}>
+          <div style={{ width: 40, height: 40, border: "4px solid #e0e0e0", borderTop: "4px solid #ED7D31",
+            borderRadius: "50%", animation: "spin 0.8s linear infinite", margin: "0 auto 16px" }} />
+          <p style={{ color: "#888", fontSize: 14 }}>Loading plans…</p>
+        </div>
+      </div>
+    );
+  }
+
+  /* ── Error state ───────────────────────── */
+  if (plansError) {
+    return (
+      <div style={{ minHeight: "100vh", display: "flex", alignItems: "center", justifyContent: "center" }}>
+        <div style={{ textAlign: "center", fontFamily: "var(--main-font-family)", color: "#c0392b" }}>
+          <p>⚠ {plansError}</p>
+          <button onClick={() => window.location.reload()}
+            style={{ marginTop: 12, padding: "8px 24px", borderRadius: 20, border: "none",
+              background: "#ED7D31", color: "#fff", cursor: "pointer", fontSize: 14 }}>
+            Retry
+          </button>
+        </div>
+      </div>
+    );
+  }
 
   return (
     <section
@@ -522,12 +482,19 @@ function Subscription() {
           color: "#4a4a4a",
           boxShadow: "0 2px 8px rgba(0,0,0,0.08)",
           backdropFilter: "blur(6px)",
+          display: "flex",
+          alignItems: "center",
+          gap: 8,
         }}
       >
-        Current active plan:{" "}
+        <span>Current active plan:</span>
         <strong style={{ color: plans.find((p) => p.id === plan)?.accentColor }}>
-          {plans.find((p) => p.id === plan)?.name}
+          {plans.find((p) => p.id === plan)?.name ?? plan}
         </strong>
+        <span style={{ fontSize: 11, color: "#aaa", background: "#f0f0f0", padding: "2px 8px",
+          borderRadius: 10, marginLeft: 4, fontStyle: "italic" }}>
+          via API
+        </span>
       </div>
 
       {/* Cards grid */}

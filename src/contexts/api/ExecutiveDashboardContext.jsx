@@ -50,19 +50,19 @@ export const ExecutiveDashboardProvider = ({ children }) => {
 
   /** Based on Average Volume **/
   const fetchData = async () => {
+    if (!cleanBaseUrl) return; // API not configured yet
     try {
-      const result = await axios.get(AVERAGE_VOLUME_API); // Axios request
-
+      const result = await axios.get(AVERAGE_VOLUME_API);
       if (result.data && result.data.results) {
         setProductivity(result.data.results.productivity);
         setCost(result.data.results.cost);
         setRecommendation(result.data.results.recommendation);
       } else {
-        console.error("Average volume API returned unexpected data:", result.data);
+        console.warn("[ExecutiveDashboard] Average volume API not ready:", result.data);
       }
       setLoading(false);
     } catch (error) {
-      console.log(error.message);
+      console.warn("[ExecutiveDashboard] Average volume API unreachable:", error.message);
       setLoading(false);
     }
   };
@@ -70,41 +70,40 @@ export const ExecutiveDashboardProvider = ({ children }) => {
   useEffect(() => {
     const fetchAllData = async () => {
       try {
-        setLoading(true); // Set loading to true before starting API calls
-
-        // Use Promise.all to wait for all fetches to complete
+        setLoading(true);
+        if (!cleanBaseUrl) {
+          console.warn("[ExecutiveDashboard] VITE_API_BASE_URL not set — all dashboard APIs skipped");
+          setLoading(false);
+          return;
+        }
         await Promise.all([
           fetchData(),
           fetchMarketPositioning(),
           fetchTopExternalProjects(),
           fetchTopInternalProjects(),
         ]);
-
-        setLoading(false); // Set loading to false after all API calls are done
+        setLoading(false);
       } catch (error) {
-        console.error("Error fetching data:", error);
-        setLoading(false); // Set loading to false even in case of an error
+        console.warn("[ExecutiveDashboard] Error fetching data:", error.message);
+        setLoading(false);
       }
     };
-
     fetchAllData();
   }, []);
   /** Based on Average Volume **/
 
-  /*******Fecthing Marketing Positioning ****/
-  // Create async function to fetch data using axios
+  /*******Fetching Market Positioning ****/
   const fetchMarketPositioning = async () => {
+    if (!cleanBaseUrl) return;
     try {
       const response = await axios.get(MARKKET_POSITIONING_API);
       const data = response.data;
-
       if (data && data.results) {
-        // Update the state with the new chart data
         setChartData({
           datasets: [
             {
               label: "Positioning in the market",
-              data: data.results, // Use API data here
+              data: data.results,
               backgroundColor: "#ff7f0e",
               borderColor: "#1f77b4",
               pointRadius: 8,
@@ -113,10 +112,10 @@ export const ExecutiveDashboardProvider = ({ children }) => {
           ],
         });
       } else {
-        console.error("Market positioning API returned unexpected data:", data);
+        console.warn("[ExecutiveDashboard] Market positioning API not ready:", data);
       }
     } catch (error) {
-      console.error("Error fetching market positioning data:", error);
+      console.warn("[ExecutiveDashboard] Market positioning API unreachable:", error.message);
     }
   };
 
@@ -167,6 +166,7 @@ export const ExecutiveDashboardProvider = ({ children }) => {
 
   /*** Fetch top 10 external projects *******/
   const fetchTopExternalProjects = async () => {
+    if (!cleanBaseUrl) return;
     try {
       const result = await axios.get(TOPEXTERNALPROJECTSAPI);
       if (result.data) {
@@ -174,7 +174,7 @@ export const ExecutiveDashboardProvider = ({ children }) => {
         setTopExternalProjectCost(result.data.cost || []);
       }
     } catch (error) {
-      console.error("Error fetching top external projects:", error);
+      console.warn("[ExecutiveDashboard] External projects API unreachable:", error.message);
       setTopExternalProjectTime([]);
       setTopExternalProjectCost([]);
     }
@@ -259,7 +259,9 @@ export const ExecutiveDashboardProvider = ({ children }) => {
   /*** Fetch top 10 external projects *******/
 
   /****** Fetch top 10 internal projects  *********/
+  /****** Fetch top 10 internal projects  *********/
   const fetchTopInternalProjects = async () => {
+    if (!cleanBaseUrl) return;
     try {
       const result = await axios.get(TOPINTERNALPROJECTSAPI);
       if (result.data) {
@@ -267,7 +269,7 @@ export const ExecutiveDashboardProvider = ({ children }) => {
         setTopInternalProjectCost(result.data.cost || []);
       }
     } catch (error) {
-      console.error("Error fetching top internal projects:", error);
+      console.warn("[ExecutiveDashboard] Internal projects API unreachable:", error.message);
       setTopInternalProjectTime([]);
       setTopInternalProjectCost([]);
     }

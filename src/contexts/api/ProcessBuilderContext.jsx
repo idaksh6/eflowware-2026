@@ -32,21 +32,28 @@ export const ProcessBuilderProvider = ({ children }) => {
     const baseUrl = import.meta.env.VITE_API_BASE_URL || "";
     const cleanBaseUrl = baseUrl.endsWith("/") ? baseUrl.slice(0, -1) : baseUrl;
 
+    // Skip API call if no base URL is configured (Projects API not yet available)
+    if (!cleanBaseUrl) {
+      console.warn("[ProcessBuilder] VITE_API_BASE_URL not set — Projects API skipped (using empty list)");
+      setProjects([]);
+      return;
+    }
+
     const apiBaseURL =
       i18n.language === "fr"
         ? `${cleanBaseUrl}/fre/projects`
-        : `${cleanBaseUrl}/projects`; // Switch API based on language
+        : `${cleanBaseUrl}/projects`;
 
     try {
       const response = await axios.get(apiBaseURL);
       if (Array.isArray(response.data)) {
         setProjects(response.data);
       } else {
-        console.error("Projects API did not return an array:", response.data);
+        console.warn("[ProcessBuilder] Projects API did not return an array — using empty list", response.data);
         setProjects([]);
       }
     } catch (err) {
-      console.error("Failed to fetch projects:", err);
+      console.warn("[ProcessBuilder] Failed to fetch projects (API not ready):", err.message);
       setProjects([]);
     }
   };
@@ -54,7 +61,7 @@ export const ProcessBuilderProvider = ({ children }) => {
   const fetchGroups = async (projectId) => {
     const baseUrl = import.meta.env.VITE_API_BASE_URL || "";
     const cleanBaseUrl = baseUrl.endsWith("/") ? baseUrl.slice(0, -1) : baseUrl;
-
+    if (!cleanBaseUrl) return;
     try {
       const response = await axios.get(
         `${cleanBaseUrl}/projects/${projectId}/groups`
@@ -62,11 +69,11 @@ export const ProcessBuilderProvider = ({ children }) => {
       if (Array.isArray(response.data)) {
         setGroups(response.data);
       } else {
-        console.error("Groups API did not return an array:", response.data);
+        console.warn("[ProcessBuilder] Groups API did not return an array", response.data);
         setGroups([]);
       }
     } catch (err) {
-      console.error("Failed to fetch groups:", err);
+      console.warn("[ProcessBuilder] Failed to fetch groups:", err.message);
       setGroups([]);
     }
   };
@@ -75,7 +82,7 @@ export const ProcessBuilderProvider = ({ children }) => {
   const fetchProcesses = async (groupId) => {
     const baseUrl = import.meta.env.VITE_API_BASE_URL || "";
     const cleanBaseUrl = baseUrl.endsWith("/") ? baseUrl.slice(0, -1) : baseUrl;
-
+    if (!cleanBaseUrl) return;
     try {
       const response = await axios.get(
         `${cleanBaseUrl}/groups/${groupId}/processes`
@@ -83,11 +90,11 @@ export const ProcessBuilderProvider = ({ children }) => {
       if (Array.isArray(response.data)) {
         setProcess(response.data);
       } else {
-        console.error("Processes API did not return an array:", response.data);
+        console.warn("[ProcessBuilder] Processes API did not return an array", response.data);
         setProcess([]);
       }
     } catch (err) {
-      console.error("Failed to fetch processes:", err);
+      console.warn("[ProcessBuilder] Failed to fetch processes:", err.message);
       setProcess([]);
     }
   };
@@ -114,7 +121,7 @@ export const ProcessBuilderProvider = ({ children }) => {
   const fetchTasks = async (processId) => {
     const baseUrl = import.meta.env.VITE_API_BASE_URL || "";
     const cleanBaseUrl = baseUrl.endsWith("/") ? baseUrl.slice(0, -1) : baseUrl;
-
+    if (!cleanBaseUrl) return;
     try {
       const response = await axios.get(
         `${cleanBaseUrl}/processes/${processId}/tasks`
@@ -122,11 +129,11 @@ export const ProcessBuilderProvider = ({ children }) => {
       if (Array.isArray(response.data)) {
         setTasks(response.data);
       } else {
-        console.error("Tasks API did not return an array:", response.data);
+        console.warn("[ProcessBuilder] Tasks API did not return an array", response.data);
         setTasks([]);
       }
     } catch (err) {
-      console.error("Failed to fetch tasks:", err);
+      console.warn("[ProcessBuilder] Failed to fetch tasks:", err.message);
       setTasks([]);
     }
   };

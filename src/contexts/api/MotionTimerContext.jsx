@@ -36,6 +36,13 @@ export const MotionTimerProvider = ({ children }) => {
       const baseUrl = import.meta.env.VITE_API_BASE_URL || "";
       const cleanBaseUrl = baseUrl.endsWith("/") ? baseUrl.slice(0, -1) : baseUrl;
 
+      if (!cleanBaseUrl) {
+        console.warn("[MotionTimer] VITE_API_BASE_URL not set — Industries API skipped");
+        setIndustries([]);
+        setLoading(false);
+        return;
+      }
+
       try {
         const response = await axiosInstance.get(
           `${cleanBaseUrl}/user-industries/${userId}`
@@ -43,11 +50,11 @@ export const MotionTimerProvider = ({ children }) => {
         if (response.data && Array.isArray(response.data.data)) {
           setIndustries(response.data.data);
         } else {
-          console.error("Industries API did not return an array in .data:", response.data);
+          console.warn("[MotionTimer] Industries API did not return expected data:", response.data);
           setIndustries([]);
         }
       } catch (error) {
-        console.error("Error fetching industries:", error);
+        console.warn("[MotionTimer] Industries API unreachable:", error.message);
         setError("Failed to load industries.");
         setIndustries([]);
       } finally {
@@ -68,7 +75,7 @@ export const MotionTimerProvider = ({ children }) => {
     setLoadingGroups(true);
     const baseUrl = import.meta.env.VITE_API_BASE_URL || "";
     const cleanBaseUrl = baseUrl.endsWith("/") ? baseUrl.slice(0, -1) : baseUrl;
-
+    if (!cleanBaseUrl) { setLoadingGroups(false); return; }
     try {
       const response = await axios.get(
         `${cleanBaseUrl}/motiongroups/${industryId}`
@@ -76,11 +83,11 @@ export const MotionTimerProvider = ({ children }) => {
       if (response.data && Array.isArray(response.data.motion_groups)) {
         setMotionGroups(response.data.motion_groups);
       } else {
-        console.error("Motion groups API returned unexpected data:", response.data);
+        console.warn("[MotionTimer] Motion groups API did not return expected data:", response.data);
         setMotionGroups([]);
       }
     } catch (error) {
-      console.error("Error fetching motion groups:", error);
+      console.warn("[MotionTimer] Motion groups API unreachable:", error.message);
       setMotionGroups([]);
     } finally {
       setLoadingGroups(false);

@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react'
 import { Link, useNavigate } from 'react-router-dom';
 import TalkToExpert from '../global/TalkToExpert';
+import { registerUser } from '../../services/planApi';
 
 import Select from 'react-select';
 
@@ -323,20 +324,16 @@ const SigninForm = () => {
         } else {
             setIsSubmitting(true);
             try {
-                // TODO: Submit to API here
-                // const response = await fetch('/api/signup', {
-                //     method: 'POST',
-                //     headers: { 'Content-Type': 'application/json' },
-                //     body: JSON.stringify(formData)
-                // });
-                // if (!response.ok) throw new Error('API Error');
-
-                // Simulating API latency
-                await new Promise(resolve => setTimeout(resolve, 1000));
-                navigate('/project-setup');
+                // Call the mock registration API
+                const res = await registerUser(formData);
+                if (res.success) {
+                    navigate('/project-setup');
+                } else {
+                    setErrors({ submit: res.error?.message || "Registration failed" });
+                }
             } catch (error) {
                 console.error("Submission failed:", error);
-                // Handle API errors here
+                setErrors({ submit: error.message || "An unexpected error occurred." });
             } finally {
                 setIsSubmitting(false);
             }
